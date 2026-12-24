@@ -1,30 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
   <title id="title">Ayana Sagara — Systems, AI &amp; Full-Stack Engineer</title>
-  <desc id="desc">Animated ASCII particle wave hero banner synced to @Ayanabs avatar palette.</desc>
+  <desc id="desc">Transparent animated ASCII particle wave hero banner synced to @Ayanabs avatar palette.</desc>
   <defs>
-    <radialGradient id="bgGlow" cx="64%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="#131110" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#0b0b0c" stop-opacity="1"/>
-    </radialGradient>
-    <radialGradient id="avatarAmbient" cx="56%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#8995bd" stop-opacity="0.09"/>
+    <radialGradient id="avatarAmbient" cx="59%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#8995bd" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#8995bd" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0b0b0c" stop-opacity="0.96"/>
-      <stop offset="30%" stop-color="#0b0b0c" stop-opacity="0.72"/>
-      <stop offset="48%" stop-color="#0b0b0c" stop-opacity="0"/>
+    <linearGradient id="maskH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="28%" stop-color="#000000"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="93%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="topFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0b0b0c" stop-opacity="0.88"/>
-      <stop offset="14%" stop-color="#0b0b0c" stop-opacity="0"/>
-      <stop offset="78%" stop-color="#0b0b0c" stop-opacity="0"/>
-      <stop offset="90%" stop-color="#0b0b0c" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#0b0b0c" stop-opacity="1"/>
+    <linearGradient id="maskV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="12%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#ffffff"/>
+      <stop offset="90%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <clipPath id="frame">
-      <rect x="0.75" y="0.75" width="898.5" height="358.5" rx="14"/>
-    </clipPath>
+    <mask id="waveFadeH">
+      <rect width="900" height="360" fill="url(#maskH)"/>
+    </mask>
+    <mask id="waveMask">
+      <rect width="900" height="360" fill="url(#maskV)"/>
+      <rect x="354" y="38" width="122" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>
+      <rect x="694" y="54" width="122" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>
+      <rect x="614" y="146" width="110" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>
+      <rect x="386" y="220" width="116" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>
+      <rect x="712" y="224" width="98" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>
+      <rect x="528" y="268" width="90" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>
+    </mask>
     <style>
       .mono-wave text {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -80,11 +87,12 @@
     </style>
   </defs>
 
-  <g clip-path="url(#frame)">
-    <rect width="900" height="360" fill="url(#bgGlow)"/>
-    <rect width="900" height="360" fill="url(#avatarAmbient)"/>
+  <!-- Subtle avatar-tinted ambient glow fading to full transparency -->
+  <rect width="900" height="360" fill="url(#avatarAmbient)"/>
 
-    <g class="mono-wave">
+  <!-- True-transparent masked ASCII particle ribbon -->
+  <g mask="url(#waveFadeH)">
+    <g mask="url(#waveMask)" class="mono-wave">
     <g class="g0">
       <text x="468.5" y="7.5" font-size="9.0" fill-opacity="0.72">e</text>
       <text x="419.7" y="17.2" font-size="8.5" fill-opacity="0.54">c</text>
@@ -399,72 +407,61 @@
       <text x="744.8" y="191.3" font-size="9.1" fill-opacity="0.24">e</text>
     </g>
     </g>
-
-    <rect width="900" height="360" fill="url(#leftFade)"/>
-    <rect width="900" height="360" fill="url(#topFade)"/>
+  </g>
 
   <g transform="translate(358, 42)">
-    <rect x="-4" y="-4" width="122" height="38" rx="19" fill="#0b0b0c" fill-opacity="0.52"/>
-    <rect x="0" y="0" width="114" height="30" rx="15" fill="#191b21" fill-opacity="0.94" stroke="#313647" stroke-width="1"/>
+    <rect x="0" y="0" width="114" height="30" rx="15" fill="#1e2027" fill-opacity="0.88" stroke="#353a4d" stroke-width="1"/>
     <g transform="translate(11, 9)"><path d="M6 1.2L10.4 3.7v4.9L6 11.1 1.6 8.6V3.7L6 1.2z" fill="none" stroke="#d7dce2" stroke-width="1.2" stroke-linejoin="round"/><path d="M1.6 3.7L6 6.2l4.4-2.5M6 6.2v4.9" fill="none" stroke="#d7dce2" stroke-width="1.1"/></g>
     <text x="29" y="19" fill="#c9cfd6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">RUST / CUDA</text>
   </g>
   <g transform="translate(698, 58)">
-    <rect x="-4" y="-4" width="122" height="38" rx="19" fill="#0b0b0c" fill-opacity="0.52"/>
-    <rect x="0" y="0" width="114" height="30" rx="15" fill="#231b18" fill-opacity="0.94" stroke="#49362f" stroke-width="1"/>
+    <rect x="0" y="0" width="114" height="30" rx="15" fill="#28201d" fill-opacity="0.88" stroke="#4f3b33" stroke-width="1"/>
     <g transform="translate(11, 9)"><g stroke="#d7dce2" stroke-width="1.25" stroke-linecap="round"><line x1="6" y1="1.2" x2="6" y2="10.8"/><line x1="1.2" y1="6" x2="10.8" y2="6"/><line x1="2.6" y1="2.6" x2="9.4" y2="9.4"/><line x1="9.4" y1="2.6" x2="2.6" y2="9.4"/></g></g>
     <text x="29" y="19" fill="#c9cfd6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">AI &amp; SPEECH</text>
   </g>
   <g transform="translate(618, 150)">
-    <rect x="-4" y="-4" width="110" height="38" rx="19" fill="#0b0b0c" fill-opacity="0.52"/>
-    <rect x="0" y="0" width="102" height="30" rx="15" fill="#212119" fill-opacity="0.94" stroke="#474531" stroke-width="1"/>
+    <rect x="0" y="0" width="102" height="30" rx="15" fill="#27261e" fill-opacity="0.88" stroke="#4d4a35" stroke-width="1"/>
     <g transform="translate(11, 9)"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#d7dce2" stroke-width="1.15"/><ellipse cx="6" cy="6" rx="2" ry="4.5" fill="none" stroke="#d7dce2" stroke-width="1"/><line x1="1.6" y1="6" x2="10.4" y2="6" stroke="#d7dce2" stroke-width="1"/></g>
     <text x="29" y="19" fill="#c9cfd6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">3D VISION</text>
   </g>
   <g transform="translate(390, 224)">
-    <rect x="-4" y="-4" width="116" height="38" rx="19" fill="#0b0b0c" fill-opacity="0.52"/>
-    <rect x="0" y="0" width="108" height="30" rx="15" fill="#212119" fill-opacity="0.94" stroke="#474531" stroke-width="1"/>
+    <rect x="0" y="0" width="108" height="30" rx="15" fill="#27261e" fill-opacity="0.88" stroke="#4d4a35" stroke-width="1"/>
     <g transform="translate(11, 9)"><circle cx="6" cy="6" r="4.1" fill="#d7dce2" fill-opacity="0.22" stroke="#d7dce2" stroke-width="1.2"/><circle cx="6" cy="6" r="1.9" fill="#d7dce2"/></g>
     <text x="29" y="19" fill="#c9cfd6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">FULL-STACK</text>
   </g>
   <g transform="translate(716, 228)">
-    <rect x="-4" y="-4" width="98" height="38" rx="19" fill="#0b0b0c" fill-opacity="0.52"/>
-    <rect x="0" y="0" width="90" height="30" rx="15" fill="#191b21" fill-opacity="0.94" stroke="#313647" stroke-width="1"/>
+    <rect x="0" y="0" width="90" height="30" rx="15" fill="#1e2027" fill-opacity="0.88" stroke="#353a4d" stroke-width="1"/>
     <g transform="translate(11, 9)"><circle cx="6" cy="6" r="2.2" fill="none" stroke="#d7dce2" stroke-width="1.2"/><circle cx="6" cy="6" r="4.5" fill="none" stroke="#d7dce2" stroke-width="1.1" stroke-dasharray="1.8 1.9"/></g>
     <text x="29" y="19" fill="#c9cfd6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">TOOLING</text>
   </g>
   <g transform="translate(532, 272)">
-    <rect x="-4" y="-4" width="90" height="38" rx="19" fill="#0b0b0c" fill-opacity="0.52"/>
-    <rect x="0" y="0" width="82" height="30" rx="15" fill="#231b18" fill-opacity="0.94" stroke="#49362f" stroke-width="1"/>
+    <rect x="0" y="0" width="82" height="30" rx="15" fill="#28201d" fill-opacity="0.88" stroke="#4f3b33" stroke-width="1"/>
     <g transform="translate(11, 9)"><path d="M6 1.1c.55 3.1 1.8 4.35 4.9 4.9-3.1.55-4.35 1.8-4.9 4.9-.55-3.1-1.8-4.35-4.9-4.9 3.1-.55 4.35-1.8 4.9-4.9z" fill="#d7dce2"/></g>
     <text x="29" y="19" fill="#c9cfd6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">MOBILE</text>
   </g>
 
-    <g transform="translate(46, 112)">
-      <g transform="translate(0, 0)">
-        <circle class="live-dot" cx="5" cy="6" r="3.4" fill="#8995bd"/>
-        <text x="15" y="9.5" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
-      </g>
-      <text x="0" y="54" fill="#f2f4f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-1">Ayana Sagara</text>
-      <text x="0" y="82" fill="#9aa1aa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Systems, AI &amp; Full-Stack Engineer</text>
-      <text x="0" y="114" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
+  <g transform="translate(46, 112)">
+    <g transform="translate(0, 0)">
+      <circle class="live-dot" cx="5" cy="6" r="3.4" fill="#8995bd"/>
+      <text x="15" y="9.5" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
     </g>
-
-    <line x1="46" y1="322" x2="854" y2="322" stroke="#1d1e22" stroke-width="1"/>
-    <text x="46" y="344" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">GITHUB.COM/AYANABS</text>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#dde1e6">
-      <text x="618" y="344" text-anchor="middle" class="c1">RUST</text>
-      <text x="618" y="344" text-anchor="middle" class="c2" opacity="0">PYTHON</text>
-      <text x="618" y="344" text-anchor="middle" class="c3" opacity="0">TYPESCRIPT</text>
-      <text x="618" y="344" text-anchor="middle" class="c4" opacity="0">GO</text>
-      <text x="708" y="343.5" text-anchor="middle" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/</text>
-      <text x="794" y="344" text-anchor="middle" class="d1">CUDA</text>
-      <text x="794" y="344" text-anchor="middle" class="d2" opacity="0">LANGCHAIN</text>
-      <text x="794" y="344" text-anchor="middle" class="d3" opacity="0">TAURI</text>
-      <text x="794" y="344" text-anchor="middle" class="d4" opacity="0">THREE.JS</text>
-    </g>
+    <text x="0" y="54" fill="#f2f4f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-1">Ayana Sagara</text>
+    <text x="0" y="82" fill="#9aa1aa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Systems, AI &amp; Full-Stack Engineer</text>
+    <text x="0" y="114" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
   </g>
 
-  <rect x="0.75" y="0.75" width="898.5" height="358.5" rx="14" fill="none" stroke="#212329" stroke-width="1"/>
+  <line x1="46" y1="322" x2="854" y2="322" stroke="#25262d" stroke-width="1"/>
+  <text x="46" y="344" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">GITHUB.COM/AYANABS</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#dde1e6">
+    <text x="618" y="344" text-anchor="middle" class="c1">RUST</text>
+    <text x="618" y="344" text-anchor="middle" class="c2" opacity="0">PYTHON</text>
+    <text x="618" y="344" text-anchor="middle" class="c3" opacity="0">TYPESCRIPT</text>
+    <text x="618" y="344" text-anchor="middle" class="c4" opacity="0">GO</text>
+    <text x="708" y="343.5" text-anchor="middle" fill="#6c737e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/</text>
+    <text x="794" y="344" text-anchor="middle" class="d1">CUDA</text>
+    <text x="794" y="344" text-anchor="middle" class="d2" opacity="0">LANGCHAIN</text>
+    <text x="794" y="344" text-anchor="middle" class="d3" opacity="0">TAURI</text>
+    <text x="794" y="344" text-anchor="middle" class="d4" opacity="0">THREE.JS</text>
+  </g>
 </svg>

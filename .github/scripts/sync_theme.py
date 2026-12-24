@@ -133,9 +133,9 @@ def extract_palette(img_bytes: bytes) -> dict:
 
     def pill_pair(h: float, s: float) -> dict:
         return {
-            "dark_bg": hsl_to_hex(h, clamp(s * 0.62, 0.14, 0.34), 0.115),
-            "dark_bd": hsl_to_hex(h, clamp(s * 0.72, 0.18, 0.40), 0.235),
-            "light_bg": hsl_to_hex(h, clamp(s * 0.72, 0.18, 0.42), 0.935),
+            "dark_bg": hsl_to_hex(h, clamp(s * 0.55, 0.14, 0.32), 0.135),
+            "dark_bd": hsl_to_hex(h, clamp(s * 0.72, 0.18, 0.40), 0.255),
+            "light_bg": hsl_to_hex(h, clamp(s * 0.72, 0.18, 0.42), 0.94),
             "light_bd": hsl_to_hex(h, clamp(s * 0.65, 0.16, 0.38), 0.80),
         }
 
@@ -143,21 +143,21 @@ def extract_palette(img_bytes: bytes) -> dict:
     accent_dark = hsl_to_hex(primary_h, clamp(primary_s * 0.95, 0.28, 0.62), 0.64)
     accent_light = hsl_to_hex(primary_h, clamp(primary_s * 1.05, 0.30, 0.68), 0.36)
 
-    # Subtle tinted neutral dark/light surfaces for hero & stats cards
-    dark_bg = hsl_to_hex(primary_h, 0.08, 0.045)
-    dark_bg2 = hsl_to_hex(secondary_h, 0.09, 0.068)
-    dark_border = hsl_to_hex(primary_h, 0.10, 0.145)
-    dark_rule = hsl_to_hex(primary_h, 0.08, 0.125)
+    # Borders & surfaces harmonized with GitHub's native canvas (#0d1117 dark / #ffffff light)
+    dark_bg = "#0d1117"
+    dark_bg2 = hsl_to_hex(secondary_h, 0.10, 0.085)
+    dark_border = hsl_to_hex(primary_h, 0.14, 0.185)
+    dark_rule = hsl_to_hex(primary_h, 0.10, 0.16)
 
-    light_bg = hsl_to_hex(primary_h, 0.12, 0.972)
-    light_bg2 = hsl_to_hex(secondary_h, 0.14, 0.942)
-    light_border = hsl_to_hex(primary_h, 0.12, 0.855)
-    light_rule = hsl_to_hex(primary_h, 0.10, 0.885)
+    light_bg = "#ffffff"
+    light_bg2 = hsl_to_hex(secondary_h, 0.14, 0.955)
+    light_border = hsl_to_hex(primary_h, 0.14, 0.86)
+    light_rule = hsl_to_hex(primary_h, 0.12, 0.89)
 
     # Custom contribution snake ramps (exactly 5 dots: level 0..4)
     snake_dark = hsl_to_hex(primary_h, clamp(primary_s * 1.08, 0.34, 0.70), 0.72)
     dots_dark = [
-        hsl_to_hex(primary_h, 0.09, 0.10),
+        "#161b22",
         hsl_to_hex(primary_h, clamp(primary_s * 0.65, 0.20, 0.45), 0.22),
         hsl_to_hex(primary_h, clamp(primary_s * 0.78, 0.24, 0.52), 0.34),
         hsl_to_hex(primary_h, clamp(primary_s * 0.90, 0.28, 0.58), 0.48),
@@ -166,7 +166,7 @@ def extract_palette(img_bytes: bytes) -> dict:
 
     snake_light = hsl_to_hex(primary_h, clamp(primary_s * 1.05, 0.32, 0.68), 0.33)
     dots_light = [
-        hsl_to_hex(primary_h, 0.10, 0.92),
+        "#ebedf0",
         hsl_to_hex(primary_h, clamp(primary_s * 0.75, 0.22, 0.50), 0.80),
         hsl_to_hex(primary_h, clamp(primary_s * 0.85, 0.26, 0.56), 0.66),
         hsl_to_hex(primary_h, clamp(primary_s * 0.95, 0.30, 0.62), 0.50),
@@ -330,9 +330,9 @@ def generate_particles(seed: int = 42) -> list[dict]:
 
 def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
     pal = palette[theme]
-    halo_opacity = "0.94" if theme == "dark" else "0.95"
+    halo_opacity = "0.88" if theme == "dark" else "0.92"
     accent_glow = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
-    glow_opacity = "0.09" if theme == "dark" else "0.07"
+    glow_opacity = "0.10" if theme == "dark" else "0.08"
 
     kf_lines = []
     for g in range(10):
@@ -402,6 +402,11 @@ def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
         for g in range(10)
     )
 
+    pill_mask_cutouts = "\n".join(
+        f'      <rect x="{px - 4}" y="{py - 4}" width="{pw + 8}" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>'
+        for _, px, py, pw, _, _ in PILLS
+    )
+
     pill_nodes = []
     for label, px, py, pw, slot, icon in PILLS:
         ps = palette["pills"][slot]
@@ -409,7 +414,6 @@ def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
         pbd = ps[f"{theme}_bd"]
         pill_nodes.append(
             f'  <g transform="translate({px}, {py})">\n'
-            f'    <rect x="-4" y="-4" width="{pw + 8}" height="38" rx="19" fill="{pal["bg"]}" fill-opacity="0.52"/>\n'
             f'    <rect x="0" y="0" width="{pw}" height="30" rx="15" fill="{pbg}" fill-opacity="{halo_opacity}" stroke="{pbd}" stroke-width="1"/>\n'
             f'    <g transform="translate(11, 9)">{icon_svg(icon, pal["pill_icon"])}</g>\n'
             f'    <text x="29" y="19" fill="{pal["pill_text"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
@@ -420,31 +424,33 @@ def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">
   <title id="title">Ayana Sagara — Systems, AI &amp; Full-Stack Engineer</title>
-  <desc id="desc">Animated ASCII particle wave hero banner synced to @Ayanabs avatar palette.</desc>
+  <desc id="desc">Transparent animated ASCII particle wave hero banner synced to @Ayanabs avatar palette.</desc>
   <defs>
-    <radialGradient id="bgGlow" cx="64%" cy="50%" r="58%">
-      <stop offset="0%" stop-color="{pal["bg2"]}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{pal["bg"]}" stop-opacity="1"/>
-    </radialGradient>
-    <radialGradient id="avatarAmbient" cx="56%" cy="46%" r="48%">
+    <radialGradient id="avatarAmbient" cx="59%" cy="48%" r="44%">
       <stop offset="0%" stop-color="{accent_glow}" stop-opacity="{glow_opacity}"/>
       <stop offset="100%" stop-color="{accent_glow}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{pal["bg"]}" stop-opacity="0.96"/>
-      <stop offset="30%" stop-color="{pal["bg"]}" stop-opacity="0.72"/>
-      <stop offset="48%" stop-color="{pal["bg"]}" stop-opacity="0"/>
+    <linearGradient id="maskH" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="28%" stop-color="#000000"/>
+      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="93%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="topFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{pal["bg"]}" stop-opacity="0.88"/>
-      <stop offset="14%" stop-color="{pal["bg"]}" stop-opacity="0"/>
-      <stop offset="78%" stop-color="{pal["bg"]}" stop-opacity="0"/>
-      <stop offset="90%" stop-color="{pal["bg"]}" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="{pal["bg"]}" stop-opacity="1"/>
+    <linearGradient id="maskV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="12%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#ffffff"/>
+      <stop offset="90%" stop-color="#000000"/>
+      <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <clipPath id="frame">
-      <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="14"/>
-    </clipPath>
+    <mask id="waveFadeH">
+      <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#maskH)"/>
+    </mask>
+    <mask id="waveMask">
+      <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#maskV)"/>
+{pill_mask_cutouts}
+    </mask>
     <style>
       .mono-wave text {{
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -456,46 +462,42 @@ def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
     </style>
   </defs>
 
-  <g clip-path="url(#frame)">
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bgGlow)"/>
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#avatarAmbient)"/>
+  <!-- Subtle avatar-tinted ambient glow fading to full transparency -->
+  <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#avatarAmbient)"/>
 
-    <g class="mono-wave">
+  <!-- True-transparent masked ASCII particle ribbon -->
+  <g mask="url(#waveFadeH)">
+    <g mask="url(#waveMask)" class="mono-wave">
 {particles_xml}
-    </g>
-
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#leftFade)"/>
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#topFade)"/>
-
-{pills_xml}
-
-    <g transform="translate(46, 112)">
-      <g transform="translate(0, 0)">
-        <circle class="live-dot" cx="5" cy="6" r="3.4" fill="{pal["live_dot"]}"/>
-        <text x="15" y="9.5" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
-      </g>
-      <text x="0" y="54" fill="{pal["title"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-1">Ayana Sagara</text>
-      <text x="0" y="82" fill="{pal["subtitle"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Systems, AI &amp; Full-Stack Engineer</text>
-      <text x="0" y="114" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
-    </g>
-
-    <line x1="46" y1="322" x2="854" y2="322" stroke="{pal["rule"]}" stroke-width="1"/>
-    <text x="46" y="344" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">GITHUB.COM/AYANABS</text>
-
-    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="{pal["logo"]}">
-      <text x="618" y="344" text-anchor="middle" class="c1">RUST</text>
-      <text x="618" y="344" text-anchor="middle" class="c2" opacity="0">PYTHON</text>
-      <text x="618" y="344" text-anchor="middle" class="c3" opacity="0">TYPESCRIPT</text>
-      <text x="618" y="344" text-anchor="middle" class="c4" opacity="0">GO</text>
-      <text x="708" y="343.5" text-anchor="middle" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/</text>
-      <text x="794" y="344" text-anchor="middle" class="d1">CUDA</text>
-      <text x="794" y="344" text-anchor="middle" class="d2" opacity="0">LANGCHAIN</text>
-      <text x="794" y="344" text-anchor="middle" class="d3" opacity="0">TAURI</text>
-      <text x="794" y="344" text-anchor="middle" class="d4" opacity="0">THREE.JS</text>
     </g>
   </g>
 
-  <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="14" fill="none" stroke="{pal["border"]}" stroke-width="1"/>
+{pills_xml}
+
+  <g transform="translate(46, 112)">
+    <g transform="translate(0, 0)">
+      <circle class="live-dot" cx="5" cy="6" r="3.4" fill="{pal["live_dot"]}"/>
+      <text x="15" y="9.5" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
+    </g>
+    <text x="0" y="54" fill="{pal["title"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-1">Ayana Sagara</text>
+    <text x="0" y="82" fill="{pal["subtitle"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Systems, AI &amp; Full-Stack Engineer</text>
+    <text x="0" y="114" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
+  </g>
+
+  <line x1="46" y1="322" x2="854" y2="322" stroke="{pal["rule"]}" stroke-width="1"/>
+  <text x="46" y="344" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">GITHUB.COM/AYANABS</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="{pal["logo"]}">
+    <text x="618" y="344" text-anchor="middle" class="c1">RUST</text>
+    <text x="618" y="344" text-anchor="middle" class="c2" opacity="0">PYTHON</text>
+    <text x="618" y="344" text-anchor="middle" class="c3" opacity="0">TYPESCRIPT</text>
+    <text x="618" y="344" text-anchor="middle" class="c4" opacity="0">GO</text>
+    <text x="708" y="343.5" text-anchor="middle" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/</text>
+    <text x="794" y="344" text-anchor="middle" class="d1">CUDA</text>
+    <text x="794" y="344" text-anchor="middle" class="d2" opacity="0">LANGCHAIN</text>
+    <text x="794" y="344" text-anchor="middle" class="d3" opacity="0">TAURI</text>
+    <text x="794" y="344" text-anchor="middle" class="d4" opacity="0">THREE.JS</text>
+  </g>
 </svg>
 '''
 
@@ -505,15 +507,13 @@ def strip_hash(hex_color: str) -> str:
 
 
 def update_readme_colors(readme_text: str, palette: dict) -> str:
-    """Update only theme-coupled badge and stats card colors in README.md."""
-    d_bg = strip_hash(palette["dark"]["bg"])
+    """Update only theme-coupled badge and transparent stats card colors in README.md."""
     d_bd = strip_hash(palette["dark"]["border"])
     d_acc = strip_hash(palette["accent_dark"])
-    l_bg = strip_hash(palette["light"]["bg"])
     l_bd = strip_hash(palette["light"]["border"])
     l_acc = strip_hash(palette["accent_light"])
 
-    b_left = strip_hash(palette["dark"]["badge_left"])
+    b_left = "0d1117"
     b_right = strip_hash(palette["dark"]["badge_right"])
 
     # Social shields.io pills
@@ -530,37 +530,37 @@ def update_readme_colors(readme_text: str, palette: dict) -> str:
         readme_text,
     )
 
-    # github-readme-stats (dark & light)
+    # github-readme-stats (dark & light — transparent background!)
     readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>{d_bg}\g<2>{d_acc}\g<3>{d_acc}\g<4>{d_bd}",
+        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{d_acc}\g<3>{d_acc}\g<4>{d_bd}",
         readme_text,
     )
     readme_text = re.sub(
-        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>{d_bg}\g<2>{d_acc}\g<3>{d_acc}\g<4>{d_bd}",
+        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{d_acc}\g<3>{d_acc}\g<4>{d_bd}",
         readme_text,
     )
     readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6}(&title_color=14171c&icon_color=)[0-9a-fA-F]{6}(&text_color=525b66&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>{l_bg}\g<2>{l_acc}\g<3>{l_acc}\g<4>{l_bd}",
+        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=14171c&icon_color=)[0-9a-fA-F]{6}(&text_color=525b66&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{l_acc}\g<3>{l_acc}\g<4>{l_bd}",
         readme_text,
     )
 
-    # top-langs (dark & light)
+    # top-langs (dark & light — transparent background!)
     readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6}(&title_color=f2f4f7&text_color=8b949e&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>{d_bg}\g<2>{d_bd}",
+        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&text_color=8b949e&border_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{d_bd}",
         readme_text,
     )
     readme_text = re.sub(
-        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6}(&title_color=f2f4f7&text_color=8b949e&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>{d_bg}\g<2>{d_bd}",
+        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&text_color=8b949e&border_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{d_bd}",
         readme_text,
     )
     readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6}(&title_color=14171c&text_color=525b66&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>{l_bg}\g<2>{l_bd}",
+        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6,8}(&title_color=14171c&text_color=525b66&border_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{l_bd}",
         readme_text,
     )
     return readme_text

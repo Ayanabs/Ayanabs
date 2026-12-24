@@ -7,10 +7,10 @@
     "secondary_dark": "#b99383",
     "secondary_light": "#7d5545",
     "dark": {
-      "bg": "#0b0b0c",
-      "bg2": "#131110",
-      "border": "#212329",
-      "rule": "#1d1e22",
+      "bg": "#0d1117",
+      "bg2": "#181514",
+      "border": "#292b36",
+      "rule": "#25262d",
       "particle": "#e9e4e2",
       "dot_glow": "#eceef3",
       "title": "#f2f4f7",
@@ -24,10 +24,10 @@
       "badge_right": "#1f2026"
     },
     "light": {
-      "bg": "#f7f7f9",
-      "bg2": "#f2efee",
-      "border": "#d6d8de",
-      "rule": "#dfe0e5",
+      "bg": "#ffffff",
+      "bg2": "#f5f3f2",
+      "border": "#d6d8e0",
+      "rule": "#e0e1e6",
       "particle": "#2b2422",
       "dot_glow": "#181b25",
       "title": "#14171c",
@@ -40,28 +40,28 @@
     },
     "pills": {
       "primary": {
-        "dark_bg": "#191b21",
-        "dark_bd": "#313647",
-        "light_bg": "#ebedf1",
+        "dark_bg": "#1e2027",
+        "dark_bd": "#353a4d",
+        "light_bg": "#edeef2",
         "light_bd": "#c4c7d4"
       },
       "secondary": {
-        "dark_bg": "#231b18",
-        "dark_bd": "#49362f",
-        "light_bg": "#f2edeb",
+        "dark_bg": "#28201d",
+        "dark_bd": "#4f3b33",
+        "light_bg": "#f3eeec",
         "light_bd": "#d6c8c2"
       },
       "tertiary": {
-        "dark_bg": "#212119",
-        "dark_bd": "#474531",
-        "light_bg": "#f1f1eb",
+        "dark_bg": "#27261e",
+        "dark_bd": "#4d4a35",
+        "light_bg": "#f2f2ed",
         "light_bd": "#d4d3c4"
       }
     },
     "snake": {
       "snake_dark": "#9faad0",
       "dots_dark": [
-        "#17181c",
+        "#161b22",
         "#2d3243",
         "#424b6c",
         "#58679d",
@@ -69,7 +69,7 @@
       ],
       "snake_light": "#39456f",
       "dots_light": [
-        "#e9e9ed",
+        "#ebedf0",
         "#c1c6d7",
         "#929cbf",
         "#596aa6",
