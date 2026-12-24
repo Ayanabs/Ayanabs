@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import colorsys
+import datetime
 import hashlib
 import html
 import io
@@ -26,21 +27,46 @@ STATE_PATH = REPO_ROOT / ".github" / "theme_state.json"
 WIDTH, HEIGHT = 900, 360
 NAME_LETTERS = list("ayanasagara")
 
-# Scramble effect for the particle-formed name
+# Scramble effect for the pure-character name & date blocks
 FLIP_CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+=?@<>/{}[]~^!"
-FLIP_FRAMES = 4   # glyphs each spot cycles through
+FLIP_FRAMES = 3   # glyphs each spot cycles through (no circles!)
 FLIP_PHASES = 12  # distinct clocks so spots don't change in sync
 
-# Six floating pill slots bound to the 3 avatar-derived tint slots.
-# align="left" anchors left edge at x; align="right" anchors right edge at x so long repo names never clip.
-PILL_SLOTS = [
-    # (x_anchor, y, align, slot, icon_name)
-    (356, 40, "left",  "primary",   "repo"),
-    (864, 56, "right", "secondary", "cube"),
-    (814, 148, "right", "tertiary", "globe"),
-    (378, 224, "left", "tertiary",  "starburst"),
-    (868, 228, "right", "primary",  "gear"),
-    (514, 274, "left", "secondary", "sparkle"),
+SLST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+POYA_NAMES = {
+    1: "DURUTHU POYA",
+    2: "NAVAM POYA",
+    3: "MEDIN POYA",
+    4: "BAK POYA",
+    5: "VESAK POYA",
+    6: "POSON POYA",
+    7: "ESALA POYA",
+    8: "NIKINI POYA",
+    9: "BINARA POYA",
+    10: "VAP POYA",
+    11: "IL POYA",
+    12: "UNDUVAP POYA",
+}
+FIXED_SPECIAL_DAYS = {
+    (1, 1): "NEW YEAR",
+    (1, 14): "THAI PONGAL",
+    (2, 4): "INDEPENDENCE DAY",
+    (4, 13): "AVURUDU EVE",
+    (4, 14): "NEW YEAR · AVURUDU",
+    (5, 1): "MAY DAY",
+    (12, 24): "XMAS EVE",
+    (12, 25): "CHRISTMAS",
+    (12, 31): "NEW YEAR'S EVE",
+}
+
+# Six floating pill icons & avatar tint slots — packed cleanly above & below the date block
+PILL_META = [
+    ("primary",   "repo"),
+    ("secondary", "cube"),
+    ("tertiary",  "globe"),
+    ("tertiary",  "starburst"),
+    ("primary",   "gear"),
+    ("secondary", "sparkle"),
 ]
 
 DEFAULT_REPOS = [
@@ -267,15 +293,84 @@ def fetch_latest_repos(username: str, limit: int = 6) -> list[str]:
     return names
 
 
+def _full_moon_slst(k_full: float) -> datetime.date:
+    """Approximate true full moon date in Sri Lanka time (Meeus Ch.49 simplified)."""
+    T = k_full / 1236.85
+    JDE = 2451550.09766 + 29.530588861 * k_full + 0.00015437 * T * T - 0.000000150 * T ** 3
+    M = math.radians(2.5534 + 29.10535670 * k_full - 0.0000014 * T * T)
+    Mp = math.radians(201.5643 + 385.81693528 * k_full + 0.0107582 * T * T)
+    F = math.radians(160.7108 + 390.67050284 * k_full - 0.0016118 * T * T)
+    corr = (
+        -0.40614 * math.sin(Mp) + 0.17302 * math.sin(M)
+        + 0.01614 * math.sin(2 * Mp) + 0.01043 * math.sin(2 * F)
+        - 0.00739 * math.sin(Mp - M) - 0.00514 * math.sin(Mp + M)
+        + 0.00208 * math.sin(2 * M)
+    )
+    utc = datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc) + datetime.timedelta(
+        days=(JDE + corr) - 2440587.5
+    )
+    return utc.astimezone(SLST).date()
+
+
+def is_poya_day(date_obj: datetime.date) -> str | None:
+    """Return Sri Lankan Poya name if date_obj is a full-moon Poya day."""
+    approx_k = round((date_obj.year - 2000 + (date_obj.timetuple().tm_yday / 365.25)) * 12.3685)
+    for k_int in range(approx_k - 2, approx_k + 3):
+        if _full_moon_slst(k_int + 0.5) == date_obj:
+            return POYA_NAMES.get(date_obj.month, "POYA DAY")
+    return None
+
+
+def get_today_info(date_override: str | None = None) -> dict:
+    """Get current Sri Lanka date and any matching Poya / holiday label."""
+    if date_override:
+        today = datetime.date.fromisoformat(date_override)
+    else:
+        today = datetime.datetime.now(SLST).date()
+
+    specials: list[str] = []
+    poya = is_poya_day(today)
+    if poya:
+        specials.append(poya)
+    fixed = FIXED_SPECIAL_DAYS.get((today.month, today.day))
+    if fixed:
+        specials.append(fixed)
+
+    line1 = today.strftime("%b %d").upper()
+    line2 = today.strftime("%Y")
+    caption = " · ".join(specials) if specials else today.strftime("%A").upper()
+    return {
+        "iso": today.isoformat(),
+        "line1": line1,
+        "line2": line2,
+        "caption": caption,
+        "is_special": bool(specials),
+        "key": f"{today.isoformat()}|{caption}",
+    }
+
+
 def build_pills(repo_names: list[str]) -> list[tuple[str, int, int, int, str, str]]:
-    """Compute pill labels, dynamic widths, and edge-safe positions."""
-    pills = []
-    padded = (repo_names + DEFAULT_REPOS)[: len(PILL_SLOTS)]
-    for raw_name, (x_anchor, y, align, slot, icon) in zip(padded, PILL_SLOTS):
-        label = raw_name if len(raw_name) <= 18 else raw_name[:17] + "…"
-        pw = int(round(42 + len(label) * 6.5))
-        px = x_anchor if align == "left" else x_anchor - pw
-        pills.append((label, px, y, pw, slot, icon))
+    """Pack 3 repo pills on the top row and 3 on the bottom row, right-aligned above/below the date."""
+    padded = (repo_names + DEFAULT_REPOS)[:6]
+    gap = 10
+    right_edge = 860
+    pills: list[tuple[str, int, int, int, str, str]] = []
+
+    for row_idx, y in ((0, 26), (1, 274)):
+        row_items = padded[row_idx * 3 : row_idx * 3 + 3]
+        row_meta = PILL_META[row_idx * 3 : row_idx * 3 + 3]
+        widths = []
+        labels = []
+        for raw_name in row_items:
+            label = raw_name if len(raw_name) <= 17 else raw_name[:16] + "…"
+            pw = int(round(39 + len(label) * 6.0))
+            labels.append(label)
+            widths.append(pw)
+        x = right_edge
+        for label, pw, (slot, icon) in reversed(list(zip(labels, widths, row_meta))):
+            x -= pw
+            pills.append((label, x, y, pw, slot, icon))
+            x -= gap
     return pills
 
 
@@ -340,54 +435,83 @@ def find_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     return ImageFont.load_default()
 
 
-def generate_name_particles(seed: int = 99) -> list[dict]:
-    """Rasterize 'Ayana' / 'Sagara' and sample glowing dots & micro-glyphs along exact strokes."""
+def sample_text_chars(
+    lines: list[tuple[str, int, int]],
+    origin_x: float,
+    origin_y: float,
+    canvas_size: tuple[int, int],
+    step: int,
+    font_range: tuple[float, float],
+    seed: int,
+    align_right: bool = False,
+) -> list[dict]:
+    """Rasterize bold text and sample 100% pure scrambling character positions (zero circles)."""
     rng = random.Random(seed)
-    cw, ch = 360, 210
+    cw, ch = canvas_size
     canvas = Image.new("L", (cw, ch), 0)
     draw = ImageDraw.Draw(canvas)
-    font = find_bold_font(size=78)
 
-    draw.text((0, 0), "Ayana", fill=255, font=font)
-    draw.text((0, 82), "Sagara", fill=255, font=font)
+    for text, size, y_off in lines:
+        font = find_bold_font(size=size)
+        x_off = 0
+        if align_right:
+            bbox = draw.textbbox((0, 0), text, font=font)
+            x_off = max(0, cw - (bbox[2] - bbox[0]) - 2)
+        draw.text((x_off, y_off), text, fill=255, font=font)
 
     pixels = canvas.load()
     particles = []
-    origin_x, origin_y = 44.0, 90.0
-    step = 5
-    idx = 0
-
     for y in range(0, ch, step):
         for x in range(0, cw, step):
             if pixels[x, y] < 130:
                 continue
-            px = origin_x + x + rng.uniform(-0.65, 0.65)
-            py = origin_y + y + rng.uniform(-0.65, 0.65)
+            px = origin_x + x + rng.uniform(-0.45, 0.45)
+            py = origin_y + y + rng.uniform(-0.45, 0.45)
             edge = (
                 x < step or x + step >= cw or y < step or y + step >= ch
                 or pixels[x - step, y] < 130 or pixels[x + step, y] < 130
                 or pixels[x, y - step] < 130 or pixels[x, y + step] < 130
             )
-            bright = round(rng.uniform(0.80, 1.0) if not edge else rng.uniform(0.60, 0.90), 2)
-            group = min(7, max(0, int((x / cw) * 8)))
-            is_dot = rng.random() < 0.56
-            letter = NAME_LETTERS[idx % len(NAME_LETTERS)]
-            idx += 1
+            bright = round(rng.uniform(0.84, 1.0) if not edge else rng.uniform(0.56, 0.86), 2)
             particles.append({
                 "x": round(px, 1),
                 "y": round(py, 1),
                 "bright": bright,
                 "edge": edge,
-                "group": group,
-                "is_dot": is_dot,
-                "char": letter,
                 "flip_chars": [rng.choice(FLIP_CHARSET) for _ in range(FLIP_FRAMES)],
                 "phase": rng.randrange(FLIP_PHASES),
-                "dot_r": round(rng.uniform(1.5, 2.05) if not edge else rng.uniform(1.15, 1.65), 2),
-                "font_sz": round(rng.uniform(6.2, 7.2), 1),
+                "font_sz": round(rng.uniform(*font_range), 1),
             })
-
     return particles
+
+
+def generate_name_particles(seed: int = 99) -> list[dict]:
+    """Build 'Ayana' / 'Sagara' exclusively out of scrambling characters."""
+    return sample_text_chars(
+        lines=[("Ayana", 80, 0), ("Sagara", 80, 84)],
+        origin_x=44.0,
+        origin_y=90.0,
+        canvas_size=(340, 195),
+        step=6,
+        font_range=(6.3, 7.2),
+        seed=seed,
+        align_right=False,
+    )
+
+
+def generate_date_particles(today_info: dict, seed: int = 2026) -> list[dict]:
+    """Build current date (e.g. DEC 24 / 2026) exclusively out of scrambling characters."""
+    date_seed = seed + int(today_info["iso"].replace("-", ""))
+    return sample_text_chars(
+        lines=[(today_info["line1"], 66, 0), (today_info["line2"], 52, 72)],
+        origin_x=500.0,
+        origin_y=84.0,
+        canvas_size=(360, 145),
+        step=6,
+        font_range=(6.2, 7.0),
+        seed=date_seed,
+        align_right=True,
+    )
 
 
 def generate_particles(seed: int = 42) -> list[dict]:
@@ -457,38 +581,42 @@ def generate_particles(seed: int = 42) -> list[dict]:
     return particles
 
 
-def render_banner(theme: str, palette: dict, particles: list[dict], name_particles: list[dict], repo_names: list[str]) -> str:
+def _render_char_block(items: list[dict]) -> str:
+    out: list[str] = []
+    for p in items:
+        frames = []
+        for k, ch in enumerate(p["flip_chars"]):
+            hidden = ' opacity="0"' if k else ""
+            frames.append(
+                f'<text class="q{p["phase"]}k{k}" x="{p["x"]}" y="{p["y"]}"{hidden}>{html.escape(ch)}</text>'
+            )
+        out.append(
+            f'<g font-size="{p["font_sz"]}" fill-opacity="{p["bright"]}">' + "".join(frames) + "</g>"
+        )
+    return "    " + "\n    ".join(out)
+
+
+def render_banner(
+    theme: str,
+    palette: dict,
+    name_particles: list[dict],
+    date_particles: list[dict],
+    today_info: dict,
+    repo_names: list[str],
+) -> str:
     pal = palette[theme]
     halo_opacity = "0.88" if theme == "dark" else "0.92"
     accent_glow = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
     glow_opacity = "0.10" if theme == "dark" else "0.08"
 
     kf_lines = []
-    for g in range(10):
-        ang = (g / 10.0) * 2 * math.pi
-        dx1 = round(10 * math.cos(ang), 1)
-        dy1 = round(7 * math.sin(ang), 1)
-        dx2 = round(-11 * math.sin(ang + 0.6), 1)
-        dy2 = round(-8 * math.cos(ang + 0.6), 1)
-        dur = round(7.2 + (g % 5) * 0.9, 1)
-        delay = round(-(g * 0.85), 2)
-        kf_lines.append(
-            f"@keyframes w{g} {{ "
-            f"0%, 100% {{ transform: translate(0px, 0px); opacity: 0.92; }} "
-            f"33% {{ transform: translate({dx1}px, {dy1}px); opacity: 1; }} "
-            f"66% {{ transform: translate({dx2}px, {dy2}px); opacity: 0.68; }} "
-            f"}}"
-        )
-        kf_lines.append(f".g{g} {{ animation: w{g} {dur}s ease-in-out {delay}s infinite; }}")
-
-    # Name glyphs stay in place and scramble: each spot flips through random
-    # letters, digits, and symbols on its own clock (no movement at all).
+    # Pure-character scrambling clocks (shared by both Ayana Sagara and the Date block)
     kf_lines.append(
         f"@keyframes flip {{ 0% {{ opacity: 1; }} {round(100 / FLIP_FRAMES, 3)}% {{ opacity: 0; }} 100% {{ opacity: 0; }} }}"
     )
     phase_rng = random.Random(1234)
     for j in range(FLIP_PHASES):
-        dur = round(phase_rng.uniform(1.1, 3.4), 2)
+        dur = round(phase_rng.uniform(1.1, 3.2), 2)
         offset = round(phase_rng.uniform(0, dur), 2)
         for k in range(FLIP_FRAMES):
             delay = round(-(k * dur / FLIP_FRAMES) - offset, 2)
@@ -522,65 +650,10 @@ def render_banner(theme: str, palette: dict, particles: list[dict], name_particl
 .d4 { animation: cycle1 12s ease-in-out -4.5s infinite; }
 """)
 
-    groups: dict[int, list[str]] = {g: [] for g in range(10)}
-    for p in particles:
-        if p["is_dot"]:
-            r = p["dot_r"]
-            if p["bright"] > 0.65:
-                groups[p["group"]].append(
-                    f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{round(r * 2.2, 2)}" '
-                    f'fill="{accent_glow}" fill-opacity="{round(p["bright"] * 0.22, 2)}"/>'
-                )
-            groups[p["group"]].append(
-                f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{r}" '
-                f'fill="{pal["dot_glow"]}" fill-opacity="{p["bright"]}"/>'
-            )
-        else:
-            groups[p["group"]].append(
-                f'<text x="{p["x"]}" y="{p["y"]}" font-size="{p["font_sz"]}" '
-                f'fill-opacity="{p["bright"]}">{p["char"]}</text>'
-            )
-
-    particles_xml = "\n".join(
-        f'    <g class="g{g}">\n      ' + "\n      ".join(groups[g]) + "\n    </g>"
-        for g in range(10)
-    )
-
-    name_items: list[str] = []
-    for p in name_particles:
-        if p["is_dot"]:
-            r = p["dot_r"]
-            if not p["edge"] and p["bright"] > 0.88:
-                name_items.append(
-                    f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{round(r * 1.9, 2)}" '
-                    f'fill="{accent_glow}" fill-opacity="0.22"/>'
-                )
-            name_items.append(
-                f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{r}" '
-                f'fill="{pal["dot_glow"]}" fill-opacity="{p["bright"]}"/>'
-            )
-        else:
-            # One <g> per spot holding FLIP_FRAMES stacked glyphs; only one is
-            # visible at a time. Frame 0 is the static fallback.
-            frames = []
-            for k, ch in enumerate(p["flip_chars"]):
-                hidden = ' opacity="0"' if k else ""
-                frames.append(
-                    f'<text class="q{p["phase"]}k{k}" x="{p["x"]}" y="{p["y"]}"{hidden}>{html.escape(ch)}</text>'
-                )
-            name_items.append(
-                f'<g font-size="{p["font_sz"]}" fill-opacity="{p["bright"]}">' + "".join(frames) + "</g>"
-            )
-
-    name_particles_xml = "    " + "\n    ".join(name_items)
+    name_particles_xml = _render_char_block(name_particles)
+    date_particles_xml = _render_char_block(date_particles)
 
     pills = build_pills(repo_names)
-
-    pill_mask_cutouts = "\n".join(
-        f'      <rect x="{px - 4}" y="{py - 4}" width="{pw + 8}" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>'
-        for _, px, py, pw, _, _ in pills
-    )
-
     pill_nodes = []
     for label, px, py, pw, slot, icon in pills:
         ps = palette["pills"][slot]
@@ -588,53 +661,39 @@ def render_banner(theme: str, palette: dict, particles: list[dict], name_particl
         pbd = ps[f"{theme}_bd"]
         pill_nodes.append(
             f'  <g transform="translate({px}, {py})">\n'
-            f'    <rect x="0" y="0" width="{pw}" height="30" rx="15" fill="{pbg}" fill-opacity="{halo_opacity}" stroke="{pbd}" stroke-width="1"/>\n'
-            f'    <g transform="translate(11, 9)">{icon_svg(icon, pal["pill_icon"])}</g>\n'
-            f'    <text x="29" y="19" fill="{pal["pill_text"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="10.0" font-weight="500" letter-spacing="0.45">{html.escape(label)}</text>\n'
+            f'    <rect x="0" y="0" width="{pw}" height="28" rx="14" fill="{pbg}" fill-opacity="{halo_opacity}" stroke="{pbd}" stroke-width="1"/>\n'
+            f'    <g transform="translate(10, 8)">{icon_svg(icon, pal["pill_icon"])}</g>\n'
+            f'    <text x="27" y="18" fill="{pal["pill_text"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="9.8" font-weight="500" letter-spacing="0.3">{html.escape(label)}</text>\n'
             f'  </g>'
         )
     pills_xml = "\n".join(pill_nodes)
 
+    caption_color = accent_glow if today_info["is_special"] else pal["muted"]
+    special_dot = (
+        f'<circle class="live-dot" cx="{860 - len(today_info["caption"]) * 7.75 - 14:.1f}" cy="240" r="3.0" fill="{accent_glow}"/>'
+        if today_info["is_special"] else ""
+    )
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">
-  <title id="title">Ayana Sagara — Systems, AI &amp; Full-Stack Engineer</title>
-  <desc id="desc">Transparent animated ASCII particle wave hero banner synced to @Ayanabs avatar palette.</desc>
+  <title id="title">Ayana Sagara — {html.escape(today_info["line1"])} {html.escape(today_info["line2"])}</title>
+  <desc id="desc">Pure-character scrambling hero banner with live Sri Lanka date and special days synced to @Ayanabs avatar palette.</desc>
   <defs>
-    <radialGradient id="avatarAmbient" cx="59%" cy="48%" r="44%">
+    <radialGradient id="avatarAmbient" cx="72%" cy="46%" r="42%">
       <stop offset="0%" stop-color="{accent_glow}" stop-opacity="{glow_opacity}"/>
       <stop offset="100%" stop-color="{accent_glow}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="maskH" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#000000"/>
-      <stop offset="34%" stop-color="#000000"/>
-      <stop offset="52%" stop-color="#ffffff"/>
-      <stop offset="93%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#000000"/>
-    </linearGradient>
-    <linearGradient id="maskV" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#000000"/>
-      <stop offset="12%" stop-color="#ffffff"/>
-      <stop offset="78%" stop-color="#ffffff"/>
-      <stop offset="90%" stop-color="#000000"/>
-      <stop offset="100%" stop-color="#000000"/>
-    </linearGradient>
-    <mask id="waveFadeH">
-      <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#maskH)"/>
-    </mask>
-    <mask id="waveMask">
-      <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#maskV)"/>
-{pill_mask_cutouts}
-    </mask>
     <style>
-      .mono-wave text {{
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        fill: {pal["particle"]};
-        text-anchor: middle;
-        dominant-baseline: central;
-      }}
-      .name-wave text {{
+      .name-chars text {{
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         fill: {pal["title"]};
+        text-anchor: middle;
+        dominant-baseline: central;
+        font-weight: 600;
+      }}
+      .date-chars text {{
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        fill: {accent_glow};
         text-anchor: middle;
         dominant-baseline: central;
         font-weight: 600;
@@ -643,25 +702,15 @@ def render_banner(theme: str, palette: dict, particles: list[dict], name_particl
     </style>
   </defs>
 
-  <!-- Subtle avatar-tinted ambient glow fading to full transparency -->
   <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#avatarAmbient)"/>
-
-  <!-- True-transparent masked ASCII particle ribbon -->
-  <g mask="url(#waveFadeH)">
-    <g mask="url(#waveMask)" class="mono-wave">
-{particles_xml}
-    </g>
-  </g>
-
-{pills_xml}
 
   <g transform="translate(46, 64)">
     <circle class="live-dot" cx="5" cy="6" r="3.4" fill="{pal["live_dot"]}"/>
     <text x="15" y="9.5" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
   </g>
 
-  <!-- Particle-formed Ayana Sagara (dots + a,y,n,s,g,r micro-glyphs) -->
-  <g class="name-wave" aria-label="Ayana Sagara">
+  <!-- 100% character-formed Ayana Sagara (no circles) -->
+  <g class="name-chars" aria-label="Ayana Sagara">
 {name_particles_xml}
   </g>
 
@@ -670,7 +719,20 @@ def render_banner(theme: str, palette: dict, particles: list[dict], name_particl
     <text x="0" y="21" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
   </g>
 
-  <line x1="46" y1="322" x2="854" y2="322" stroke="{pal["rule"]}" stroke-width="1"/>
+  <!-- Subtle vertical hairline separating name and live date -->
+  <line x1="432" y1="86" x2="432" y2="250" stroke="{pal["rule"]}" stroke-width="0.8" stroke-opacity="0.45"/>
+
+  <!-- 100% character-formed live Sri Lanka date -->
+  <g class="date-chars" aria-label="{html.escape(today_info["line1"])} {html.escape(today_info["line2"])}">
+{date_particles_xml}
+  </g>
+
+  {special_dot}
+  <text x="860" y="244" text-anchor="end" fill="{caption_color}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="600" letter-spacing="1.1">{html.escape(today_info["caption"])}</text>
+
+{pills_xml}
+
+  <line x1="46" y1="322" x2="860" y2="322" stroke="{pal["rule"]}" stroke-width="1"/>
   <text x="46" y="344" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">GITHUB.COM/AYANABS</text>
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="{pal["logo"]}">
@@ -763,10 +825,10 @@ def render_divider(theme: str, palette: dict) -> str:
 
 
 SNAKE_COLS = 53
-SNAKE_ROWS = 3
-SNAKE_LANES = 4          # one scattered-square snake grid per divider in README.md
-LANE_SECONDS = 8.0       # time the snake spends winding across one lane
-LANE_PAUSE = 2.0         # brief pause after lane 3 before squares refill
+SNAKE_ROWS = 4
+SNAKE_LANES = 4          # one transparent floating-square Pac-Man/snk lane per divider
+LANE_SECONDS = 8.5       # time the snake spends hunting down squares in one lane
+LANE_PAUSE = 1.8         # brief pause before squares respawn
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
 
@@ -808,14 +870,16 @@ def build_lane_grid_and_path(lane: int, levels: list[int]) -> tuple[dict[tuple[i
 
     # Sample active contribution colors from the user's real calendar (or balanced defaults)
     active_pool = [lv for lv in levels if lv > 0] or [1, 1, 2, 2, 3, 4]
-    n_squares = rng.randint(18, 25)
+    n_squares = rng.randint(14, 19)
 
-    # Place colored squares randomly across cols 2..50, rows 0..2
+    # Give each lane a distinct random spatial scatter (no uniform grid feel!)
     candidates = [(c, r) for c in range(2, SNAKE_COLS - 2) for r in range(SNAKE_ROWS)]
     rng.shuffle(candidates)
     grid: dict[tuple[int, int], int] = {}
     for pos in candidates[:n_squares]:
-        grid[pos] = rng.choice(active_pool)
+        # Bias slightly toward visible mid/high commit shades since empty cells are transparent
+        lvl = rng.choice(active_pool)
+        grid[pos] = max(2, lvl) if rng.random() < 0.45 else lvl
 
     forward = lane % 2 == 0
     # Order targets along travel axis so the snake weaves forward eating every square cleanly
@@ -862,9 +926,9 @@ def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -
     grid, path = build_lane_grid_and_path(lane, levels)
     n_steps = len(path)
 
-    # Platane/snk exact geometry: 16px pitch, 12x12 rounded squares, rx=2
+    # Exact Platane/snk cell pitch (16px) on a transparent 53x4 canvas
     pitch = 16
-    w, h = 880, 64
+    w, h = 880, 80
     vb_x, vb_y = -16, -8
 
     cycle = SNAKE_LANES * LANE_SECONDS + LANE_PAUSE
@@ -884,13 +948,13 @@ def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -
         if pos in grid and pos not in eaten_at:
             eaten_at[pos] = step_pct(step_idx)
 
-    # Direct hex colors (works identically across browsers, mobile SVG engines, and rsvg-convert)
+    # Direct hex colors with TRANSPARENT empty background (only commit squares float!)
     css = [
-        f".c{{shape-rendering:geometricPrecision;fill:{dots[0]};stroke-width:1px;stroke:{cell_border};width:12px;height:12px}}",
+        f".c{{shape-rendering:geometricPrecision;width:12px;height:12px}}",
         f".s{{shape-rendering:geometricPrecision;fill:{snake_color};opacity:0}}",
     ]
 
-    # Cell eating keyframes: colored until the head steps on it, empty until end of cycle
+    # Cell eating keyframes: colored square floats until eaten, then vanishes to transparent
     cell_classes: dict[tuple[int, int], str] = {}
     for idx, (pos, lvl) in enumerate(grid.items()):
         p = eaten_at.get(pos)
@@ -901,21 +965,21 @@ def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -
         p_after = min(p + 0.04, 96.5)
         col_hex = dots[lvl]
         css.append(
-            f"@keyframes {cls}{{0%,{p:.2f}%{{fill:{col_hex}}}{p_after:.2f}%,97.5%{{fill:{dots[0]}}}100%{{fill:{col_hex}}}}}"
+            f"@keyframes {cls}{{0%,{p:.2f}%{{opacity:1}}{p_after:.2f}%,97.5%{{opacity:0}}100%{{opacity:1}}}}"
         )
         css.append(f".c.{cls}{{fill:{col_hex};animation:{cls} {cycle}s linear infinite}}")
 
-    # Build grid cell rects
+    # Draw ONLY the colored commit squares — empty grid cells stay 100% transparent
     cells_xml = []
-    for c in range(SNAKE_COLS):
-        for r in range(SNAKE_ROWS):
-            x = c * pitch + 2
-            y = r * pitch + 2
-            cls = cell_classes.get((c, r))
-            if cls:
-                cells_xml.append(f'<rect class="c {cls}" x="{x}" y="{y}" width="12" height="12" rx="2" ry="2" fill="{dots[grid[(c, r)]]}"/>')
-            else:
-                cells_xml.append(f'<rect class="c" x="{x}" y="{y}" width="12" height="12" rx="2" ry="2" fill="{dots[0]}"/>')
+    for (c, r), lvl in sorted(grid.items()):
+        cls = cell_classes.get((c, r))
+        if not cls:
+            continue
+        x = c * pitch + 2
+        y = r * pitch + 2
+        cells_xml.append(
+            f'<rect class="c {cls}" x="{x}" y="{y}" width="12" height="12" rx="2.5" ry="2.5" fill="{dots[lvl]}"/>'
+        )
 
     # Exact Platane/snk tapering snake segments (s0 head -> s3 tail)
     seg_specs = [
@@ -1069,6 +1133,7 @@ def main() -> int:
     parser.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "Ayanabs"))
     parser.add_argument("--avatar-file", type=Path, help="Use a local image instead of fetching from GitHub")
     parser.add_argument("--repos", nargs="*", help="Override repository names instead of fetching from GitHub")
+    parser.add_argument("--date", help="Override ISO date (YYYY-MM-DD) for testing special days")
     parser.add_argument("--force", action="store_true", help="Regenerate even if avatar and repos are unchanged")
     parser.add_argument("--lanes-only", action="store_true", help="Regenerate only the snk-style divider lane SVGs")
     args = parser.parse_args()
@@ -1088,7 +1153,7 @@ def main() -> int:
                 )
         state["contrib_sha256"] = hashlib.sha256(bytes(levels)).hexdigest()
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-        print(f"Regenerated {SNAKE_LANES * 2} snk-style divider lanes.")
+        print(f"Regenerated {SNAKE_LANES * 2} transparent floating-square snake lanes.")
         return 0
 
     if args.avatar_file:
@@ -1097,10 +1162,11 @@ def main() -> int:
         img_bytes = fetch_avatar_bytes(args.user)
 
     if args.repos:
-        repo_names = args.repos[: len(PILL_SLOTS)]
+        repo_names = args.repos[:6]
     else:
-        repo_names = fetch_latest_repos(args.user, limit=len(PILL_SLOTS))
+        repo_names = fetch_latest_repos(args.user, limit=6)
 
+    today_info = get_today_info(args.date)
     avatar_sha = hashlib.sha256(img_bytes).hexdigest()
     prev_state = {}
     if STATE_PATH.exists():
@@ -1111,11 +1177,12 @@ def main() -> int:
 
     avatar_changed = prev_state.get("avatar_sha256") != avatar_sha
     repos_changed = prev_state.get("repos") != repo_names
+    date_changed = prev_state.get("date_key") != today_info["key"]
     contrib_changed = prev_state.get("contrib_sha256") != contrib_sha
     lanes_missing = not (ASSETS_DIR / f"snake-lane-{SNAKE_LANES - 1}-dark.svg").exists()
 
-    if not args.force and not avatar_changed and not repos_changed and not contrib_changed and not lanes_missing:
-        print(f"Avatar ({avatar_sha[:12]}), repos and contributions unchanged; skipping regeneration.")
+    if not args.force and not avatar_changed and not repos_changed and not date_changed and not contrib_changed and not lanes_missing:
+        print(f"Everything unchanged ({avatar_sha[:12]}, {today_info['key']}); skipping regeneration.")
         write_gh_output("changed", "false")
         write_gh_output("theme_changed", "false")
         return 0
@@ -1125,13 +1192,13 @@ def main() -> int:
     else:
         palette = extract_palette(img_bytes)
 
-    particles = generate_particles(seed=42)
     name_particles = generate_name_particles(seed=99)
+    date_particles = generate_date_particles(today_info, seed=2026)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (ASSETS_DIR / f"banner-{theme}.svg").write_text(
-            render_banner(theme, palette, particles, name_particles, repo_names), encoding="utf-8"
+            render_banner(theme, palette, name_particles, date_particles, today_info, repo_names), encoding="utf-8"
         )
         if args.force or avatar_changed or not (ASSETS_DIR / f"stack-{theme}.svg").exists():
             (ASSETS_DIR / f"stack-{theme}.svg").write_text(
@@ -1152,6 +1219,7 @@ def main() -> int:
     state = {
         "avatar_sha256": avatar_sha,
         "repos": repo_names,
+        "date_key": today_info["key"],
         "contrib_sha256": contrib_sha,
         "palette": palette,
     }
@@ -1162,9 +1230,8 @@ def main() -> int:
     snake_dark_arg = f'dist/snake-dark.svg?color_snake={snake["snake_dark"]}&color_dots={",".join(snake["dots_dark"])}'
 
     print(
-        f"Synced (avatar_changed={avatar_changed}, repos_changed={repos_changed}, "
-        f"contrib_changed={contrib_changed}) | "
-        f"repos={repo_names} | primary dark={palette['accent_dark']} light={palette['accent_light']}"
+        f"Synced (avatar={avatar_changed}, repos={repos_changed}, date={date_changed}, contrib={contrib_changed}) | "
+        f"date='{today_info['key']}' | primary dark={palette['accent_dark']} light={palette['accent_light']}"
     )
     write_gh_output("changed", "true")
     write_gh_output("theme_changed", "true" if (args.force or avatar_changed) else "false")

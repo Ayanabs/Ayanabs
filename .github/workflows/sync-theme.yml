@@ -2,7 +2,9 @@ name: Sync theme & repos from GitHub
 
 on:
   schedule:
-    # Check every 3 hours for avatar or new repository changes
+    # Daily right after midnight Sri Lanka time (00:05 SLST = 18:35 UTC) for live date & Poya days
+    - cron: "35 18 * * *"
+    # Check every 3 hours for avatar, repo, or contribution changes
     - cron: "0 */3 * * *"
 
   workflow_dispatch:
