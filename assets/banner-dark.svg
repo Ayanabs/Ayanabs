@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+  <title id="title">Ayana Sagara — Software Engineer</title>
+  <desc id="desc">Profile banner for Ayana Sagara (@Ayanabs), Software Engineer focused on full-stack, mobile, and AI-powered systems.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="55%" stop-color="#111722"/>
+      <stop offset="100%" stop-color="#0f1320"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff"/>
+      <stop offset="50%" stop-color="#a371f7"/>
+      <stop offset="100%" stop-color="#3fb950"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#30363d"/>
+      <stop offset="50%" stop-color="#388bfd" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#30363d"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPurple" cx="85%" cy="80%" r="50%">
+      <stop offset="0%" stop-color="#8957e5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8957e5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#30363d" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="898.5" height="218.5" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="900" height="220" fill="url(#bg)"/>
+    <rect width="900" height="220" fill="url(#grid)"/>
+    <rect width="900" height="220" fill="url(#glowBlue)"/>
+    <rect width="900" height="220" fill="url(#glowPurple)"/>
+    <rect x="0" y="0" width="900" height="3" fill="url(#accent)"/>
+
+    <!-- Left content -->
+    <g transform="translate(52, 46)">
+      <!-- Eyebrow pill -->
+      <rect x="0" y="0" width="188" height="26" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+      <circle cx="15" cy="13" r="4" fill="#3fb950"/>
+      <text x="27" y="17.5" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">open to opportunities</text>
+
+      <!-- Name -->
+      <text x="0" y="72" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Ayana Sagara</text>
+
+      <!-- Role subtitle -->
+      <text x="0" y="103" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Software Engineer  ·  Full-Stack  ·  Mobile  ·  AI Systems</text>
+
+      <!-- Meta row -->
+      <g transform="translate(0, 126)" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+        <!-- Pin icon -->
+        <path d="M6 0C2.69 0 0 2.69 0 6c0 4.5 6 10 6 10s6-5.5 6-10c0-3.31-2.69-6-6-6zm0 8.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z" fill="#58a6ff" transform="translate(0, -1) scale(0.88)"/>
+        <text x="17" y="10" fill="#8b949e">Colombo, Sri Lanka</text>
+        <text x="158" y="10" fill="#484f58">/</text>
+        <text x="173" y="10" fill="#58a6ff">@Ayanabs</text>
+      </g>
+    </g>
+
+    <!-- Right minimal terminal card -->
+    <g transform="translate(564, 40)">
+      <rect x="0" y="0" width="284" height="140" rx="10" fill="#0d1117" fill-opacity="0.88" stroke="#30363d" stroke-width="1"/>
+      <line x1="0" y1="28" x2="284" y2="28" stroke="#21262d" stroke-width="1"/>
+      <circle cx="15" cy="14" r="4" fill="#ff7b72" fill-opacity="0.85"/>
+      <circle cx="29" cy="14" r="4" fill="#d29922" fill-opacity="0.85"/>
+      <circle cx="43" cy="14" r="4" fill="#3fb950" fill-opacity="0.85"/>
+      <text x="142" y="18" text-anchor="middle" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">profile.ts</text>
+
+      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+        <text x="16" y="52" fill="#ff7b72">const</text>
+        <text x="58" y="52" fill="#79c0ff">dev</text>
+        <text x="86" y="52" fill="#c9d1d9">= {</text>
+
+        <text x="28" y="72" fill="#c9d1d9">focus:</text>
+        <text x="76" y="72" fill="#a5d6ff">["web", "mobile", "AI"],</text>
+
+        <text x="28" y="92" fill="#c9d1d9">stack:</text>
+        <text x="76" y="92" fill="#a5d6ff">["TS", "Py", "Java", "Rs"],</text>
+
+        <text x="28" y="112" fill="#c9d1d9">mindset:</text>
+        <text x="90" y="112" fill="#7ee787">"build &amp; ship",</text>
+
+        <text x="16" y="130" fill="#c9d1d9">};</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="218.5" rx="16" fill="none" stroke="url(#borderGrad)" stroke-width="1.2"/>
+</svg>

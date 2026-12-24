@@ -1,104 +1,160 @@
-<h2 align="left">Hello there!</h2>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+    <img alt="Ayana Sagara — Software Engineer" src="./assets/banner-dark.svg" width="100%" />
+  </picture>
+</div>
 
-###
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&pause=1500&color=58A6FF&center=true&vCenter=true&width=640&height=34&lines=Building+full-stack%2C+mobile+%26+AI-powered+systems;Turning+complex+problems+into+clean%2C+usable+software;Always+learning%2C+shipping+%26+iterating" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&pause=1500&color=0969DA&center=true&vCenter=true&width=640&height=34&lines=Building+full-stack%2C+mobile+%26+AI-powered+systems;Turning+complex+problems+into+clean%2C+usable+software;Always+learning%2C+shipping+%26+iterating" />
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=16&pause=1500&color=58A6FF&center=true&vCenter=true&width=640&height=34&lines=Building+full-stack%2C+mobile+%26+AI-powered+systems;Turning+complex+problems+into+clean%2C+usable+software;Always+learning%2C+shipping+%26+iterating" alt="Typing animation" />
+  </picture>
+</div>
 
-<img align="right" height="200" src="https://images.squarespace-cdn.com/content/v1/5769fc401b631bab1addb2ab/1541580611624-TE64QGKRJG8SWAIUS7NS/ke17ZwdGBToddI8pDm48kPoswlzjSVMM-SxOp7CV59BZw-zPPgdn4jUwVcJE1ZvWQUxwkmyExglNqGp0IvTJZamWLI2zvYWH8K3-s_4yszcp2ryTI0HqTOaaUohrI8PI6FXy8c9PWtBlqAVlUS5izpdcIXDZqDYvprRqZ29Pw0o/coding-freak.gif" />
-
-###
-
-<p align="left">
-I'm Ayana Sagara, an aspiring Software Engineer passionate about building innovative digital solutions and continuously improving my skills in software development. I enjoy solving complex problems, creating user-focused applications, and exploring modern technologies to develop impactful experiences.
-
-I’m particularly interested in full-stack development, mobile applications, and AI-powered systems, and I’m always eager to learn, collaborate, and grow within the tech industry.
-###
-
-<br clear="both">
-
-<div align="right">
-  <img  src="https://visitor-badge.laobi.icu/badge?page_id=Ayanabs.Ayanabs&left_color=crimson&left_text=Profile%20Views" alt="Profile views badge" />
-  <a href="https://www.instagram.com/ayan.__.a/" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/instagram/default.svg" width="37" height="25" alt="instagram logo" />
-  </a>
-  <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/discord/default.svg" width="37" height="25" alt="discord logo" />
-  <a href="ayanasagara.mail@gmail.com" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/gmail/default.svg" width="37" height="25" alt="gmail logo" />
-  </a>
+<p align="center">
   <a href="https://www.linkedin.com/in/ayana-sagara" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/linkedin/default.svg" width="37" height="25" alt="linkedin logo" />
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
-  
-</div>
+  <a href="mailto:ayanasagara.mail@gmail.com">
+    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="https://www.instagram.com/ayan.__.a/" target="_blank">
+    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
+  </a>
+  <img src="https://komarev.com/ghpvc/?username=Ayanabs&style=for-the-badge&color=58a6ff&label=VIEWS" alt="Profile views" />
+</p>
 
-<br clear="both">
+---
 
-<h2 align="left">Techs</h2>
+### About Me
 
-###
+I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, focused on building practical, user-friendly software end to end.
 
-<br clear="both">
+- **Building** — full-stack web apps, mobile experiences, and AI-powered assistants
+- **Exploring** — developer tooling, local inference workflows, and automation
+- **Open to** — software engineering opportunities, collaborations, and interesting technical problems
+
+---
+
+### Featured Projects
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Ayanabs/infur-releases">Infur Releases</a></h4>
+      <p>Prebuilt binary releases and cross-platform installers for <strong>Infur</strong>. Automatically detects OS, CPU architecture, SIMD support, RAM, and NVIDIA GPU capabilities to configure the right build.</p>
+      <p><code>Shell</code> · <code>PowerShell</code> · <code>CLI</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Ayanabs/ARIA-Langchain-V3">ARIA-Langchain-V3</a></h4>
+      <p>An organizational AI data assistant built with Python and LangChain, complete with preflight checks, live/offline test suites, and modular service tooling.</p>
+      <p><code>Python</code> · <code>LangChain</code> · <code>pytest</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Ayanabs/ExpenseTrackerOG">Spendless (ExpenseTrackerOG)</a></h4>
+      <p>AI-powered mobile expense tracker featuring receipt OCR (Tesseract + Groq LLaMA), real-time bank SMS parsing, budgeting alerts, and cloud sync.</p>
+      <p><code>TypeScript</code> · <code>React Native</code> · <code>Python</code> · <code>Firebase</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Ayanabs/ARIA-SpringBoot">ARIA-SpringBoot</a></h4>
+      <p>Java &amp; Spring Boot backend service supporting the ARIA platform with structured APIs and JDBC data integration.</p>
+      <p><code>Java</code> · <code>Spring Boot</code> · <code>JDBC</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Ayanabs/WhatsappCB">WhatsappCB</a></h4>
+      <p>Node.js WhatsApp automation bot with QR-based session onboarding and environment-driven configuration.</p>
+      <p><code>JavaScript</code> · <code>Node.js</code> · <code>Automation</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <h4><a href="https://github.com/Ayanabs/LuxeLane">LuxeLane</a></h4>
+      <p>Responsive web storefront crafted for a luxury fashion boutique with clean visual layout and interactive UI.</p>
+      <p><code>HTML</code> · <code>CSS</code> · <code>JavaScript</code></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+### Tech Stack
+
+<table>
+  <tr>
+    <td align="left" width="180"><strong>Languages</strong></td>
+    <td align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,js,java,rust,cpp,cs,c,dart,php&theme=dark" />
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,java,rust,cpp,cs,c,dart,php&theme=light" />
+        <img src="https://skillicons.dev/icons?i=py,ts,js,java,rust,cpp,cs,c,dart,php&theme=dark" alt="Languages" height="40" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td align="left"><strong>Backend &amp; Data</strong></td>
+    <td align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,flask,spring,mysql,firebase,html,css&theme=dark" />
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs,flask,spring,mysql,firebase,html,css&theme=light" />
+        <img src="https://skillicons.dev/icons?i=nodejs,flask,spring,mysql,firebase,html,css&theme=dark" alt="Backend and Data" height="40" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td align="left"><strong>Frontend &amp; Mobile</strong></td>
+    <td align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,flutter,bootstrap,jquery&theme=dark" />
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react,flutter,bootstrap,jquery&theme=light" />
+        <img src="https://skillicons.dev/icons?i=react,flutter,bootstrap,jquery&theme=dark" alt="Frontend and Mobile" height="40" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td align="left"><strong>Tools &amp; Embedded</strong></td>
+    <td align="left">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker,git,github,vscode,androidstudio,arduino&theme=dark" />
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=docker,git,github,vscode,androidstudio,arduino&theme=light" />
+        <img src="https://skillicons.dev/icons?i=docker,git,github,vscode,androidstudio,arduino&theme=dark" alt="Tools and Embedded" height="40" />
+      </picture>
+    </td>
+  </tr>
+</table>
+
+---
+
+### GitHub Stats
 
 <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="40" alt="javascript logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="40" alt="react logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" height="40" alt="androidstudio logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" height="40" alt="apache logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" height="40" alt="arduino logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" height="40" alt="bootstrap logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" height="40" alt="c logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" height="40" alt="csharp logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" height="40" alt="dart logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" height="40" alt="docker logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" height="40" alt="flutter logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" height="40" alt="flask logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="40" alt="github logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="40" alt="git logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="40" alt="html5 logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gimp/gimp-original.svg" height="40" alt="gimp logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jetbrains/jetbrains-original.svg" height="40" alt="jetbrains logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" height="40" alt="jquery logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="40" alt="mysql logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" height="40" alt="npm logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="40" alt="nodejs logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" height="40" alt="php logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="python logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" height="40" alt="vscode logo" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" height="40" alt="visualstudio logo" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&ring_color=58a6ff" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=f6f8fa&title_color=0969da&icon_color=0969da&text_color=24292f&ring_color=0969da" />
+    <img height="170" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9&ring_color=58a6ff" alt="GitHub Stats" />
+  </picture>
+  &nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=f6f8fa&title_color=0969da&text_color=24292f" />
+    <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=0d1117&title_color=58a6ff&text_color=c9d1d9" alt="Top Languages" />
+  </picture>
 </div>
 
-###
-
-<h2 align="left">GitHub Stats</h2> 
+<br />
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Ayanabs&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=true&count_private=true&disable_animations=false&theme=dracula&locale=en&hide_border=false&order=1" height="150" alt="stats graph" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&theme=dracula&hide_border=false&order=2" height="150" alt="languages graph" />
-  <img src="https://github-profile-trophy.vercel.app?username=Ayanabs&theme=dracula&column=-1&row=1&margin-w=8&margin-h=8&no-bg=false&no-frame=false&order=4" height="150" alt="trophy graph" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" />
+    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" width="100%" />
+  </picture>
 </div>
 
-###
-
-<img src="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" alt="Snake animation" />
+<p align="center">
+  <sub>Thanks for stopping by — feel free to reach out or explore my repositories!</sub>
+</p>
