@@ -1,95 +1,477 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
   <title id="title">Ayana Sagara — Software Engineer</title>
-  <desc id="desc">Profile banner for Ayana Sagara (@Ayanabs), Software Engineer focused on full-stack, mobile, and AI-powered systems.</desc>
+  <desc id="desc">Minimal animated ASCII particle wave hero banner for Ayana Sagara (@Ayanabs).</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#111722"/>
-      <stop offset="100%" stop-color="#0f1320"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#58a6ff"/>
-      <stop offset="50%" stop-color="#a371f7"/>
-      <stop offset="100%" stop-color="#3fb950"/>
-    </linearGradient>
-    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#30363d"/>
-      <stop offset="50%" stop-color="#388bfd" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#30363d"/>
-    </linearGradient>
-    <radialGradient id="glowBlue" cx="18%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#1f6feb" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#1f6feb" stop-opacity="0"/>
+    <radialGradient id="bgGlow" cx="64%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#0e1013" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0a0b0d" stop-opacity="1"/>
     </radialGradient>
-    <radialGradient id="glowPurple" cx="85%" cy="80%" r="50%">
-      <stop offset="0%" stop-color="#8957e5" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#8957e5" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#30363d" stroke-width="0.6" stroke-opacity="0.35"/>
-    </pattern>
-    <clipPath id="cardClip">
-      <rect x="0.75" y="0.75" width="898.5" height="218.5" rx="16"/>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a0b0d" stop-opacity="0.96"/>
+      <stop offset="30%" stop-color="#0a0b0d" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#0a0b0d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="topFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0b0d" stop-opacity="0.88"/>
+      <stop offset="14%" stop-color="#0a0b0d" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#0a0b0d" stop-opacity="0"/>
+      <stop offset="90%" stop-color="#0a0b0d" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0a0b0d" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect x="0.75" y="0.75" width="898.5" height="358.5" rx="14"/>
     </clipPath>
+    <style>
+      .mono-wave text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        fill: #e8ecef;
+        text-anchor: middle;
+        dominant-baseline: central;
+      }
+            @keyframes w0 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(10.0px, 0.0px); opacity: 1; } 66% { transform: translate(-6.2px, -6.6px); opacity: 0.68; } }
+      .g0 { animation: w0 7.2s ease-in-out -0.0s infinite; }
+      @keyframes w1 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(8.1px, 4.1px); opacity: 1; } 66% { transform: translate(-10.4px, -2.7px); opacity: 0.68; } }
+      .g1 { animation: w1 8.1s ease-in-out -0.85s infinite; }
+      @keyframes w2 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(3.1px, 6.7px); opacity: 1; } 66% { transform: translate(-10.6px, 2.3px); opacity: 0.68; } }
+      .g2 { animation: w2 9.0s ease-in-out -1.7s infinite; }
+      @keyframes w3 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(-3.1px, 6.7px); opacity: 1; } 66% { transform: translate(-6.7px, 6.3px); opacity: 0.68; } }
+      .g3 { animation: w3 9.9s ease-in-out -2.55s infinite; }
+      @keyframes w4 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(-8.1px, 4.1px); opacity: 1; } 66% { transform: translate(-0.3px, 8.0px); opacity: 0.68; } }
+      .g4 { animation: w4 10.8s ease-in-out -3.4s infinite; }
+      @keyframes w5 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(-10.0px, 0.0px); opacity: 1; } 66% { transform: translate(6.2px, 6.6px); opacity: 0.68; } }
+      .g5 { animation: w5 7.2s ease-in-out -4.25s infinite; }
+      @keyframes w6 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(-8.1px, -4.1px); opacity: 1; } 66% { transform: translate(10.4px, 2.7px); opacity: 0.68; } }
+      .g6 { animation: w6 8.1s ease-in-out -5.1s infinite; }
+      @keyframes w7 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(-3.1px, -6.7px); opacity: 1; } 66% { transform: translate(10.6px, -2.3px); opacity: 0.68; } }
+      .g7 { animation: w7 9.0s ease-in-out -5.95s infinite; }
+      @keyframes w8 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(3.1px, -6.7px); opacity: 1; } 66% { transform: translate(6.7px, -6.3px); opacity: 0.68; } }
+      .g8 { animation: w8 9.9s ease-in-out -6.8s infinite; }
+      @keyframes w9 { 0%, 100% { transform: translate(0px, 0px); opacity: 0.92; } 33% { transform: translate(8.1px, -4.1px); opacity: 1; } 66% { transform: translate(0.3px, -8.0px); opacity: 0.68; } }
+      .g9 { animation: w9 10.8s ease-in-out -7.65s infinite; }
+      
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.88); }
+}
+.live-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseDot 2.8s ease-in-out infinite;
+}
+@keyframes cycle1 {
+  0%, 20% { opacity: 0.85; transform: translateY(0px); }
+  24% { opacity: 0; transform: translateY(-5px); }
+  95% { opacity: 0; transform: translateY(5px); }
+  100% { opacity: 0.85; transform: translateY(0px); }
+}
+.c1 { animation: cycle1 12s ease-in-out infinite; }
+.c2 { animation: cycle1 12s ease-in-out -9s infinite; }
+.c3 { animation: cycle1 12s ease-in-out -6s infinite; }
+.c4 { animation: cycle1 12s ease-in-out -3s infinite; }
+.d1 { animation: cycle1 12s ease-in-out -1.5s infinite; }
+.d2 { animation: cycle1 12s ease-in-out -10.5s infinite; }
+.d3 { animation: cycle1 12s ease-in-out -7.5s infinite; }
+.d4 { animation: cycle1 12s ease-in-out -4.5s infinite; }
+
+    </style>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="900" height="220" fill="url(#bg)"/>
-    <rect width="900" height="220" fill="url(#grid)"/>
-    <rect width="900" height="220" fill="url(#glowBlue)"/>
-    <rect width="900" height="220" fill="url(#glowPurple)"/>
-    <rect x="0" y="0" width="900" height="3" fill="url(#accent)"/>
+  <g clip-path="url(#frame)">
+    <rect width="900" height="360" fill="url(#bgGlow)"/>
 
-    <!-- Left content -->
-    <g transform="translate(52, 46)">
-      <!-- Eyebrow pill -->
-      <rect x="0" y="0" width="188" height="26" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-      <circle cx="15" cy="13" r="4" fill="#3fb950"/>
-      <text x="27" y="17.5" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">open to opportunities</text>
-
-      <!-- Name -->
-      <text x="0" y="72" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">Ayana Sagara</text>
-
-      <!-- Role subtitle -->
-      <text x="0" y="103" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400">Software Engineer  ·  Full-Stack  ·  Mobile  ·  AI Systems</text>
-
-      <!-- Meta row -->
-      <g transform="translate(0, 126)" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
-        <!-- Pin icon -->
-        <path d="M6 0C2.69 0 0 2.69 0 6c0 4.5 6 10 6 10s6-5.5 6-10c0-3.31-2.69-6-6-6zm0 8.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z" fill="#58a6ff" transform="translate(0, -1) scale(0.88)"/>
-        <text x="17" y="10" fill="#8b949e">Colombo, Sri Lanka</text>
-        <text x="158" y="10" fill="#484f58">/</text>
-        <text x="173" y="10" fill="#58a6ff">@Ayanabs</text>
-      </g>
+    <!-- Animated 3D ASCII + dot ribbon -->
+    <g class="mono-wave">
+    <g class="g0">
+      <text x="468.5" y="7.5" font-size="9.0" fill-opacity="0.72">e</text>
+      <text x="419.7" y="17.2" font-size="8.5" fill-opacity="0.54">c</text>
+      <circle cx="405.9" cy="29.7" r="1.39" fill="#ffffff" fill-opacity="0.57"/>
+      <text x="818.6" y="119.3" font-size="9.7" fill-opacity="0.27">n</text>
+      <circle cx="856.5" cy="82.5" r="1.29" fill="#ffffff" fill-opacity="0.18"/>
+      <text x="756.9" y="235.6" font-size="9.4" fill-opacity="0.23">s</text>
+      <text x="782.9" y="62.3" font-size="8.0" fill-opacity="0.23">u</text>
+    </g>
+    <g class="g1">
+      <text x="518.9" y="7.3" font-size="9.4" fill-opacity="0.49">u</text>
+      <text x="552.0" y="11.2" font-size="9.7" fill-opacity="0.46">d</text>
+      <text x="504.8" y="16.6" font-size="9.4" fill-opacity="0.39">v</text>
+      <text x="536.2" y="12.5" font-size="9.7" fill-opacity="0.6">a</text>
+      <circle cx="459.3" cy="25.7" r="2.84" fill="#ffffff" fill-opacity="0.09"/>
+      <circle cx="459.3" cy="25.7" r="1.29" fill="#ffffff" fill-opacity="0.67"/>
+      <text x="498.5" y="26.9" font-size="9.3" fill-opacity="0.49">s</text>
+      <text x="447.7" y="28.5" font-size="8.7" fill-opacity="0.51">e</text>
+      <text x="459.3" y="33.2" font-size="9.0" fill-opacity="0.46">v</text>
+      <text x="412.6" y="36.7" font-size="8.2" fill-opacity="0.41">v</text>
+      <text x="422.1" y="34.3" font-size="8.6" fill-opacity="0.54">s</text>
+      <text x="454.2" y="36.6" font-size="9.0" fill-opacity="0.43">t</text>
+      <text x="398.5" y="39.6" font-size="8.2" fill-opacity="0.53">c</text>
+      <text x="424.5" y="51.3" font-size="8.6" fill-opacity="0.53">e</text>
+      <text x="406.8" y="57.1" font-size="8.2" fill-opacity="0.54">t</text>
+      <circle cx="429.1" cy="54.8" r="1.0" fill="#ffffff" fill-opacity="0.53"/>
+      <text x="410.7" y="69.0" font-size="8.3" fill-opacity="0.45">a</text>
+      <text x="827.1" y="165.4" font-size="8.2" fill-opacity="0.14">u</text>
+    </g>
+    <g class="g2">
+      <circle cx="600.6" cy="9.2" r="2.08" fill="#ffffff" fill-opacity="0.62"/>
+      <text x="635.8" y="15.9" font-size="10.2" fill-opacity="0.95">i</text>
+      <circle cx="574.1" cy="25.6" r="1.45" fill="#ffffff" fill-opacity="0.62"/>
+      <text x="608.2" y="20.6" font-size="10.4" fill-opacity="0.94">o</text>
+      <text x="520.5" y="34.2" font-size="9.7" fill-opacity="0.59">e</text>
+      <text x="553.2" y="26.7" font-size="10.1" fill-opacity="0.63">e</text>
+      <text x="473.6" y="32.8" font-size="9.4" fill-opacity="0.54">i</text>
+      <circle cx="500.6" cy="35.6" r="1.04" fill="#ffffff" fill-opacity="0.46"/>
+      <circle cx="517.0" cy="36.8" r="2.18" fill="#ffffff" fill-opacity="0.62"/>
+      <text x="475.3" y="51.2" font-size="9.3" fill-opacity="0.53">r</text>
+      <circle cx="482.4" cy="46.4" r="0.9" fill="#ffffff" fill-opacity="0.51"/>
+      <text x="431.5" y="56.0" font-size="9.0" fill-opacity="0.35">u</text>
+      <circle cx="446.8" cy="55.1" r="1.27" fill="#ffffff" fill-opacity="0.49"/>
+      <text x="467.0" y="56.0" font-size="9.7" fill-opacity="0.54">u</text>
+      <circle cx="430.3" cy="67.9" r="1.44" fill="#ffffff" fill-opacity="0.39"/>
+      <text x="442.4" y="73.7" font-size="9.3" fill-opacity="0.47">u</text>
+      <text x="432.3" y="69.3" font-size="8.7" fill-opacity="0.49">a</text>
+      <text x="421.2" y="80.6" font-size="9.0" fill-opacity="0.36">d</text>
+      <text x="436.4" y="86.6" font-size="9.4" fill-opacity="0.4">u</text>
+      <text x="438.3" y="83.0" font-size="8.5" fill-opacity="0.48">o</text>
+      <text x="442.8" y="87.2" font-size="8.8" fill-opacity="0.56">n</text>
+      <text x="427.7" y="92.9" font-size="9.1" fill-opacity="0.42">i</text>
+      <text x="440.6" y="92.1" font-size="8.7" fill-opacity="0.62">v</text>
+      <text x="446.8" y="99.2" font-size="8.9" fill-opacity="0.59">i</text>
+      <text x="475.0" y="113.6" font-size="8.9" fill-opacity="0.68">s</text>
+      <text x="451.1" y="109.3" font-size="9.1" fill-opacity="0.68">u</text>
+      <text x="493.4" y="127.0" font-size="9.2" fill-opacity="0.61">s</text>
+      <text x="517.0" y="135.6" font-size="9.5" fill-opacity="0.73">i</text>
+      <text x="502.2" y="302.8" font-size="9.4" fill-opacity="0.13">a</text>
+      <text x="788.9" y="231.5" font-size="9.8" fill-opacity="0.27">e</text>
+      <circle cx="322.5" cy="55.2" r="0.96" fill="#ffffff" fill-opacity="0.14"/>
+      <circle cx="431.7" cy="54.8" r="1.32" fill="#ffffff" fill-opacity="0.19"/>
+    </g>
+    <g class="g3">
+      <text x="654.6" y="12.0" font-size="10.5" fill-opacity="0.9">d</text>
+      <text x="650.5" y="22.5" font-size="10.7" fill-opacity="0.99">t</text>
+      <text x="576.8" y="40.3" font-size="10.5" fill-opacity="0.96">e</text>
+      <text x="618.1" y="40.8" font-size="10.9" fill-opacity="0.97">v</text>
+      <circle cx="535.2" cy="42.8" r="4.44" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="535.2" cy="42.8" r="2.02" fill="#ffffff" fill-opacity="0.7"/>
+      <text x="574.6" y="51.2" font-size="10.7" fill-opacity="0.95">o</text>
+      <text x="578.8" y="52.8" font-size="11.1" fill-opacity="1.0">u</text>
+      <text x="498.7" y="60.3" font-size="10.1" fill-opacity="0.65">u</text>
+      <circle cx="530.3" cy="59.0" r="3.1" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="530.3" cy="59.0" r="1.41" fill="#ffffff" fill-opacity="0.72"/>
+      <text x="528.1" y="65.4" font-size="10.8" fill-opacity="0.94">n</text>
+      <text x="488.3" y="70.9" font-size="10.1" fill-opacity="0.59">e</text>
+      <circle cx="496.8" cy="76.5" r="3.32" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="496.8" cy="76.5" r="1.51" fill="#ffffff" fill-opacity="0.71"/>
+      <circle cx="512.3" cy="79.8" r="4.49" fill="#ffffff" fill-opacity="0.13"/>
+      <circle cx="512.3" cy="79.8" r="2.04" fill="#ffffff" fill-opacity="0.95"/>
+      <circle cx="448.3" cy="79.0" r="1.4" fill="#ffffff" fill-opacity="0.61"/>
+      <text x="455.5" y="71.3" font-size="10.1" fill-opacity="0.65">o</text>
+      <circle cx="476.3" cy="86.7" r="2.12" fill="#ffffff" fill-opacity="0.64"/>
+      <text x="451.2" y="77.7" font-size="9.7" fill-opacity="0.55">v</text>
+      <text x="447.8" y="88.0" font-size="10.0" fill-opacity="0.58">s</text>
+      <text x="427.8" y="91.8" font-size="9.4" fill-opacity="0.53">u</text>
+      <circle cx="429.4" cy="97.7" r="1.04" fill="#ffffff" fill-opacity="0.55"/>
+      <circle cx="430.1" cy="103.0" r="1.27" fill="#ffffff" fill-opacity="0.54"/>
+      <text x="446.4" y="101.2" font-size="9.2" fill-opacity="0.48">u</text>
+      <text x="436.6" y="100.6" font-size="9.4" fill-opacity="0.44">v</text>
+      <text x="432.4" y="103.1" font-size="9.7" fill-opacity="0.52">r</text>
+      <text x="462.4" y="120.4" font-size="9.3" fill-opacity="0.45">c</text>
+      <text x="434.4" y="117.9" font-size="9.5" fill-opacity="0.43">n</text>
+      <text x="469.2" y="122.4" font-size="9.3" fill-opacity="0.73">o</text>
+      <text x="461.7" y="127.7" font-size="9.4" fill-opacity="0.53">u</text>
+      <text x="464.6" y="129.2" font-size="9.6" fill-opacity="0.44">v</text>
+      <text x="506.5" y="136.4" font-size="9.5" fill-opacity="0.8">s</text>
+      <text x="486.9" y="134.9" font-size="9.6" fill-opacity="0.46">e</text>
+      <circle cx="540.5" cy="147.2" r="4.38" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="540.5" cy="147.2" r="1.99" fill="#ffffff" fill-opacity="0.72"/>
+      <text x="513.4" y="157.4" font-size="9.7" fill-opacity="0.79">c</text>
+      <text x="506.8" y="149.9" font-size="9.7" fill-opacity="0.61">i</text>
+      <circle cx="553.6" cy="163.8" r="4.97" fill="#ffffff" fill-opacity="0.13"/>
+      <circle cx="553.6" cy="163.8" r="2.26" fill="#ffffff" fill-opacity="0.91"/>
+      <text x="550.4" y="167.7" font-size="10.0" fill-opacity="0.86">o</text>
+      <circle cx="577.9" cy="178.7" r="4.36" fill="#ffffff" fill-opacity="0.12"/>
+      <circle cx="577.9" cy="178.7" r="1.98" fill="#ffffff" fill-opacity="0.85"/>
+      <text x="625.3" y="195.3" font-size="10.6" fill-opacity="1.0">s</text>
+      <text x="594.1" y="103.2" font-size="9.1" fill-opacity="0.13">e</text>
+      <text x="609.7" y="210.6" font-size="8.8" fill-opacity="0.17">d</text>
+      <text x="504.4" y="138.2" font-size="8.9" fill-opacity="0.21">s</text>
+      <text x="488.7" y="299.7" font-size="8.1" fill-opacity="0.24">o</text>
+      <text x="721.2" y="36.7" font-size="8.7" fill-opacity="0.14">d</text>
+      <circle cx="760.9" cy="97.3" r="0.96" fill="#ffffff" fill-opacity="0.2"/>
+    </g>
+    <g class="g4">
+      <text x="556.3" y="71.0" font-size="11.2" fill-opacity="1.0">t</text>
+      <text x="515.6" y="74.6" font-size="11.2" fill-opacity="1.0">d</text>
+      <text x="489.0" y="78.0" font-size="10.8" fill-opacity="1.0">o</text>
+      <text x="498.5" y="92.9" font-size="11.2" fill-opacity="1.0">t</text>
+      <text x="449.0" y="91.8" font-size="10.4" fill-opacity="0.72">u</text>
+      <text x="448.6" y="94.3" font-size="10.7" fill-opacity="1.0">c</text>
+      <text x="467.9" y="102.0" font-size="11.1" fill-opacity="1.0">o</text>
+      <text x="440.2" y="101.4" font-size="10.3" fill-opacity="0.72">u</text>
+      <circle cx="434.3" cy="101.8" r="4.8" fill="#ffffff" fill-opacity="0.14"/>
+      <circle cx="434.3" cy="101.8" r="2.18" fill="#ffffff" fill-opacity="1.0"/>
+      <text x="424.3" y="110.1" font-size="10.0" fill-opacity="0.53">u</text>
+      <text x="417.5" y="111.1" font-size="10.2" fill-opacity="0.61">n</text>
+      <text x="417.6" y="120.7" font-size="10.5" fill-opacity="0.95">v</text>
+      <text x="432.7" y="117.4" font-size="9.7" fill-opacity="0.5">s</text>
+      <circle cx="435.4" cy="116.7" r="0.93" fill="#ffffff" fill-opacity="0.5"/>
+      <text x="429.7" y="118.4" font-size="10.1" fill-opacity="0.54">n</text>
+      <text x="446.2" y="131.5" font-size="9.7" fill-opacity="0.46">n</text>
+      <text x="441.2" y="125.2" font-size="9.8" fill-opacity="0.63">i</text>
+      <text x="421.3" y="135.4" font-size="10.0" fill-opacity="0.66">v</text>
+      <text x="477.3" y="141.9" font-size="9.6" fill-opacity="0.52">t</text>
+      <text x="457.6" y="137.0" font-size="9.7" fill-opacity="0.56">e</text>
+      <text x="444.6" y="144.6" font-size="9.8" fill-opacity="0.52">s</text>
+      <text x="483.3" y="151.9" font-size="9.7" fill-opacity="0.55">u</text>
+      <circle cx="479.9" cy="149.1" r="1.65" fill="#ffffff" fill-opacity="0.61"/>
+      <text x="523.7" y="160.1" font-size="9.9" fill-opacity="0.53">n</text>
+      <text x="511.3" y="167.5" font-size="9.8" fill-opacity="0.56">t</text>
+      <text x="497.0" y="161.7" font-size="9.7" fill-opacity="0.49">i</text>
+      <text x="562.1" y="185.7" font-size="10.2" fill-opacity="0.93">i</text>
+      <text x="548.1" y="172.4" font-size="10.0" fill-opacity="0.64">n</text>
+      <text x="541.3" y="174.9" font-size="9.9" fill-opacity="0.51">v</text>
+      <text x="608.5" y="190.6" font-size="10.4" fill-opacity="0.97">n</text>
+      <text x="581.1" y="191.6" font-size="10.1" fill-opacity="0.7">u</text>
+      <text x="569.9" y="185.7" font-size="9.9" fill-opacity="0.62">a</text>
+      <text x="664.0" y="210.9" font-size="10.8" fill-opacity="1.0">e</text>
+      <text x="636.7" y="208.9" font-size="10.5" fill-opacity="1.0">n</text>
+      <text x="615.8" y="205.5" font-size="10.3" fill-opacity="0.61">t</text>
+      <text x="705.9" y="221.4" font-size="11.0" fill-opacity="1.0">i</text>
+      <text x="676.6" y="216.6" font-size="10.7" fill-opacity="0.95">n</text>
+      <text x="735.0" y="239.8" font-size="11.1" fill-opacity="1.0">t</text>
+      <text x="724.3" y="235.9" font-size="10.8" fill-opacity="1.0">v</text>
+      <circle cx="780.5" cy="243.5" r="5.04" fill="#ffffff" fill-opacity="0.14"/>
+      <circle cx="780.5" cy="243.5" r="2.29" fill="#ffffff" fill-opacity="1.0"/>
+      <circle cx="626.3" cy="176.8" r="0.86" fill="#ffffff" fill-opacity="0.18"/>
+      <text x="593.4" y="292.1" font-size="8.5" fill-opacity="0.14">r</text>
+      <text x="582.0" y="172.4" font-size="8.9" fill-opacity="0.2">t</text>
+      <text x="476.7" y="135.9" font-size="9.0" fill-opacity="0.22">e</text>
+    </g>
+    <g class="g5">
+      <text x="442.9" y="112.5" font-size="10.9" fill-opacity="0.99">u</text>
+      <text x="414.4" y="124.0" font-size="10.7" fill-opacity="0.96">o</text>
+      <circle cx="421.3" cy="120.2" r="3.78" fill="#ffffff" fill-opacity="0.12"/>
+      <circle cx="421.3" cy="120.2" r="1.72" fill="#ffffff" fill-opacity="0.83"/>
+      <text x="394.6" y="132.9" font-size="10.5" fill-opacity="0.94">a</text>
+      <text x="417.4" y="133.1" font-size="10.1" fill-opacity="0.92">a</text>
+      <text x="407.3" y="129.2" font-size="10.2" fill-opacity="0.95">i</text>
+      <text x="426.9" y="145.0" font-size="9.8" fill-opacity="0.53">v</text>
+      <text x="412.7" y="145.8" font-size="9.9" fill-opacity="0.78">v</text>
+      <circle cx="401.3" cy="137.6" r="3.32" fill="#ffffff" fill-opacity="0.11"/>
+      <circle cx="401.3" cy="137.6" r="1.51" fill="#ffffff" fill-opacity="0.78"/>
+      <text x="466.3" y="153.3" font-size="9.7" fill-opacity="0.57">i</text>
+      <circle cx="451.7" cy="150.5" r="0.96" fill="#ffffff" fill-opacity="0.54"/>
+      <circle cx="441.2" cy="153.1" r="2.99" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="441.2" cy="153.1" r="1.36" fill="#ffffff" fill-opacity="0.73"/>
+      <text x="476.9" y="161.2" font-size="9.6" fill-opacity="0.48">t</text>
+      <circle cx="476.6" cy="166.2" r="1.3" fill="#ffffff" fill-opacity="0.51"/>
+      <circle cx="525.9" cy="168.1" r="1.16" fill="#ffffff" fill-opacity="0.49"/>
+      <text x="518.3" y="167.4" font-size="9.5" fill-opacity="0.57">r</text>
+      <text x="496.6" y="164.1" font-size="9.4" fill-opacity="0.45">t</text>
+      <text x="565.5" y="182.0" font-size="9.7" fill-opacity="0.51">o</text>
+      <text x="545.1" y="186.1" font-size="9.5" fill-opacity="0.53">d</text>
+      <text x="593.8" y="201.8" font-size="10.0" fill-opacity="0.65">u</text>
+      <text x="573.2" y="194.5" font-size="9.7" fill-opacity="0.46">o</text>
+      <text x="565.2" y="194.8" font-size="9.4" fill-opacity="0.52">t</text>
+      <text x="660.1" y="211.9" font-size="10.3" fill-opacity="0.67">u</text>
+      <text x="643.2" y="215.1" font-size="10.0" fill-opacity="0.65">v</text>
+      <text x="614.0" y="206.1" font-size="9.7" fill-opacity="0.55">d</text>
+      <circle cx="679.6" cy="225.6" r="1.96" fill="#ffffff" fill-opacity="0.64"/>
+      <text x="667.0" y="224.4" font-size="10.1" fill-opacity="0.66">t</text>
+      <text x="751.2" y="237.0" font-size="10.8" fill-opacity="1.0">d</text>
+      <text x="713.7" y="234.3" font-size="10.4" fill-opacity="0.62">i</text>
+      <circle cx="682.1" cy="236.6" r="3.17" fill="#ffffff" fill-opacity="0.1"/>
+      <circle cx="682.1" cy="236.6" r="1.44" fill="#ffffff" fill-opacity="0.68"/>
+      <text x="792.8" y="256.0" font-size="11.2" fill-opacity="1.0">r</text>
+      <text x="755.4" y="257.9" font-size="10.8" fill-opacity="1.0">i</text>
+      <text x="726.6" y="257.0" font-size="10.4" fill-opacity="0.74">t</text>
+      <text x="798.4" y="272.0" font-size="11.1" fill-opacity="1.0">c</text>
+      <text x="780.2" y="267.2" font-size="10.8" fill-opacity="0.99">v</text>
+      <text x="759.6" y="254.7" font-size="10.4" fill-opacity="0.65">t</text>
+      <circle cx="816.0" cy="279.7" r="4.53" fill="#ffffff" fill-opacity="0.14"/>
+      <circle cx="816.0" cy="279.7" r="2.06" fill="#ffffff" fill-opacity="0.99"/>
+      <text x="773.0" y="269.3" font-size="10.7" fill-opacity="0.98">c</text>
+      <circle cx="804.5" cy="292.9" r="1.05" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="791.5" y="302.2" font-size="10.7" fill-opacity="0.45">i</text>
+      <text x="689.6" y="271.7" font-size="9.6" fill-opacity="0.17">e</text>
+      <text x="754.2" y="89.0" font-size="9.8" fill-opacity="0.2">a</text>
+      <text x="529.9" y="190.5" font-size="8.9" fill-opacity="0.14">i</text>
+      <text x="535.0" y="306.8" font-size="9.4" fill-opacity="0.26">u</text>
+      <circle cx="705.3" cy="107.9" r="1.34" fill="#ffffff" fill-opacity="0.25"/>
+    </g>
+    <g class="g6">
+      <text x="411.7" y="144.3" font-size="9.6" fill-opacity="0.76">s</text>
+      <text x="453.5" y="153.8" font-size="9.4" fill-opacity="0.77">d</text>
+      <text x="439.4" y="166.3" font-size="9.3" fill-opacity="0.7">t</text>
+      <text x="479.2" y="173.9" font-size="9.2" fill-opacity="0.68">e</text>
+      <text x="472.5" y="167.3" font-size="9.1" fill-opacity="0.64">u</text>
+      <circle cx="527.8" cy="176.0" r="1.1" fill="#ffffff" fill-opacity="0.51"/>
+      <text x="500.4" y="183.3" font-size="9.0" fill-opacity="0.58">n</text>
+      <text x="492.0" y="178.2" font-size="8.8" fill-opacity="0.54">s</text>
+      <text x="542.9" y="193.5" font-size="9.1" fill-opacity="0.41">r</text>
+      <text x="521.0" y="184.5" font-size="8.9" fill-opacity="0.53">s</text>
+      <circle cx="595.0" cy="207.3" r="1.29" fill="#ffffff" fill-opacity="0.4"/>
+      <text x="562.3" y="200.4" font-size="9.1" fill-opacity="0.41">t</text>
+      <text x="540.2" y="196.6" font-size="8.7" fill-opacity="0.53">a</text>
+      <text x="637.2" y="221.1" font-size="9.7" fill-opacity="0.6">c</text>
+      <text x="602.8" y="220.2" font-size="9.3" fill-opacity="0.52">o</text>
+      <circle cx="577.0" cy="205.4" r="1.43" fill="#ffffff" fill-opacity="0.46"/>
+      <text x="652.7" y="231.6" font-size="9.7" fill-opacity="0.46">r</text>
+      <text x="640.4" y="223.0" font-size="9.3" fill-opacity="0.5">c</text>
+      <text x="717.4" y="240.0" font-size="10.1" fill-opacity="0.54">t</text>
+      <text x="682.7" y="243.2" font-size="9.7" fill-opacity="0.56">c</text>
+      <text x="650.4" y="239.5" font-size="9.3" fill-opacity="0.39">d</text>
+      <circle cx="715.8" cy="259.3" r="1.12" fill="#ffffff" fill-opacity="0.56"/>
+      <text x="699.5" y="254.3" font-size="9.7" fill-opacity="0.58">v</text>
+      <text x="750.9" y="275.2" font-size="10.4" fill-opacity="0.61">s</text>
+      <text x="730.9" y="268.5" font-size="10.0" fill-opacity="0.57">c</text>
+      <text x="695.3" y="270.8" font-size="9.7" fill-opacity="0.57">s</text>
+      <text x="779.3" y="285.5" font-size="10.6" fill-opacity="0.94">a</text>
+      <text x="758.9" y="276.1" font-size="10.3" fill-opacity="0.67">r</text>
+      <text x="724.8" y="282.1" font-size="10.0" fill-opacity="0.64">r</text>
+      <text x="772.4" y="298.1" font-size="10.4" fill-opacity="0.38">c</text>
+      <circle cx="737.3" cy="291.8" r="1.39" fill="#ffffff" fill-opacity="0.26"/>
+      <text x="746.7" y="306.7" font-size="10.4" fill-opacity="0.43">u</text>
+      <text x="746.1" y="307.3" font-size="10.2" fill-opacity="0.41">d</text>
+      <text x="722.1" y="295.4" font-size="10.1" fill-opacity="0.26">a</text>
+      <text x="366.0" y="283.3" font-size="8.7" fill-opacity="0.13">u</text>
+      <circle cx="477.1" cy="314.4" r="1.11" fill="#ffffff" fill-opacity="0.18"/>
+      <circle cx="565.8" cy="179.0" r="1.21" fill="#ffffff" fill-opacity="0.26"/>
+      <text x="473.8" y="63.4" font-size="9.6" fill-opacity="0.23">c</text>
+    </g>
+    <g class="g7">
+      <text x="499.8" y="184.2" font-size="8.6" fill-opacity="0.52">d</text>
+      <text x="530.6" y="199.0" font-size="8.4" fill-opacity="0.47">i</text>
+      <text x="553.5" y="207.4" font-size="8.6" fill-opacity="0.59">e</text>
+      <circle cx="541.4" cy="199.5" r="1.27" fill="#ffffff" fill-opacity="0.47"/>
+      <text x="613.9" y="217.8" font-size="9.0" fill-opacity="0.32">u</text>
+      <text x="586.6" y="213.7" font-size="8.6" fill-opacity="0.53">c</text>
+      <text x="543.9" y="208.6" font-size="8.2" fill-opacity="0.51">u</text>
+      <text x="628.8" y="237.1" font-size="9.0" fill-opacity="0.33">r</text>
+      <text x="601.6" y="228.6" font-size="8.6" fill-opacity="0.58">a</text>
+      <text x="667.9" y="251.4" font-size="9.3" fill-opacity="0.38">u</text>
+      <text x="630.0" y="248.4" font-size="9.0" fill-opacity="0.35">n</text>
+      <text x="600.8" y="243.9" font-size="8.6" fill-opacity="0.49">n</text>
+      <text x="663.9" y="264.5" font-size="9.4" fill-opacity="0.41">u</text>
+      <text x="649.0" y="259.8" font-size="9.0" fill-opacity="0.37">u</text>
+      <text x="698.2" y="271.2" font-size="9.7" fill-opacity="0.47">t</text>
+      <text x="685.0" y="272.6" font-size="9.4" fill-opacity="0.51">i</text>
+      <text x="662.8" y="271.6" font-size="9.1" fill-opacity="0.49">d</text>
+      <text x="727.5" y="296.4" font-size="9.9" fill-opacity="0.23">n</text>
+      <text x="697.5" y="286.2" font-size="9.7" fill-opacity="0.53">a</text>
+      <circle cx="675.3" cy="288.4" r="1.29" fill="#ffffff" fill-opacity="0.51"/>
+      <circle cx="704.7" cy="296.4" r="0.96" fill="#ffffff" fill-opacity="0.23"/>
+      <circle cx="694.0" cy="303.1" r="1.43" fill="#ffffff" fill-opacity="0.27"/>
+      <text x="688.5" y="307.7" font-size="9.9" fill-opacity="0.27">n</text>
+      <text x="691.9" y="311.5" font-size="9.8" fill-opacity="0.22">t</text>
+      <text x="677.2" y="306.5" font-size="9.7" fill-opacity="0.27">o</text>
+      <circle cx="383.8" cy="27.3" r="0.97" fill="#ffffff" fill-opacity="0.26"/>
+      <circle cx="693.5" cy="65.4" r="0.92" fill="#ffffff" fill-opacity="0.19"/>
+      <circle cx="370.3" cy="117.9" r="0.92" fill="#ffffff" fill-opacity="0.2"/>
+      <circle cx="464.4" cy="104.7" r="1.13" fill="#ffffff" fill-opacity="0.15"/>
+    </g>
+    <g class="g8">
+      <circle cx="563.2" cy="221.2" r="0.96" fill="#ffffff" fill-opacity="0.54"/>
+      <text x="581.0" y="236.2" font-size="8.3" fill-opacity="0.47">s</text>
+      <text x="610.1" y="259.8" font-size="8.7" fill-opacity="0.63">c</text>
+      <text x="596.7" y="247.4" font-size="8.4" fill-opacity="0.49">u</text>
+      <text x="628.4" y="266.1" font-size="8.8" fill-opacity="0.62">c</text>
+      <circle cx="605.3" cy="260.7" r="0.95" fill="#ffffff" fill-opacity="0.53"/>
+      <text x="647.1" y="276.3" font-size="9.2" fill-opacity="0.46">u</text>
+      <circle cx="645.7" cy="280.9" r="0.98" fill="#ffffff" fill-opacity="0.58"/>
+      <text x="611.0" y="283.5" font-size="8.7" fill-opacity="0.61">c</text>
+      <text x="673.7" y="297.9" font-size="9.5" fill-opacity="0.2">u</text>
+      <text x="660.9" y="289.9" font-size="9.3" fill-opacity="0.45">d</text>
+      <text x="647.5" y="294.3" font-size="9.2" fill-opacity="0.32">r</text>
+      <text x="656.3" y="306.2" font-size="9.5" fill-opacity="0.21">o</text>
+      <text x="631.8" y="299.7" font-size="9.4" fill-opacity="0.35">d</text>
+      <text x="850.6" y="155.9" font-size="9.2" fill-opacity="0.21">v</text>
+    </g>
+    <g class="g9">
+      <text x="616.0" y="295.2" font-size="9.0" fill-opacity="0.28">a</text>
+      <text x="614.5" y="298.7" font-size="9.3" fill-opacity="0.34">u</text>
+      <circle cx="365.2" cy="266.7" r="1.07" fill="#ffffff" fill-opacity="0.21"/>
+      <text x="650.1" y="46.0" font-size="9.1" fill-opacity="0.22">u</text>
+      <text x="741.8" y="97.4" font-size="9.6" fill-opacity="0.15">d</text>
+      <circle cx="737.9" cy="101.9" r="1.05" fill="#ffffff" fill-opacity="0.28"/>
+      <text x="744.8" y="191.3" font-size="9.1" fill-opacity="0.24">e</text>
+    </g>
     </g>
 
-    <!-- Right minimal terminal card -->
-    <g transform="translate(564, 40)">
-      <rect x="0" y="0" width="284" height="140" rx="10" fill="#0d1117" fill-opacity="0.88" stroke="#30363d" stroke-width="1"/>
-      <line x1="0" y1="28" x2="284" y2="28" stroke="#21262d" stroke-width="1"/>
-      <circle cx="15" cy="14" r="4" fill="#ff7b72" fill-opacity="0.85"/>
-      <circle cx="29" cy="14" r="4" fill="#d29922" fill-opacity="0.85"/>
-      <circle cx="43" cy="14" r="4" fill="#3fb950" fill-opacity="0.85"/>
-      <text x="142" y="18" text-anchor="middle" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">profile.ts</text>
+    <!-- Soft edge vignettes so typography & bottom row stay crisp -->
+    <rect width="900" height="360" fill="url(#leftFade)"/>
+    <rect width="900" height="360" fill="url(#topFade)"/>
 
-      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
-        <text x="16" y="52" fill="#ff7b72">const</text>
-        <text x="58" y="52" fill="#79c0ff">dev</text>
-        <text x="86" y="52" fill="#c9d1d9">= {</text>
+    <!-- Floating translucent node pills (matching the reference clip vibe) -->
+  <g transform="translate(362, 42)">
+    <rect x="-4" y="-4" width="116" height="38" rx="19" fill="#0a0b0d" fill-opacity="0.52"/>
+    <rect x="0" y="0" width="108" height="30" rx="15" fill="#111f18" fill-opacity="0.94" stroke="#1f382b" stroke-width="1"/>
+    <g transform="translate(11, 9)"><path d="M6 1.2L10.4 3.7v4.9L6 11.1 1.6 8.6V3.7L6 1.2z" fill="none" stroke="#c9d1d9" stroke-width="1.2" stroke-linejoin="round"/><path d="M1.6 3.7L6 6.2l4.4-2.5M6 6.2v4.9" fill="none" stroke="#c9d1d9" stroke-width="1.1"/></g>
+    <text x="29" y="19" fill="#b8c0c9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">FULL-STACK</text>
+  </g>
+  <g transform="translate(702, 58)">
+    <rect x="-4" y="-4" width="116" height="38" rx="19" fill="#0a0b0d" fill-opacity="0.52"/>
+    <rect x="0" y="0" width="108" height="30" rx="15" fill="#101e1c" fill-opacity="0.94" stroke="#1e3733" stroke-width="1"/>
+    <g transform="translate(11, 9)"><g stroke="#c9d1d9" stroke-width="1.25" stroke-linecap="round"><line x1="6" y1="1.2" x2="6" y2="10.8"/><line x1="1.2" y1="6" x2="10.8" y2="6"/><line x1="2.6" y1="2.6" x2="9.4" y2="9.4"/><line x1="9.4" y1="2.6" x2="2.6" y2="9.4"/></g></g>
+    <text x="29" y="19" fill="#b8c0c9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">AI SYSTEMS</text>
+  </g>
+  <g transform="translate(628, 150)">
+    <rect x="-4" y="-4" width="90" height="38" rx="19" fill="#0a0b0d" fill-opacity="0.52"/>
+    <rect x="0" y="0" width="82" height="30" rx="15" fill="#211514" fill-opacity="0.94" stroke="#3b2422" stroke-width="1"/>
+    <g transform="translate(11, 9)"><path d="M6 1.1c.55 3.1 1.8 4.35 4.9 4.9-3.1.55-4.35 1.8-4.9 4.9-.55-3.1-1.8-4.35-4.9-4.9 3.1-.55 4.35-1.8 4.9-4.9z" fill="#c9d1d9"/></g>
+    <text x="29" y="19" fill="#b8c0c9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">MOBILE</text>
+  </g>
+  <g transform="translate(394, 224)">
+    <rect x="-4" y="-4" width="98" height="38" rx="19" fill="#0a0b0d" fill-opacity="0.52"/>
+    <rect x="0" y="0" width="90" height="30" rx="15" fill="#211514" fill-opacity="0.94" stroke="#3b2422" stroke-width="1"/>
+    <g transform="translate(11, 9)"><circle cx="6" cy="6" r="2.2" fill="none" stroke="#c9d1d9" stroke-width="1.2"/><circle cx="6" cy="6" r="4.5" fill="none" stroke="#c9d1d9" stroke-width="1.1" stroke-dasharray="1.8 1.9"/></g>
+    <text x="29" y="19" fill="#b8c0c9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">BACKEND</text>
+  </g>
+  <g transform="translate(718, 228)">
+    <rect x="-4" y="-4" width="96" height="38" rx="19" fill="#0a0b0d" fill-opacity="0.52"/>
+    <rect x="0" y="0" width="88" height="30" rx="15" fill="#111f18" fill-opacity="0.94" stroke="#1f382b" stroke-width="1"/>
+    <g transform="translate(11, 9)"><circle cx="6" cy="6" r="4.1" fill="#c9d1d9" fill-opacity="0.22" stroke="#c9d1d9" stroke-width="1.2"/><circle cx="6" cy="6" r="1.9" fill="#c9d1d9"/></g>
+    <text x="29" y="19" fill="#b8c0c9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">TOOLING</text>
+  </g>
+  <g transform="translate(528, 272)">
+    <rect x="-4" y="-4" width="102" height="38" rx="19" fill="#0a0b0d" fill-opacity="0.52"/>
+    <rect x="0" y="0" width="94" height="30" rx="15" fill="#111f18" fill-opacity="0.94" stroke="#1f382b" stroke-width="1"/>
+    <g transform="translate(11, 9)"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#c9d1d9" stroke-width="1.15"/><ellipse cx="6" cy="6" rx="2" ry="4.5" fill="none" stroke="#c9d1d9" stroke-width="1"/><line x1="1.6" y1="6" x2="10.4" y2="6" stroke="#c9d1d9" stroke-width="1"/></g>
+    <text x="29" y="19" fill="#b8c0c9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="500" letter-spacing="0.85">SHIPPING</text>
+  </g>
 
-        <text x="28" y="72" fill="#c9d1d9">focus:</text>
-        <text x="76" y="72" fill="#a5d6ff">["web", "mobile", "AI"],</text>
-
-        <text x="28" y="92" fill="#c9d1d9">stack:</text>
-        <text x="76" y="92" fill="#a5d6ff">["TS", "Py", "Java", "Rs"],</text>
-
-        <text x="28" y="112" fill="#c9d1d9">mindset:</text>
-        <text x="90" y="112" fill="#7ee787">"build &amp; ship",</text>
-
-        <text x="16" y="130" fill="#c9d1d9">};</text>
+    <!-- Left identity lockup -->
+    <g transform="translate(46, 112)">
+      <g transform="translate(0, 0)">
+        <circle class="live-dot" cx="5" cy="6" r="3.4" fill="#4ea876"/>
+        <text x="15" y="9.5" fill="#5c6470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
       </g>
+
+      <text x="0" y="54" fill="#f2f4f7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-1">Ayana Sagara</text>
+
+      <text x="0" y="82" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Software Engineer — Full-Stack, Mobile &amp; AI</text>
+
+      <text x="0" y="114" fill="#5c6470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
+    </g>
+
+    <!-- Subtle bottom monochrome tech wordmark strip (mirrors the reference clip) -->
+    <line x1="46" y1="322" x2="854" y2="322" stroke="#1b1f25" stroke-width="1"/>
+    <text x="46" y="344" fill="#5c6470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4">GITHUB.COM/AYANABS</text>
+
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#d8dde4">
+      <!-- Slot 1 -->
+      <text x="615" y="344" text-anchor="middle" class="c1">PYTHON</text>
+      <text x="615" y="344" text-anchor="middle" class="c2" opacity="0">TYPESCRIPT</text>
+      <text x="615" y="344" text-anchor="middle" class="c3" opacity="0">JAVA</text>
+      <text x="615" y="344" text-anchor="middle" class="c4" opacity="0">RUST</text>
+
+      <text x="708" y="343.5" text-anchor="middle" fill="#5c6470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/</text>
+
+      <!-- Slot 2 -->
+      <text x="795" y="344" text-anchor="middle" class="d1">REACT</text>
+      <text x="795" y="344" text-anchor="middle" class="d2" opacity="0">LANGCHAIN</text>
+      <text x="795" y="344" text-anchor="middle" class="d3" opacity="0">SPRING BOOT</text>
+      <text x="795" y="344" text-anchor="middle" class="d4" opacity="0">DOCKER</text>
     </g>
   </g>
 
-  <rect x="0.75" y="0.75" width="898.5" height="218.5" rx="16" fill="none" stroke="url(#borderGrad)" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="898.5" height="358.5" rx="14" fill="none" stroke="#1f2329" stroke-width="1"/>
 </svg>
