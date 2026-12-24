@@ -39,6 +39,52 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
   <img alt="" src="./assets/divider-dark.svg" width="100%" />
 </picture>
 
+### Activity
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=14171c&icon_color=404c77&text_color=525b66&ring_color=404c77" />
+    <img height="168" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd" alt="GitHub Stats" />
+  </picture>
+  &nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=f2f4f7&text_color=8b949e" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=14171c&text_color=525b66" />
+    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=f2f4f7&text_color=8b949e" alt="Top Languages" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" />
+    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" width="100%" />
+  </picture>
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
+
+### Stack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+  <img alt="Tech Stack" src="./assets/stack-dark.svg" width="100%" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
+
 ### Recent & Selected Work
 
 **Infur** · [`releases`](https://github.com/Ayanabs/infur-releases)  
@@ -72,52 +118,6 @@ AI-powered mobile expense tracker with receipt OCR (Tesseract + Groq LLaMA), rea
 **[WhatsappCB](https://github.com/Ayanabs/WhatsappCB) & [LuxeLane](https://github.com/Ayanabs/LuxeLane)**  
 Node.js WhatsApp automation bot with QR-based session onboarding, and a responsive luxury fashion storefront UI built with modern HTML, CSS, and JS.  
 <sub>`JavaScript` · `Node.js` · `HTML` · `CSS`</sub>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img alt="" src="./assets/divider-dark.svg" width="100%" />
-</picture>
-
-### Stack
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-  <img alt="Tech Stack" src="./assets/stack-dark.svg" width="100%" />
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img alt="" src="./assets/divider-dark.svg" width="100%" />
-</picture>
-
-### Activity
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=14171c&icon_color=404c77&text_color=525b66&ring_color=404c77" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd" alt="GitHub Stats" />
-  </picture>
-  &nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=f2f4f7&text_color=8b949e" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=14171c&text_color=525b66" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=f2f4f7&text_color=8b949e" alt="Top Languages" />
-  </picture>
-</div>
-
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" />
-    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" width="100%" />
-  </picture>
-</div>
 
 <p align="center">
   <sub>Thanks for stopping by.</sub>
