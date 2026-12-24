@@ -13,9 +13,6 @@
   <a href="mailto:ayanasagara.mail@gmail.com">
     <img src="https://img.shields.io/badge/email-ayanasagara.mail%40gmail.com-1f2026?style=flat&logo=gmail&logoColor=c9cfd6&labelColor=0d1117" alt="Email" />
   </a>
-  <a href="https://www.instagram.com/ayan.__.a/" target="_blank">
-    <img src="https://img.shields.io/badge/instagram-%40ayan.____.a-1f2026?style=flat&logo=instagram&logoColor=c9cfd6&labelColor=0d1117" alt="Instagram" />
-  </a>
   <img src="https://visitor-badge.laobi.icu/badge?page_id=Ayanabs.Ayanabs&left_color=%230d1117&right_color=%231f2026&left_text=views" alt="Profile views" />
 </p>
 
