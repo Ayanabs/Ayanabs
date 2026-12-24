@@ -17,18 +17,10 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-0-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-lane-0-light.svg" />
-  <img alt="" src="./assets/snake-lane-0-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
+  <img alt="About Ayana Sagara" src="./assets/about-dark.svg" width="100%" />
 </picture>
-
-### About
-
-I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, working across low-level inference systems, applied AI, 3D vision, and full-stack/mobile engineering.
-
-- **Building:** local LLM & speech pipelines, live 3D reconstruction tools, cross-platform desktop apps, and enterprise AI assistants
-- **Core stack:** Rust & CUDA for performance, Python for AI/ML, TypeScript/React/Three.js on the web, Java/Spring Boot & Go for backend services and CLIs
-- **Open to:** software engineering opportunities, collaborations, and hard systems problems
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-1-dark.svg" />

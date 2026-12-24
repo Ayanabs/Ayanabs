@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import collections
 import colorsys
 import datetime
 import hashlib
@@ -1025,6 +1026,261 @@ def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -
     )
 
 
+def find_regular_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates = [
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/noto/NotoSans-Regular.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size=size)
+    return find_bold_font(size)
+
+
+def _bfs_path(
+    start: tuple[int, int],
+    goal: tuple[int, int],
+    walkable: set[tuple[int, int]],
+) -> list[tuple[int, int]] | None:
+    if start == goal:
+        return [start]
+    q: collections.deque[tuple[int, int]] = collections.deque([start])
+    prev: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
+    while q:
+        c, r = q.popleft()
+        for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nxt = (c + dc, r + dr)
+            if nxt in walkable and nxt not in prev:
+                prev[nxt] = (c, r)
+                if nxt == goal:
+                    out = [goal]
+                    cur: tuple[int, int] | None = (c, r)
+                    while cur is not None:
+                        out.append(cur)
+                        cur = prev[cur]
+                    out.reverse()
+                    return out
+                q.append(nxt)
+    return None
+
+
+def render_about_snake(theme: str, palette: dict, levels: list[int]) -> str:
+    """Render the About section as a transparent SVG where a Pac-Man/snk snake weaves
+    strictly through open gaps between real words & lines to eat floating commit squares."""
+    pal = palette[theme]
+    snake = palette["snake"]
+    dots = snake[f"dots_{theme}"]
+    snake_color = snake[f"snake_{theme}"]
+
+    pitch = 16
+    cols, rows = 55, 18
+    w, h = cols * pitch, rows * pitch
+
+    # Each line: (y_baseline, font_size, [(text, is_bold, color_key), ...])
+    lines_spec = [
+        (30,  21, [("About", True, "title")]),
+        (70,  14.2, [
+            ("I'm ", False, "body"), ("Ayana Sagara", True, "title"),
+            (", a Software Engineer based in ", False, "body"), ("Colombo, Sri Lanka", True, "title"),
+            (", working across low-level", False, "body"),
+        ]),
+        (90,  14.2, [
+            ("inference systems, applied AI, 3D vision, and full-stack/mobile engineering.", False, "body"),
+        ]),
+        (140, 14.2, [
+            ("• ", False, "accent"), ("Building: ", True, "title"),
+            ("local LLM & speech pipelines, live 3D reconstruction tools, cross-platform desktop", False, "body"),
+        ]),
+        (160, 14.2, [
+            ("   apps, and enterprise AI assistants.", False, "body"),
+        ]),
+        (196, 14.2, [
+            ("• ", False, "accent"), ("Core stack: ", True, "title"),
+            ("Rust & CUDA for performance, Python for AI/ML, TypeScript/React/Three.js on the", False, "body"),
+        ]),
+        (216, 14.2, [
+            ("   web, Java/Spring Boot & Go for backend services and CLIs.", False, "body"),
+        ]),
+        (252, 14.2, [
+            ("• ", False, "accent"), ("Open to: ", True, "title"),
+            ("software engineering opportunities, collaborations, and hard systems problems.", False, "body"),
+        ]),
+    ]
+
+    # Measure exact text bounding boxes using Pillow so no square/snake touches a single letter
+    scratch = Image.new("L", (w, h), 0)
+    draw = ImageDraw.Draw(scratch)
+    font_cache: dict[tuple[int, bool], ImageFont.FreeTypeFont | ImageFont.ImageFont] = {}
+
+    def get_font(sz: float, bold: bool):
+        key = (int(round(sz)), bold)
+        if key not in font_cache:
+            font_cache[key] = find_bold_font(key[0]) if bold else find_regular_font(key[0])
+        return font_cache[key]
+
+    x_start = 18.0
+    blocked: set[tuple[int, int]] = set()
+    text_xml: list[str] = []
+    color_map = {
+        "title": pal["title"],
+        "body": pal["subtitle"],
+        "accent": palette["accent_dark"] if theme == "dark" else palette["accent_light"],
+    }
+
+    for y_base, fsize, spans in lines_spec:
+        x = x_start
+        tspans = []
+        line_top = y_base - fsize
+        line_bot = y_base + 4
+        for text, bold, ckey in spans:
+            f = get_font(fsize, bold)
+            bbox = draw.textbbox((x, y_base), text, font=f, anchor="ls")
+            tw = bbox[2] - bbox[0]
+            line_top = min(line_top, bbox[1])
+            line_bot = max(line_bot, bbox[3])
+            weight = "600" if bold else "400"
+            tspans.append(
+                f'<tspan xml:space="preserve" fill="{color_map[ckey]}" font-weight="{weight}">{html.escape(text)}</tspan>'
+            )
+            x += tw
+        # Expand blocked zone slightly so snake keeps clean breathing room from letters
+        pad_x, pad_y = 6, 3
+        bx0, bx1 = x_start - pad_x, x + pad_x
+        by0, by1 = line_top - pad_y, line_bot + pad_y
+        for c in range(cols):
+            cx0, cx1 = c * pitch, (c + 1) * pitch
+            if cx1 <= bx0 or cx0 >= bx1:
+                continue
+            for r in range(rows):
+                cy0, cy1 = r * pitch, (r + 1) * pitch
+                if cy1 > by0 and cy0 < by1:
+                    blocked.add((c, r))
+        text_xml.append(
+            f'  <text xml:space="preserve" x="{x_start}" y="{y_base}" font-size="{fsize}" '
+            f'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Inter, Helvetica, Arial, sans-serif">'
+            + "".join(tspans) + "</text>"
+        )
+
+    walkable_all = {(c, r) for c in range(cols) for r in range(rows) if (c, r) not in blocked}
+    # Keep only the main connected open region reachable from the upper-right/top-edge pocket
+    start = next(((c, 1) for c in range(cols - 1, 6, -1) if (c, 1) in walkable_all), None)
+    if start is None:
+        start = next(iter(walkable_all))
+    reachable: set[tuple[int, int]] = set()
+    q: collections.deque[tuple[int, int]] = collections.deque([start])
+    reachable.add(start)
+    while q:
+        c, r = q.popleft()
+        for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nxt = (c + dc, r + dr)
+            if nxt in walkable_all and nxt not in reachable:
+                reachable.add(nxt)
+                q.append(nxt)
+
+    # Scatter 15-18 floating colored commit squares right inside the open gaps between lines & words!
+    seed = int(hashlib.sha256(b"about-maze:" + bytes(levels)).hexdigest()[:8], 16)
+    rng = random.Random(seed)
+    active_pool = [lv for lv in levels if lv > 0] or [2, 3, 4]
+    # Prefer interior open spots between text lines/edges rather than only the outer border
+    interior = [p for p in reachable if 2 <= p[0] <= cols - 3 and 1 <= p[1] <= rows - 2]
+    rng.shuffle(interior)
+    # Spread targets across different areas (minimum Manhattan distance >= 4)
+    chosen: list[tuple[int, int]] = []
+    for p in interior:
+        if all(abs(p[0] - o[0]) + abs(p[1] - o[1]) >= 5 for o in chosen):
+            chosen.append(p)
+        if len(chosen) >= 16:
+            break
+    grid: dict[tuple[int, int], int] = {
+        pos: max(2, rng.choice(active_pool)) for pos in chosen
+    }
+
+    # Build continuous BFS Pac-Man tour visiting every floating square around the text
+    cur = start
+    path: list[tuple[int, int]] = [cur]
+    remaining = set(chosen)
+    while remaining:
+        # Pick nearest reachable target for natural, non-frantic hunting motion
+        nxt_target = min(remaining, key=lambda p: abs(p[0] - cur[0]) + abs(p[1] - cur[1]))
+        seg = _bfs_path(cur, nxt_target, reachable)
+        if seg:
+            path.extend(seg[1:])
+        cur = nxt_target
+        remaining.remove(nxt_target)
+    # Loop smoothly back to start
+    back = _bfs_path(cur, start, reachable)
+    if back:
+        path.extend(back[1:])
+
+    n_steps = len(path)
+    duration = max(24.0, round(n_steps * 0.14, 1))  # crisp, calm Pac-Man pace
+
+    def step_pct(i: int) -> float:
+        return 100.0 * i / max(1, n_steps - 1)
+
+    eaten_at: dict[tuple[int, int], float] = {}
+    for i, pos in enumerate(path):
+        if pos in grid and pos not in eaten_at:
+            eaten_at[pos] = step_pct(i)
+
+    css = [
+        f".ac{{shape-rendering:geometricPrecision;width:12px;height:12px}}",
+        f".as{{shape-rendering:geometricPrecision;fill:{snake_color}}}",
+    ]
+    cells_xml: list[str] = []
+    for idx, (pos, lvl) in enumerate(sorted(grid.items())):
+        p = eaten_at.get(pos)
+        if p is None:
+            continue
+        cls = f"ak{idx}"
+        p_after = min(p + 0.08, 97.0)
+        css.append(
+            f"@keyframes {cls}{{0%,{p:.2f}%{{opacity:1}}{p_after:.2f}%,97.5%{{opacity:0}}100%{{opacity:1}}}}"
+        )
+        css.append(f".ac.{cls}{{fill:{dots[lvl]};animation:{cls} {duration}s linear infinite}}")
+        c, r = pos
+        cells_xml.append(
+            f'<rect class="ac {cls}" x="{c * pitch + 2}" y="{r * pitch + 2}" width="12" height="12" rx="2.5" ry="2.5" fill="{dots[lvl]}"/>'
+        )
+
+    # Exact Platane/snk tapering rounded-square snake gliding through the text maze!
+    seg_specs = [
+        (0.8, 0.8, 14.4, 14.4, 4.5, 4.5),
+        (1.8, 1.8, 12.3, 12.3, 4.1, 4.1),
+        (2.6, 2.6, 10.8, 10.8, 3.6, 3.6),
+        (3.0, 3.0,  9.9,  9.9, 3.3, 3.3),
+    ]
+    segs_xml: list[str] = []
+    for k, (ox, oy, sw, sh, rx, ry) in enumerate(seg_specs):
+        frames = []
+        prev_pos = None
+        for i in range(n_steps):
+            pc, pr = path[(i - k) % n_steps]
+            p = step_pct(i)
+            is_edge = i == 0 or i == n_steps - 1
+            if is_edge or (pc, pr) != prev_pos:
+                frames.append(f"{p:.2f}%{{transform:translate({pc * pitch}px,{pr * pitch}px)}}")
+                prev_pos = (pc, pr)
+        css.append(f"@keyframes as{k}m{{{''.join(frames)}}}")
+        css.append(f".as.as{k}{{animation:as{k}m {duration}s linear infinite}}")
+        segs_xml.append(
+            f'<rect class="as as{k}" x="{ox}" y="{oy}" width="{sw}" height="{sh}" rx="{rx}" ry="{ry}" fill="{snake_color}"/>'
+        )
+
+    return (
+        f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" '
+        f'role="img" aria-label="About Ayana Sagara">'
+        f'<style>{"".join(css)}</style>'
+        f'{"".join(cells_xml)}'
+        f'{"".join(text_xml)}'
+        f'{"".join(reversed(segs_xml))}'
+        f'</svg>\n'
+    )
+
+
 def render_stack(theme: str, palette: dict) -> str:
     """Transparent avatar-synced pill grid for Stack (zero broken table widths, zero rainbow clash)."""
     pal = palette[theme]
@@ -1147,13 +1403,16 @@ def main() -> int:
         levels = fetch_contributions(args.user)
         ASSETS_DIR.mkdir(parents=True, exist_ok=True)
         for theme in ("dark", "light"):
+            (ASSETS_DIR / f"about-{theme}.svg").write_text(
+                render_about_snake(theme, palette, levels), encoding="utf-8"
+            )
             for lane in range(SNAKE_LANES):
                 (ASSETS_DIR / f"snake-lane-{lane}-{theme}.svg").write_text(
                     render_snake_lane(theme, palette, lane, levels), encoding="utf-8"
                 )
         state["contrib_sha256"] = hashlib.sha256(bytes(levels)).hexdigest()
         STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
-        print(f"Regenerated {SNAKE_LANES * 2} transparent floating-square snake lanes.")
+        print(f"Regenerated about snake maze + {SNAKE_LANES * 2} transparent snake lanes.")
         return 0
 
     if args.avatar_file:
@@ -1204,7 +1463,10 @@ def main() -> int:
             (ASSETS_DIR / f"stack-{theme}.svg").write_text(
                 render_stack(theme, palette), encoding="utf-8"
             )
-        if args.force or avatar_changed or contrib_changed or lanes_missing:
+        if args.force or avatar_changed or contrib_changed or lanes_missing or not (ASSETS_DIR / f"about-{theme}.svg").exists():
+            (ASSETS_DIR / f"about-{theme}.svg").write_text(
+                render_about_snake(theme, palette, levels), encoding="utf-8"
+            )
             for lane in range(SNAKE_LANES):
                 (ASSETS_DIR / f"snake-lane-{lane}-{theme}.svg").write_text(
                     render_snake_lane(theme, palette, lane, levels), encoding="utf-8"
