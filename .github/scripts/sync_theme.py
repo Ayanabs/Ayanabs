@@ -26,6 +26,11 @@ STATE_PATH = REPO_ROOT / ".github" / "theme_state.json"
 WIDTH, HEIGHT = 900, 360
 NAME_LETTERS = list("ayanasagara")
 
+# Scramble effect for the particle-formed name
+FLIP_CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*+=?@<>/{}[]~^!"
+FLIP_FRAMES = 4   # glyphs each spot cycles through
+FLIP_PHASES = 12  # distinct clocks so spots don't change in sync
+
 # Six floating pill slots bound to the 3 avatar-derived tint slots.
 # align="left" anchors left edge at x; align="right" anchors right edge at x so long repo names never clip.
 PILL_SLOTS = [
@@ -365,7 +370,7 @@ def generate_name_particles(seed: int = 99) -> list[dict]:
             )
             bright = round(rng.uniform(0.80, 1.0) if not edge else rng.uniform(0.60, 0.90), 2)
             group = min(7, max(0, int((x / cw) * 8)))
-            is_dot = rng.random() < 0.62
+            is_dot = rng.random() < 0.56
             letter = NAME_LETTERS[idx % len(NAME_LETTERS)]
             idx += 1
             particles.append({
@@ -376,8 +381,10 @@ def generate_name_particles(seed: int = 99) -> list[dict]:
                 "group": group,
                 "is_dot": is_dot,
                 "char": letter,
+                "flip_chars": [rng.choice(FLIP_CHARSET) for _ in range(FLIP_FRAMES)],
+                "phase": rng.randrange(FLIP_PHASES),
                 "dot_r": round(rng.uniform(1.5, 2.05) if not edge else rng.uniform(1.15, 1.65), 2),
-                "font_sz": round(rng.uniform(5.9, 6.9), 1),
+                "font_sz": round(rng.uniform(6.2, 7.2), 1),
             })
 
     return particles
@@ -474,18 +481,20 @@ def render_banner(theme: str, palette: dict, particles: list[dict], name_particl
         )
         kf_lines.append(f".g{g} {{ animation: w{g} {dur}s ease-in-out {delay}s infinite; }}")
 
-    for g in range(8):
-        delay = round(g * 0.14, 2)
-        dx = round(8 + (g % 3) * 3.5, 1)
-        dy = round(-6 if g % 2 == 0 else 6, 1)
-        kf_lines.append(
-            f"@keyframes nw{g} {{ "
-            f"0%, 60%, 100% {{ transform: translate(0px, 0px); opacity: 1; }} "
-            f"74% {{ transform: translate({dx}px, {dy}px); opacity: 0.72; }} "
-            f"84% {{ transform: translate({round(-dx * 0.45, 1)}px, {round(-dy * 0.4, 1)}px); opacity: 0.90; }} "
-            f"}}"
-        )
-        kf_lines.append(f".ng{g} {{ animation: nw{g} 10.5s ease-in-out {delay}s infinite; }}")
+    # Name glyphs stay in place and scramble: each spot flips through random
+    # letters, digits, and symbols on its own clock (no movement at all).
+    kf_lines.append(
+        f"@keyframes flip {{ 0% {{ opacity: 1; }} {round(100 / FLIP_FRAMES, 3)}% {{ opacity: 0; }} 100% {{ opacity: 0; }} }}"
+    )
+    phase_rng = random.Random(1234)
+    for j in range(FLIP_PHASES):
+        dur = round(phase_rng.uniform(1.1, 3.4), 2)
+        offset = round(phase_rng.uniform(0, dur), 2)
+        for k in range(FLIP_FRAMES):
+            delay = round(-(k * dur / FLIP_FRAMES) - offset, 2)
+            kf_lines.append(
+                f".q{j}k{k} {{ animation: flip {dur}s step-end {delay}s infinite; }}"
+            )
 
     kf_lines.append("""
 @keyframes pulseDot {
@@ -537,29 +546,33 @@ def render_banner(theme: str, palette: dict, particles: list[dict], name_particl
         for g in range(10)
     )
 
-    name_groups: dict[int, list[str]] = {g: [] for g in range(8)}
+    name_items: list[str] = []
     for p in name_particles:
         if p["is_dot"]:
             r = p["dot_r"]
             if not p["edge"] and p["bright"] > 0.88:
-                name_groups[p["group"]].append(
+                name_items.append(
                     f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{round(r * 1.9, 2)}" '
                     f'fill="{accent_glow}" fill-opacity="0.22"/>'
                 )
-            name_groups[p["group"]].append(
+            name_items.append(
                 f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{r}" '
                 f'fill="{pal["dot_glow"]}" fill-opacity="{p["bright"]}"/>'
             )
         else:
-            name_groups[p["group"]].append(
-                f'<text x="{p["x"]}" y="{p["y"]}" font-size="{p["font_sz"]}" '
-                f'fill-opacity="{p["bright"]}">{p["char"]}</text>'
+            # One <g> per spot holding FLIP_FRAMES stacked glyphs; only one is
+            # visible at a time. Frame 0 is the static fallback.
+            frames = []
+            for k, ch in enumerate(p["flip_chars"]):
+                hidden = ' opacity="0"' if k else ""
+                frames.append(
+                    f'<text class="q{p["phase"]}k{k}" x="{p["x"]}" y="{p["y"]}"{hidden}>{html.escape(ch)}</text>'
+                )
+            name_items.append(
+                f'<g font-size="{p["font_sz"]}" fill-opacity="{p["bright"]}">' + "".join(frames) + "</g>"
             )
 
-    name_particles_xml = "\n".join(
-        f'    <g class="ng{g}">\n      ' + "\n      ".join(name_groups[g]) + "\n    </g>"
-        for g in range(8)
-    )
+    name_particles_xml = "    " + "\n    ".join(name_items)
 
     pills = build_pills(repo_names)
 
