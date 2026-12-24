@@ -8,6 +8,7 @@
     "ARIA-SpringBoot",
     "productmanagement"
   ],
+  "contrib_sha256": "d89cdf3a3c29e2562c4f7a4487311342a46b869a431d3e2058b53287510513ef",
   "palette": {
     "primary_hue_deg": 227.0,
     "accent_dark": "#8995bd",

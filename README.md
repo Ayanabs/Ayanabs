@@ -20,9 +20,9 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-0-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-lane-0-light.svg" />
+  <img alt="" src="./assets/snake-lane-0-dark.svg" width="100%" />
 </picture>
 
 ### About
@@ -34,9 +34,9 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 - **Open to:** software engineering opportunities, collaborations, and hard systems problems
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-lane-1-light.svg" />
+  <img alt="" src="./assets/snake-lane-1-dark.svg" width="100%" />
 </picture>
 
 ### Activity
@@ -66,9 +66,9 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-lane-2-light.svg" />
+  <img alt="" src="./assets/snake-lane-2-dark.svg" width="100%" />
 </picture>
 
 ### Stack
@@ -80,9 +80,9 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
-  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-lane-3-light.svg" />
+  <img alt="" src="./assets/snake-lane-3-dark.svg" width="100%" />
 </picture>
 
 ### Recent & Selected Work

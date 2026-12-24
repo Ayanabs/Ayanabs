@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" role="img" aria-label="Contribution snake">
+  <defs>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0e1e6" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#e0e1e6" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#404c77" stop-opacity="0.35"/>
+      <stop offset="85%" stop-color="#e0e1e6" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e0e1e6" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+            @keyframes travel { 0% { transform: translateX(930.0px); opacity: 0; } 67.91% { transform: translateX(930.0px); opacity: 0; } 67.92% { transform: translateX(930.0px); opacity: 1; } 90.57% { transform: translateX(-30.0px); opacity: 1; } 90.58% { transform: translateX(-30.0px); opacity: 0; } 100% { transform: translateX(-30.0px); opacity: 0; } }
+      .snake { animation: travel 26.5s linear infinite; }
+      @keyframes slither { 0%, 100% { transform: translateY(-2.6px); } 50% { transform: translateY(2.6px); } }
+      @keyframes e0k { 0%, 69.5% { opacity: 1; } 69.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e0 { animation: e0k 26.5s linear infinite; }
+      @keyframes e1k { 0%, 70.0% { opacity: 1; } 70.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e1 { animation: e1k 26.5s linear infinite; }
+      @keyframes e2k { 0%, 70.5% { opacity: 1; } 70.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e2 { animation: e2k 26.5s linear infinite; }
+      @keyframes e3k { 0%, 71.0% { opacity: 1; } 71.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e3 { animation: e3k 26.5s linear infinite; }
+      @keyframes e4k { 0%, 71.5% { opacity: 1; } 71.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e4 { animation: e4k 26.5s linear infinite; }
+      @keyframes e5k { 0%, 72.0% { opacity: 1; } 72.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e5 { animation: e5k 26.5s linear infinite; }
+      @keyframes e6k { 0%, 72.5% { opacity: 1; } 72.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e6 { animation: e6k 26.5s linear infinite; }
+      @keyframes e7k { 0%, 73.0% { opacity: 1; } 73.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e7 { animation: e7k 26.5s linear infinite; }
+      @keyframes e8k { 0%, 73.5% { opacity: 1; } 73.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e8 { animation: e8k 26.5s linear infinite; }
+      @keyframes e9k { 0%, 74.0% { opacity: 1; } 74.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e9 { animation: e9k 26.5s linear infinite; }
+      @keyframes e10k { 0%, 74.5% { opacity: 1; } 74.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e10 { animation: e10k 26.5s linear infinite; }
+      @keyframes e11k { 0%, 75.0% { opacity: 1; } 75.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e11 { animation: e11k 26.5s linear infinite; }
+      @keyframes e12k { 0%, 75.5% { opacity: 1; } 75.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e12 { animation: e12k 26.5s linear infinite; }
+      @keyframes e13k { 0%, 76.0% { opacity: 1; } 76.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e13 { animation: e13k 26.5s linear infinite; }
+      @keyframes e14k { 0%, 76.5% { opacity: 1; } 76.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e14 { animation: e14k 26.5s linear infinite; }
+      @keyframes e15k { 0%, 77.0% { opacity: 1; } 77.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e15 { animation: e15k 26.5s linear infinite; }
+      @keyframes e16k { 0%, 77.5% { opacity: 1; } 77.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e16 { animation: e16k 26.5s linear infinite; }
+      @keyframes e17k { 0%, 78.0% { opacity: 1; } 78.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e17 { animation: e17k 26.5s linear infinite; }
+      @keyframes e18k { 0%, 78.5% { opacity: 1; } 78.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e18 { animation: e18k 26.5s linear infinite; }
+      @keyframes e19k { 0%, 79.0% { opacity: 1; } 79.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e19 { animation: e19k 26.5s linear infinite; }
+      @keyframes e20k { 0%, 79.5% { opacity: 1; } 79.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e20 { animation: e20k 26.5s linear infinite; }
+      @keyframes e21k { 0%, 80.0% { opacity: 1; } 80.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e21 { animation: e21k 26.5s linear infinite; }
+      @keyframes e22k { 0%, 80.5% { opacity: 1; } 80.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e22 { animation: e22k 26.5s linear infinite; }
+      @keyframes e23k { 0%, 81.0% { opacity: 1; } 81.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e23 { animation: e23k 26.5s linear infinite; }
+      @keyframes e24k { 0%, 81.5% { opacity: 1; } 81.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e24 { animation: e24k 26.5s linear infinite; }
+      @keyframes e25k { 0%, 82.0% { opacity: 1; } 82.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e25 { animation: e25k 26.5s linear infinite; }
+      @keyframes e26k { 0%, 82.5% { opacity: 1; } 82.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e26 { animation: e26k 26.5s linear infinite; }
+      @keyframes e27k { 0%, 83.0% { opacity: 1; } 83.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e27 { animation: e27k 26.5s linear infinite; }
+      @keyframes e28k { 0%, 83.5% { opacity: 1; } 83.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e28 { animation: e28k 26.5s linear infinite; }
+      @keyframes e29k { 0%, 84.0% { opacity: 1; } 84.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e29 { animation: e29k 26.5s linear infinite; }
+      @keyframes e30k { 0%, 84.5% { opacity: 1; } 84.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e30 { animation: e30k 26.5s linear infinite; }
+      @keyframes e31k { 0%, 85.0% { opacity: 1; } 85.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e31 { animation: e31k 26.5s linear infinite; }
+      @keyframes e32k { 0%, 85.5% { opacity: 1; } 85.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e32 { animation: e32k 26.5s linear infinite; }
+      @keyframes e33k { 0%, 86.0% { opacity: 1; } 86.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e33 { animation: e33k 26.5s linear infinite; }
+      @keyframes e34k { 0%, 86.5% { opacity: 1; } 86.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e34 { animation: e34k 26.5s linear infinite; }
+      @keyframes e35k { 0%, 87.0% { opacity: 1; } 87.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e35 { animation: e35k 26.5s linear infinite; }
+      @keyframes e36k { 0%, 87.5% { opacity: 1; } 87.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e36 { animation: e36k 26.5s linear infinite; }
+      @keyframes e37k { 0%, 88.0% { opacity: 1; } 88.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e37 { animation: e37k 26.5s linear infinite; }
+      @keyframes e38k { 0%, 88.5% { opacity: 1; } 88.9%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e38 { animation: e38k 26.5s linear infinite; }
+      @keyframes e39k { 0%, 89.0% { opacity: 1; } 89.4%, 97.0% { opacity: 0; } 100% { opacity: 1; } }
+      .e39 { animation: e39k 26.5s linear infinite; }
+      .s0 { animation: slither 0.9s ease-in-out 0.0s infinite; }
+      .s1 { animation: slither 0.9s ease-in-out -0.11s infinite; }
+      .s2 { animation: slither 0.9s ease-in-out -0.22s infinite; }
+      .s3 { animation: slither 0.9s ease-in-out -0.33s infinite; }
+      .s4 { animation: slither 0.9s ease-in-out -0.44s infinite; }
+      .s5 { animation: slither 0.9s ease-in-out -0.55s infinite; }
+      .s6 { animation: slither 0.9s ease-in-out -0.66s infinite; }
+      .s7 { animation: slither 0.9s ease-in-out -0.77s infinite; }
+      .s8 { animation: slither 0.9s ease-in-out -0.88s infinite; }
+    </style>
+  </defs>
+  <line x1="10" y1="22.0" x2="890" y2="22.0" stroke="url(#rail)" stroke-width="1"/>
+  <g class="e0"><circle cx="860.0" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e1"><circle cx="850.9" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e1"><circle cx="841.8" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e1"><circle cx="832.7" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e2"><circle cx="823.6" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e2"><circle cx="814.4" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e3"><circle cx="805.3" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e3"><circle cx="796.2" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e4"><circle cx="787.1" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e4"><circle cx="778.0" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e4"><circle cx="768.9" cy="22.0" r="2.6" fill="#929cbf"/></g><g class="e5"><circle cx="759.8" cy="22.0" r="2.6" fill="#929cbf"/></g><g class="e5"><circle cx="750.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e6"><circle cx="741.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e6"><circle cx="732.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e7"><circle cx="723.3" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e7"><circle cx="714.2" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e7"><circle cx="705.1" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e8"><circle cx="696.0" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e8"><circle cx="686.9" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e9"><circle cx="677.8" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e9"><circle cx="668.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e10"><circle cx="659.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e10"><circle cx="650.4" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e10"><circle cx="641.3" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e11"><circle cx="632.2" cy="22.0" r="2.6" fill="#929cbf"/></g><g class="e11"><circle cx="623.1" cy="22.0" r="2.6" fill="#929cbf"/></g><g class="e12"><circle cx="614.0" cy="22.0" r="2.6" fill="#929cbf"/></g><g class="e12"><circle cx="604.9" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e13"><circle cx="595.8" cy="22.0" r="6.2" fill="#3d4a7b" fill-opacity="0.18"/><circle cx="595.8" cy="22.0" r="3.1" fill="#3d4a7b"/></g><g class="e13"><circle cx="586.7" cy="22.0" r="2.6" fill="#929cbf"/></g><g class="e13"><circle cx="577.6" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e14"><circle cx="568.4" cy="22.0" r="5.7" fill="#596aa6" fill-opacity="0.18"/><circle cx="568.4" cy="22.0" r="2.85" fill="#596aa6"/></g><g class="e14"><circle cx="559.3" cy="22.0" r="6.2" fill="#3d4a7b" fill-opacity="0.18"/><circle cx="559.3" cy="22.0" r="3.1" fill="#3d4a7b"/></g><g class="e15"><circle cx="550.2" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e15"><circle cx="541.1" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e16"><circle cx="532.0" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e16"><circle cx="522.9" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e16"><circle cx="513.8" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e17"><circle cx="504.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e17"><circle cx="495.6" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e18"><circle cx="486.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e18"><circle cx="477.3" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e19"><circle cx="468.2" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e19"><circle cx="459.1" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e19"><circle cx="450.0" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e20"><circle cx="440.9" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e20"><circle cx="431.8" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e21"><circle cx="422.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e21"><circle cx="413.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e22"><circle cx="404.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e22"><circle cx="395.3" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e23"><circle cx="386.2" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e23"><circle cx="377.1" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e23"><circle cx="368.0" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e24"><circle cx="358.9" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e24"><circle cx="349.8" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e25"><circle cx="340.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e25"><circle cx="331.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e25"><circle cx="322.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e26"><circle cx="313.3" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e26"><circle cx="304.2" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e27"><circle cx="295.1" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e27"><circle cx="286.0" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e28"><circle cx="276.9" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e28"><circle cx="267.8" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e29"><circle cx="258.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e29"><circle cx="249.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e29"><circle cx="240.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e30"><circle cx="231.3" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e30"><circle cx="222.2" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e31"><circle cx="213.1" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e31"><circle cx="204.0" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e32"><circle cx="194.9" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e32"><circle cx="185.8" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e32"><circle cx="176.7" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e33"><circle cx="167.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e33"><circle cx="158.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e34"><circle cx="149.3" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e34"><circle cx="140.2" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e35"><circle cx="131.1" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e35"><circle cx="122.0" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e35"><circle cx="112.9" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e36"><circle cx="103.8" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e36"><circle cx="94.7" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e37"><circle cx="85.6" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e37"><circle cx="76.4" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e38"><circle cx="67.3" cy="22.0" r="2.35" fill="#c1c6d7"/></g><g class="e38"><circle cx="58.2" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e38"><circle cx="49.1" cy="22.0" r="1.5" fill="#ebedf0"/></g><g class="e39"><circle cx="40.0" cy="22.0" r="1.5" fill="#ebedf0"/></g>
+  <g class="snake" transform="translate(930.0, 0)">
+    <circle class="s8" cx="51.2" cy="22.0" r="1.96" fill="#39456f" fill-opacity="0.44"/><circle class="s7" cx="44.8" cy="22.0" r="2.24" fill="#39456f" fill-opacity="0.51"/><circle class="s6" cx="38.4" cy="22.0" r="2.52" fill="#39456f" fill-opacity="0.58"/><circle class="s5" cx="32.0" cy="22.0" r="2.8" fill="#39456f" fill-opacity="0.65"/><circle class="s4" cx="25.6" cy="22.0" r="3.08" fill="#39456f" fill-opacity="0.72"/><circle class="s3" cx="19.2" cy="22.0" r="3.36" fill="#39456f" fill-opacity="0.79"/><circle class="s2" cx="12.8" cy="22.0" r="3.64" fill="#39456f" fill-opacity="0.86"/><circle class="s1" cx="6.4" cy="22.0" r="3.92" fill="#39456f" fill-opacity="0.93"/><circle class="s0" cx="0.0" cy="22.0" r="4.2" fill="#39456f" fill-opacity="1.0"/><circle class="s0" cx="-1.4" cy="20.4" r="0.8" fill="#ffffff"/><circle class="s0" cx="-1.4" cy="23.6" r="0.8" fill="#ffffff"/>
+  </g>
+</svg>

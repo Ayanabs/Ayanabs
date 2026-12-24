@@ -762,6 +762,153 @@ def render_divider(theme: str, palette: dict) -> str:
 '''
 
 
+SNAKE_LANES = 4          # one lane per section divider in README.md
+LANE_SECONDS = 6.0       # time the snake spends crossing one lane
+LANE_PAUSE = 2.5         # pause after the last lane before everything refills
+LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
+
+
+def fetch_contributions(username: str) -> list[int]:
+    """Return contribution levels (0-4) for the last 364 days, oldest first."""
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        query = (
+            "query($l:String!){user(login:$l){contributionsCollection{contributionCalendar"
+            "{weeks{contributionDays{date contributionLevel}}}}}}"
+        )
+        body = json.dumps({"query": query, "variables": {"l": username}}).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=body,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "Ayanabs-Theme-Sync/1.0",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+            days = [LEVELS.get(d["contributionLevel"], 0) for w in weeks for d in w["contributionDays"]]
+            return days[-364:]
+        except Exception as exc:  # noqa: BLE001 - fall back to a placeholder calendar
+            print(f"Could not fetch contributions ({exc}); using placeholder calendar.")
+    rng = random.Random(2026)
+    return [rng.choice([0, 0, 1, 1, 2, 3, 4]) for _ in range(364)]
+
+
+def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -> str:
+    """Section divider where a snake crosses and eats one slice of the contribution calendar.
+
+    Lanes are staggered in time and alternate direction, so the snake appears to
+    wind down the README from divider to divider, eating commits in date order.
+    """
+    pal = palette[theme]
+    snake = palette["snake"]
+    dots = snake[f"dots_{theme}"]
+    snake_color = snake[f"snake_{theme}"]
+    accent = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
+
+    w, h = 900, 44
+    mid = h / 2
+    left, right = 40.0, w - 40.0
+    per_lane = len(levels) // SNAKE_LANES
+    chunk = levels[lane * per_lane:(lane + 1) * per_lane]
+    forward = lane % 2 == 0           # even lanes go left->right, odd lanes right->left
+    if not forward:
+        chunk = list(reversed(chunk))  # keep dates in eating order
+
+    n = len(chunk)
+    spacing = (right - left) / max(1, n - 1)
+    start_x = left - 70 if forward else right + 70
+    end_x = right + 70 if forward else left - 70
+
+    cycle = SNAKE_LANES * LANE_SECONDS + LANE_PAUSE
+    lane_start = lane * LANE_SECONDS
+    lane_end = lane_start + LANE_SECONDS
+
+    def pct(t: float) -> float:
+        return round(100.0 * t / cycle, 2)
+
+    css = []
+    # Snake travel: hidden and parked off-canvas outside its lane window
+    a, b = pct(lane_start), pct(lane_end)
+    css.append(
+        "@keyframes travel { "
+        f"0% {{ transform: translateX({start_x}px); opacity: 0; }} "
+        f"{max(a - 0.01, 0)}% {{ transform: translateX({start_x}px); opacity: 0; }} "
+        f"{a}% {{ transform: translateX({start_x}px); opacity: 1; }} "
+        f"{b}% {{ transform: translateX({end_x}px); opacity: 1; }} "
+        f"{min(b + 0.01, 100)}% {{ transform: translateX({end_x}px); opacity: 0; }} "
+        f"100% {{ transform: translateX({end_x}px); opacity: 0; }} }}"
+    )
+    css.append(f".snake {{ animation: travel {cycle}s linear infinite; }}")
+    css.append(
+        "@keyframes slither { 0%, 100% { transform: translateY(-2.6px); } 50% { transform: translateY(2.6px); } }"
+    )
+
+    # Dots disappear when the head reaches them and refill at the end of the cycle
+    eat_classes: dict[float, str] = {}
+    dot_xml = []
+    refill = 97.0
+    for i, lvl in enumerate(chunk):
+        x = round(left + i * spacing, 1) if forward else round(right - i * spacing, 1)
+        r = 1.5 if lvl == 0 else round(2.1 + lvl * 0.25, 2)
+        color = dots[lvl]
+        travel_frac = abs(x - start_x) / abs(end_x - start_x)
+        p = round(pct(lane_start + travel_frac * LANE_SECONDS) * 2) / 2  # 0.5% buckets
+        if p not in eat_classes:
+            name = f"e{len(eat_classes)}"
+            eat_classes[p] = name
+            css.append(
+                f"@keyframes {name}k {{ 0%, {p}% {{ opacity: 1; }} {round(p + 0.4, 2)}%, {refill}% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}"
+            )
+            css.append(f".{name} {{ animation: {name}k {cycle}s linear infinite; }}")
+        glow = ""
+        if lvl >= 3:
+            glow = f'<circle cx="{x}" cy="{mid}" r="{round(r * 2, 2)}" fill="{color}" fill-opacity="0.18"/>'
+        dot_xml.append(f'<g class="{eat_classes[p]}">{glow}<circle cx="{x}" cy="{mid}" r="{r}" fill="{color}"/></g>')
+
+    # Snake body: head at local x=0, body trailing behind the direction of travel
+    seg_xml = []
+    trail = -1 if forward else 1
+    n_seg = 9
+    for k in range(n_seg):
+        r = round(4.2 - k * 0.28, 2)
+        sx = round(trail * k * 6.4, 1)
+        op = round(1.0 - k * 0.07, 2)
+        css.append(f".s{k} {{ animation: slither 0.9s ease-in-out {round(-k * 0.11, 2)}s infinite; }}")
+        seg_xml.append(f'<circle class="s{k}" cx="{sx}" cy="{mid}" r="{r}" fill="{snake_color}" fill-opacity="{op}"/>')
+    # Tiny eyes on the head
+    eye_dx = 1.4 if forward else -1.4
+    seg_xml.insert(1, f'<circle class="s0" cx="{eye_dx}" cy="{mid - 1.6}" r="0.8" fill="{pal["bg"]}"/>')
+    seg_xml.insert(2, f'<circle class="s0" cx="{eye_dx}" cy="{mid + 1.6}" r="0.8" fill="{pal["bg"]}"/>')
+    # Draw head last so it sits on top of the body
+    body = list(reversed(seg_xml[3:])) + seg_xml[:3]
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Contribution snake">
+  <defs>
+    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{pal["rule"]}" stop-opacity="0"/>
+      <stop offset="15%" stop-color="{pal["rule"]}" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="{accent}" stop-opacity="0.35"/>
+      <stop offset="85%" stop-color="{pal["rule"]}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{pal["rule"]}" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      {chr(10).join("      " + c for c in css)}
+    </style>
+  </defs>
+  <line x1="10" y1="{mid}" x2="{w - 10}" y2="{mid}" stroke="url(#rail)" stroke-width="1"/>
+  {"".join(dot_xml)}
+  <g class="snake" transform="translate({start_x}, 0)">
+    {"".join(body)}
+  </g>
+</svg>
+'''
+
+
 def render_stack(theme: str, palette: dict) -> str:
     """Transparent avatar-synced pill grid for Stack (zero broken table widths, zero rainbow clash)."""
     pal = palette[theme]
@@ -888,11 +1035,16 @@ def main() -> int:
     if STATE_PATH.exists():
         prev_state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
 
+    levels = fetch_contributions(args.user)
+    contrib_sha = hashlib.sha256(bytes(levels)).hexdigest()
+
     avatar_changed = prev_state.get("avatar_sha256") != avatar_sha
     repos_changed = prev_state.get("repos") != repo_names
+    contrib_changed = prev_state.get("contrib_sha256") != contrib_sha
+    lanes_missing = not (ASSETS_DIR / f"snake-lane-{SNAKE_LANES - 1}-dark.svg").exists()
 
-    if not args.force and not avatar_changed and not repos_changed:
-        print(f"Avatar ({avatar_sha[:12]}) and repos unchanged; skipping regeneration.")
+    if not args.force and not avatar_changed and not repos_changed and not contrib_changed and not lanes_missing:
+        print(f"Avatar ({avatar_sha[:12]}), repos and contributions unchanged; skipping regeneration.")
         write_gh_output("changed", "false")
         write_gh_output("theme_changed", "false")
         return 0
@@ -910,13 +1062,15 @@ def main() -> int:
         (ASSETS_DIR / f"banner-{theme}.svg").write_text(
             render_banner(theme, palette, particles, name_particles, repo_names), encoding="utf-8"
         )
-        if args.force or avatar_changed or not (ASSETS_DIR / f"divider-{theme}.svg").exists():
-            (ASSETS_DIR / f"divider-{theme}.svg").write_text(
-                render_divider(theme, palette), encoding="utf-8"
-            )
+        if args.force or avatar_changed or not (ASSETS_DIR / f"stack-{theme}.svg").exists():
             (ASSETS_DIR / f"stack-{theme}.svg").write_text(
                 render_stack(theme, palette), encoding="utf-8"
             )
+        if args.force or avatar_changed or contrib_changed or lanes_missing:
+            for lane in range(SNAKE_LANES):
+                (ASSETS_DIR / f"snake-lane-{lane}-{theme}.svg").write_text(
+                    render_snake_lane(theme, palette, lane, levels), encoding="utf-8"
+                )
 
     if args.force or avatar_changed:
         readme = README_PATH.read_text(encoding="utf-8")
@@ -924,7 +1078,12 @@ def main() -> int:
         README_PATH.write_text(updated, encoding="utf-8")
 
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    state = {"avatar_sha256": avatar_sha, "repos": repo_names, "palette": palette}
+    state = {
+        "avatar_sha256": avatar_sha,
+        "repos": repo_names,
+        "contrib_sha256": contrib_sha,
+        "palette": palette,
+    }
     STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
     snake = palette["snake"]
@@ -932,7 +1091,8 @@ def main() -> int:
     snake_dark_arg = f'dist/snake-dark.svg?color_snake={snake["snake_dark"]}&color_dots={",".join(snake["dots_dark"])}'
 
     print(
-        f"Synced (avatar_changed={avatar_changed}, repos_changed={repos_changed}) | "
+        f"Synced (avatar_changed={avatar_changed}, repos_changed={repos_changed}, "
+        f"contrib_changed={contrib_changed}) | "
         f"repos={repo_names} | primary dark={palette['accent_dark']} light={palette['accent_light']}"
     )
     write_gh_output("changed", "true")
