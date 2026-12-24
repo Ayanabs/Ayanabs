@@ -24,17 +24,27 @@ README_PATH = REPO_ROOT / "README.md"
 STATE_PATH = REPO_ROOT / ".github" / "theme_state.json"
 
 WIDTH, HEIGHT = 900, 360
-CHARS = list("ntursaoiecduv")
+NAME_LETTERS = list("ayanasagara")
 
-# Six floating node pills — each bound to one of 3 avatar-derived tint slots
-PILLS = [
-    # (label, x, y, width, slot, icon_name)
-    ("RUST / CUDA", 358, 42, 114, "primary", "cube"),
-    ("AI & SPEECH", 698, 58, 114, "secondary", "starburst"),
-    ("3D VISION",   618, 150, 102, "tertiary", "globe"),
-    ("FULL-STACK",  390, 224, 108, "tertiary", "node"),
-    ("TOOLING",     716, 228, 90, "primary", "gear"),
-    ("MOBILE",      532, 272, 82, "secondary", "sparkle"),
+# Six floating pill slots bound to the 3 avatar-derived tint slots.
+# align="left" anchors left edge at x; align="right" anchors right edge at x so long repo names never clip.
+PILL_SLOTS = [
+    # (x_anchor, y, align, slot, icon_name)
+    (356, 40, "left",  "primary",   "repo"),
+    (864, 56, "right", "secondary", "cube"),
+    (814, 148, "right", "tertiary", "globe"),
+    (378, 224, "left", "tertiary",  "starburst"),
+    (868, 228, "right", "primary",  "gear"),
+    (514, 274, "left", "secondary", "sparkle"),
+]
+
+DEFAULT_REPOS = [
+    "infur-releases",
+    "WhatsappCB",
+    "ARIA-Langchain-V3",
+    "ARIA-Langchain",
+    "ARIA-SpringBoot",
+    "productmanagement",
 ]
 
 
@@ -225,7 +235,52 @@ def extract_palette(img_bytes: bytes) -> dict:
     }
 
 
+def fetch_latest_repos(username: str, limit: int = 6) -> list[str]:
+    """Fetch the most recently pushed/created public non-fork repositories."""
+    headers = {"User-Agent": "Ayanabs-Theme-Sync/1.0"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    url = f"https://api.github.com/users/{username}/repos?type=owner&sort=pushed&per_page=40"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        repos = json.loads(resp.read().decode("utf-8"))
+
+    names: list[str] = []
+    for repo in repos:
+        if repo.get("fork") or repo.get("private") or repo.get("archived"):
+            continue
+        name = repo.get("name", "")
+        if not name or name.lower() == username.lower():
+            continue
+        if name.lower().startswith("test-") or name.lower() == "test":
+            continue
+        names.append(name)
+        if len(names) >= limit:
+            break
+    return names
+
+
+def build_pills(repo_names: list[str]) -> list[tuple[str, int, int, int, str, str]]:
+    """Compute pill labels, dynamic widths, and edge-safe positions."""
+    pills = []
+    padded = (repo_names + DEFAULT_REPOS)[: len(PILL_SLOTS)]
+    for raw_name, (x_anchor, y, align, slot, icon) in zip(padded, PILL_SLOTS):
+        label = raw_name if len(raw_name) <= 18 else raw_name[:17] + "…"
+        pw = int(round(42 + len(label) * 6.5))
+        px = x_anchor if align == "left" else x_anchor - pw
+        pills.append((label, px, y, pw, slot, icon))
+    return pills
+
+
 def icon_svg(name: str, color: str) -> str:
+    if name == "repo":
+        return (
+            f'<path d="M2.2 1.8h6.4a1 1 0 0 1 1 1v7.4H3.4a1.2 1.2 0 0 0-1.2 1.2V1.8z" '
+            f'fill="none" stroke="{color}" stroke-width="1.15" stroke-linejoin="round"/>'
+            f'<path d="M2.2 9.4h7.4" stroke="{color}" stroke-width="1.05"/>'
+        )
     if name == "cube":
         return (
             f'<path d="M6 1.2L10.4 3.7v4.9L6 11.1 1.6 8.6V3.7L6 1.2z" '
@@ -270,6 +325,7 @@ def generate_particles(seed: int = 42) -> list[dict]:
     rng = random.Random(seed)
     particles = []
     n_rows = 34
+    char_idx = 0
     for r in range(n_rows):
         t = r / (n_rows - 1)
         spine_x = (
@@ -298,14 +354,16 @@ def generate_particles(seed: int = 42) -> list[dict]:
             if py > HEIGHT - 70:
                 bright *= 0.45
             group = int((t * 7.5 + (u + 1) * 1.5)) % 10
-            is_dot = rng.random() < (0.24 if bright > 0.62 else 0.14)
+            is_dot = rng.random() < (0.22 if bright > 0.62 else 0.12)
+            ch = NAME_LETTERS[char_idx % len(NAME_LETTERS)]
+            char_idx += 1
             particles.append({
                 "x": round(px, 1),
                 "y": round(py, 1),
                 "bright": round(bright, 2),
                 "group": group,
                 "is_dot": is_dot,
-                "char": rng.choice(CHARS),
+                "char": ch,
                 "dot_r": round(rng.uniform(1.15, 2.35) if bright > 0.6 else rng.uniform(0.9, 1.5), 2),
                 "font_sz": round(8.2 + depth * 3.0, 1),
             })
@@ -315,20 +373,22 @@ def generate_particles(seed: int = 42) -> list[dict]:
         py = rng.uniform(18, HEIGHT - 42)
         if px < 340 and 95 < py < 260:
             continue
+        ch = NAME_LETTERS[char_idx % len(NAME_LETTERS)]
+        char_idx += 1
         particles.append({
             "x": round(px, 1),
             "y": round(py, 1),
             "bright": round(rng.uniform(0.12, 0.28), 2),
             "group": rng.randint(0, 9),
-            "is_dot": rng.random() < 0.35,
-            "char": rng.choice(CHARS),
+            "is_dot": rng.random() < 0.30,
+            "char": ch,
             "dot_r": round(rng.uniform(0.85, 1.35), 2),
             "font_sz": round(rng.uniform(8.0, 9.8), 1),
         })
     return particles
 
 
-def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
+def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: list[str]) -> str:
     pal = palette[theme]
     halo_opacity = "0.88" if theme == "dark" else "0.92"
     accent_glow = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
@@ -402,13 +462,15 @@ def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
         for g in range(10)
     )
 
+    pills = build_pills(repo_names)
+
     pill_mask_cutouts = "\n".join(
         f'      <rect x="{px - 4}" y="{py - 4}" width="{pw + 8}" height="38" rx="19" fill="#000000" fill-opacity="0.9"/>'
-        for _, px, py, pw, _, _ in PILLS
+        for _, px, py, pw, _, _ in pills
     )
 
     pill_nodes = []
-    for label, px, py, pw, slot, icon in PILLS:
+    for label, px, py, pw, slot, icon in pills:
         ps = palette["pills"][slot]
         pbg = ps[f"{theme}_bg"]
         pbd = ps[f"{theme}_bd"]
@@ -417,7 +479,7 @@ def render_banner(theme: str, palette: dict, particles: list[dict]) -> str:
             f'    <rect x="0" y="0" width="{pw}" height="30" rx="15" fill="{pbg}" fill-opacity="{halo_opacity}" stroke="{pbd}" stroke-width="1"/>\n'
             f'    <g transform="translate(11, 9)">{icon_svg(icon, pal["pill_icon"])}</g>\n'
             f'    <text x="29" y="19" fill="{pal["pill_text"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
-            f'font-size="10.2" font-weight="500" letter-spacing="0.85">{html.escape(label)}</text>\n'
+            f'font-size="10.0" font-weight="500" letter-spacing="0.45">{html.escape(label)}</text>\n'
             f'  </g>'
         )
     pills_xml = "\n".join(pill_nodes)
@@ -577,7 +639,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "Ayanabs"))
     parser.add_argument("--avatar-file", type=Path, help="Use a local image instead of fetching from GitHub")
-    parser.add_argument("--force", action="store_true", help="Regenerate even if avatar hash is unchanged")
+    parser.add_argument("--repos", nargs="*", help="Override repository names instead of fetching from GitHub")
+    parser.add_argument("--force", action="store_true", help="Regenerate even if avatar and repos are unchanged")
     args = parser.parse_args()
 
     if args.avatar_file:
@@ -585,31 +648,45 @@ def main() -> int:
     else:
         img_bytes = fetch_avatar_bytes(args.user)
 
+    if args.repos:
+        repo_names = args.repos[: len(PILL_SLOTS)]
+    else:
+        repo_names = fetch_latest_repos(args.user, limit=len(PILL_SLOTS))
+
     avatar_sha = hashlib.sha256(img_bytes).hexdigest()
     prev_state = {}
     if STATE_PATH.exists():
         prev_state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
 
-    if not args.force and prev_state.get("avatar_sha256") == avatar_sha:
-        print(f"Avatar unchanged ({avatar_sha[:12]}); skipping theme regeneration.")
+    avatar_changed = prev_state.get("avatar_sha256") != avatar_sha
+    repos_changed = prev_state.get("repos") != repo_names
+
+    if not args.force and not avatar_changed and not repos_changed:
+        print(f"Avatar ({avatar_sha[:12]}) and repos unchanged; skipping regeneration.")
         write_gh_output("changed", "false")
+        write_gh_output("theme_changed", "false")
         return 0
 
-    palette = extract_palette(img_bytes)
+    if not args.force and not avatar_changed and prev_state.get("palette"):
+        palette = prev_state["palette"]
+    else:
+        palette = extract_palette(img_bytes)
+
     particles = generate_particles(seed=42)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (ASSETS_DIR / f"banner-{theme}.svg").write_text(
-            render_banner(theme, palette, particles), encoding="utf-8"
+            render_banner(theme, palette, particles, repo_names), encoding="utf-8"
         )
 
-    readme = README_PATH.read_text(encoding="utf-8")
-    updated = update_readme_colors(readme, palette)
-    README_PATH.write_text(updated, encoding="utf-8")
+    if args.force or avatar_changed:
+        readme = README_PATH.read_text(encoding="utf-8")
+        updated = update_readme_colors(readme, palette)
+        README_PATH.write_text(updated, encoding="utf-8")
 
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    state = {"avatar_sha256": avatar_sha, "palette": palette}
+    state = {"avatar_sha256": avatar_sha, "repos": repo_names, "palette": palette}
     STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
     snake = palette["snake"]
@@ -617,11 +694,11 @@ def main() -> int:
     snake_dark_arg = f'dist/snake-dark.svg?color_snake={snake["snake_dark"]}&color_dots={",".join(snake["dots_dark"])}'
 
     print(
-        f"Synced theme from avatar {avatar_sha[:12]} | "
-        f"primary dark={palette['accent_dark']} light={palette['accent_light']} | "
-        f"snake dark={snake['snake_dark']} light={snake['snake_light']}"
+        f"Synced (avatar_changed={avatar_changed}, repos_changed={repos_changed}) | "
+        f"repos={repo_names} | primary dark={palette['accent_dark']} light={palette['accent_light']}"
     )
     write_gh_output("changed", "true")
+    write_gh_output("theme_changed", "true" if (args.force or avatar_changed) else "false")
     write_gh_output("snake_light_out", snake_light_arg)
     write_gh_output("snake_dark_out", snake_dark_arg)
     return 0

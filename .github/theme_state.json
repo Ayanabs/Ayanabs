@@ -1,5 +1,13 @@
 {
   "avatar_sha256": "e7510b1c5455b61169332e7b5291354cd398782ecb0886a463351969967bf66d",
+  "repos": [
+    "infur-releases",
+    "WhatsappCB",
+    "ARIA-Langchain-V3",
+    "ARIA-Langchain",
+    "ARIA-SpringBoot",
+    "productmanagement"
+  ],
   "palette": {
     "primary_hue_deg": 227.0,
     "accent_dark": "#8995bd",

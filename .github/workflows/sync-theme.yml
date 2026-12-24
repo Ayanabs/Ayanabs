@@ -1,9 +1,9 @@
-name: Sync theme from avatar
+name: Sync theme & repos from GitHub
 
 on:
   schedule:
-    # Check every 6 hours for avatar changes
-    - cron: "0 */6 * * *"
+    # Check every 3 hours for avatar or new repository changes
+    - cron: "0 */3 * * *"
 
   workflow_dispatch:
     inputs:
@@ -61,7 +61,7 @@ jobs:
           fi
 
       - name: Regenerate themed snake SVGs
-        if: steps.theme.outputs.changed == 'true'
+        if: steps.theme.outputs.theme_changed == 'true'
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -70,7 +70,7 @@ jobs:
             ${{ steps.theme.outputs.snake_dark_out }}
 
       - name: Push themed snake SVGs to output branch
-        if: steps.theme.outputs.changed == 'true'
+        if: steps.theme.outputs.theme_changed == 'true'
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
