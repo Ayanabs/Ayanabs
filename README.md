@@ -21,17 +21,17 @@
 
 ---
 
-<sub>`// 01`</sub> **About**
+### About
 
 I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, working across low-level inference systems, applied AI, 3D vision, and full-stack/mobile engineering.
 
-- **Building** — local LLM & speech pipelines, live 3D reconstruction tools, cross-platform desktop apps, and enterprise AI assistants
-- **Core stack** — Rust & CUDA for performance, Python for AI/ML, TypeScript/React/Three.js on the web, Java/Spring Boot & Go for backend services and CLIs
-- **Open to** — software engineering opportunities, collaborations, and hard systems problems
+- **Building:** local LLM & speech pipelines, live 3D reconstruction tools, cross-platform desktop apps, and enterprise AI assistants
+- **Core stack:** Rust & CUDA for performance, Python for AI/ML, TypeScript/React/Three.js on the web, Java/Spring Boot & Go for backend services and CLIs
+- **Open to:** software engineering opportunities, collaborations, and hard systems problems
 
 ---
 
-<sub>`// 02`</sub> **Recent & Selected Work**
+### Recent & Selected Work
 
 <table>
   <tr>
@@ -86,7 +86,7 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 
 ---
 
-<sub>`// 03`</sub> **Stack**
+### Stack
 
 <table>
   <tr>
@@ -133,7 +133,7 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 
 ---
 
-<sub>`// 04`</sub> **Activity**
+### Activity
 
 <div align="center">
   <picture>
@@ -160,5 +160,5 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 </div>
 
 <p align="center">
-  <sub><code>EOF</code> · thanks for stopping by</sub>
+  <sub>Thanks for stopping by.</sub>
 </p>
