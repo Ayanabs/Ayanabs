@@ -568,11 +568,134 @@ def strip_hash(hex_color: str) -> str:
     return hex_color.lstrip("#")
 
 
+STACK_ROWS = [
+    ("Languages",        ["Rust", "Python", "TypeScript", "JavaScript", "Java", "Go", "C++", "C#", "C", "Dart"], "primary"),
+    ("Backend & Data",   ["Node.js", "FastAPI", "Flask", "Spring Boot", "PostgreSQL", "MySQL", "Firebase", "Docker"], "secondary"),
+    ("Web, 3D & Mobile", ["React", "Three.js", "Tailwind CSS", "Vite", "Flutter", "HTML", "CSS"], "tertiary"),
+    ("Tools & Desktop",  ["Linux", "Git", "GitHub", "Tauri", "VS Code", "Android Studio", "Arduino"], "primary"),
+]
+
+
+def render_divider(theme: str, palette: dict) -> str:
+    """Thin transparent flowing SVG divider matching the hero wave & avatar palette."""
+    pal = palette[theme]
+    accent = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
+    rng = random.Random(7)
+    w, h = 900, 38
+    mid = h / 2
+
+    dots = []
+    # Delicate sinusoidal ribbon of glowing dots + hairline curve
+    path_pts = []
+    for i in range(46):
+        t = i / 45.0
+        x = round(46 + t * (w - 92), 1)
+        y = round(mid + math.sin(t * math.pi * 2.5 + 0.4) * 6.5, 1)
+        path_pts.append(f"{x},{y}")
+        if i % 3 == 0:
+            edge_fade = math.sin(t * math.pi)
+            op = round(0.18 + 0.58 * edge_fade, 2)
+            r = round(rng.uniform(0.95, 1.85), 2)
+            if r > 1.45:
+                dots.append(f'<circle cx="{x}" cy="{y}" r="{round(r * 2.2, 2)}" fill="{accent}" fill-opacity="{round(op * 0.22, 2)}"/>')
+            dots.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{accent}" fill-opacity="{op}"/>')
+
+    # Subtle drifting ambient letters spelling full ayanasagara
+    for i in range(len(NAME_LETTERS)):
+        t = (i + 0.5) / len(NAME_LETTERS)
+        x = round(84 + t * (w - 168) + rng.uniform(-14, 14), 1)
+        y = round(mid + rng.uniform(-11, 11), 1)
+        op = round(0.16 + 0.22 * math.sin(t * math.pi), 2)
+        ch = NAME_LETTERS[i]
+        dots.append(
+            f'<text x="{x}" y="{y}" font-size="8.5" fill="{pal["particle"]}" fill-opacity="{op}" '
+            f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'text-anchor="middle" dominant-baseline="central">{ch}</text>'
+        )
+
+    line_d = "M " + " L ".join(path_pts)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="presentation">
+  <defs>
+    <linearGradient id="divLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{pal["rule"]}" stop-opacity="0"/>
+      <stop offset="18%" stop-color="{pal["rule"]}" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="{accent}" stop-opacity="0.45"/>
+      <stop offset="82%" stop-color="{pal["rule"]}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{pal["rule"]}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="divWave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
+      <stop offset="25%" stop-color="{accent}" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="{accent}" stop-opacity="0.38"/>
+      <stop offset="75%" stop-color="{accent}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="20" y1="{mid}" x2="{w - 20}" y2="{mid}" stroke="url(#divLine)" stroke-width="1"/>
+  <path d="{line_d}" fill="none" stroke="url(#divWave)" stroke-width="1"/>
+  {"".join(dots)}
+</svg>
+'''
+
+
+def render_stack(theme: str, palette: dict) -> str:
+    """Transparent avatar-synced pill grid for Stack (zero broken table widths, zero rainbow clash)."""
+    pal = palette[theme]
+    w = 900
+    row_h = 46
+    top_pad = 10
+    bottom_pad = 8
+    h = top_pad + len(STACK_ROWS) * row_h + bottom_pad
+    label_x = 18
+    pills_start_x = 158
+    pill_h = 28
+    gap = 8
+    fill_op = "0.86" if theme == "dark" else "0.94"
+
+    rows_xml = []
+    for idx, (category, items, slot) in enumerate(STACK_ROWS):
+        cy = top_pad + idx * row_h + row_h / 2
+        pill_y = cy - pill_h / 2
+        ps = palette["pills"][slot]
+        pbg = ps[f"{theme}_bg"]
+        pbd = ps[f"{theme}_bd"]
+
+        rows_xml.append(
+            f'  <text x="{label_x}" y="{cy + 3.5}" fill="{pal["muted"]}" '
+            f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+            f'font-size="10.5" font-weight="500" letter-spacing="0.8">{html.escape(category.upper())}</text>'
+        )
+
+        x = pills_start_x
+        for item in items:
+            pw = int(round(20 + len(item) * 6.5))
+            rows_xml.append(
+                f'  <g transform="translate({x}, {pill_y:.1f})">\n'
+                f'    <rect x="0" y="0" width="{pw}" height="{pill_h}" rx="14" '
+                f'fill="{pbg}" fill-opacity="{fill_op}" stroke="{pbd}" stroke-width="1"/>\n'
+                f'    <text x="{pw / 2:.1f}" y="17.8" text-anchor="middle" fill="{pal["pill_text"]}" '
+                f'font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" '
+                f'font-size="10.2" font-weight="500" letter-spacing="0.25">{html.escape(item)}</text>\n'
+                f'  </g>'
+            )
+            x += pw + gap
+
+        if idx < len(STACK_ROWS) - 1:
+            sep_y = top_pad + (idx + 1) * row_h
+            rows_xml.append(
+                f'  <line x1="{label_x}" y1="{sep_y}" x2="{w - 18}" y2="{sep_y}" '
+                f'stroke="{pal["rule"]}" stroke-width="0.7" stroke-opacity="0.55"/>'
+            )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Tech Stack">
+{chr(10).join(rows_xml)}
+</svg>
+'''
+
+
 def update_readme_colors(readme_text: str, palette: dict) -> str:
-    """Update only theme-coupled badge and transparent stats card colors in README.md."""
-    d_bd = strip_hash(palette["dark"]["border"])
+    """Update only theme-coupled badge and borderless transparent stats card colors in README.md."""
     d_acc = strip_hash(palette["accent_dark"])
-    l_bd = strip_hash(palette["light"]["border"])
     l_acc = strip_hash(palette["accent_light"])
 
     b_left = "0d1117"
@@ -592,37 +715,20 @@ def update_readme_colors(readme_text: str, palette: dict) -> str:
         readme_text,
     )
 
-    # github-readme-stats (dark & light — transparent background!)
+    # github-readme-stats (dark & light — transparent & borderless!)
     readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>00000000\g<2>{d_acc}\g<3>{d_acc}\g<4>{d_bd}",
+        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{d_acc}\g<3>{d_acc}",
         readme_text,
     )
     readme_text = re.sub(
-        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>00000000\g<2>{d_acc}\g<3>{d_acc}\g<4>{d_bd}",
+        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&icon_color=)[0-9a-fA-F]{6}(&text_color=8b949e&ring_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{d_acc}\g<3>{d_acc}",
         readme_text,
     )
     readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=14171c&icon_color=)[0-9a-fA-F]{6}(&text_color=525b66&ring_color=)[0-9a-fA-F]{6}(&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>00000000\g<2>{l_acc}\g<3>{l_acc}\g<4>{l_bd}",
-        readme_text,
-    )
-
-    # top-langs (dark & light — transparent background!)
-    readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: dark\)" srcset="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&text_color=8b949e&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>00000000\g<2>{d_bd}",
-        readme_text,
-    )
-    readme_text = re.sub(
-        r'(<img height="168" src="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6,8}(&title_color=f2f4f7&text_color=8b949e&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>00000000\g<2>{d_bd}",
-        readme_text,
-    )
-    readme_text = re.sub(
-        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api/top-langs\?username=Ayanabs&layout=compact&langs_count=6&bg_color=)[0-9a-fA-F]{6,8}(&title_color=14171c&text_color=525b66&border_color=)[0-9a-fA-F]{6}',
-        rf"\g<1>00000000\g<2>{l_bd}",
+        r'(media="\(prefers-color-scheme: light\)" srcset="https://github-readme-stats\.vercel\.app/api\?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=)[0-9a-fA-F]{6,8}(&title_color=14171c&icon_color=)[0-9a-fA-F]{6}(&text_color=525b66&ring_color=)[0-9a-fA-F]{6}',
+        rf"\g<1>00000000\g<2>{l_acc}\g<3>{l_acc}",
         readme_text,
     )
     return readme_text
@@ -679,6 +785,13 @@ def main() -> int:
         (ASSETS_DIR / f"banner-{theme}.svg").write_text(
             render_banner(theme, palette, particles, repo_names), encoding="utf-8"
         )
+        if args.force or avatar_changed or not (ASSETS_DIR / f"divider-{theme}.svg").exists():
+            (ASSETS_DIR / f"divider-{theme}.svg").write_text(
+                render_divider(theme, palette), encoding="utf-8"
+            )
+            (ASSETS_DIR / f"stack-{theme}.svg").write_text(
+                render_stack(theme, palette), encoding="utf-8"
+            )
 
     if args.force or avatar_changed:
         readme = README_PATH.read_text(encoding="utf-8")

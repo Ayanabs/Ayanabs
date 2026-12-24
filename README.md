@@ -19,7 +19,11 @@
   <img src="https://visitor-badge.laobi.icu/badge?page_id=Ayanabs.Ayanabs&left_color=%230d1117&right_color=%231f2026&left_text=views" alt="Profile views" />
 </p>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
 
 ### About
 
@@ -29,123 +33,79 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 - **Core stack:** Rust & CUDA for performance, Python for AI/ML, TypeScript/React/Three.js on the web, Java/Spring Boot & Go for backend services and CLIs
 - **Open to:** software engineering opportunities, collaborations, and hard systems problems
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
 
 ### Recent & Selected Work
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>Infur &nbsp;·&nbsp; <a href="https://github.com/Ayanabs/infur-releases"><code>releases</code></a></h4>
-      <p>Hybrid <code>RAM + GPU</code> Mixture-of-Experts LLM inference engine in Rust &amp; CUDA. Supports <code>.safetensors</code> and multi-shard <code>.gguf</code> models across single/multi-GPU NVIDIA hosts and CPU-only machines, with hardware-aware installers.</p>
-      <p><code>Rust</code> · <code>CUDA</code> · <code>MoE</code> · <code>Shell</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>ARIA Platform &nbsp;·&nbsp; <a href="https://github.com/Ayanabs/ARIA-Langchain-V3"><code>v3</code></a> / <a href="https://github.com/Ayanabs/ARIA-SpringBoot"><code>api</code></a></h4>
-      <p>Reusable, manifest-driven organizational AI data assistant (now iterating on v4) that answers plain-language questions over read-only database views while enforcing JWT auth and per-user row-level security.</p>
-      <p><code>Python</code> · <code>LangChain</code> · <code>Java</code> · <code>Spring Boot</code> · <code>PostgreSQL</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>Sinhala Speech &amp; Voice Stack &nbsp;<sub><code>R&amp;D</code></sub></h4>
-      <p>End-to-end Sinhala voice pipeline covering text-to-speech front-end processing, ASR, and Colab-trained LLM workflows for low-resource language speech tooling.</p>
-      <p><code>Python</code> · <code>TTS</code> · <code>ASR</code> · <code>ML</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>Live3DRender &amp; VideoTo3DWorld &nbsp;<sub><code>R&amp;D</code></sub></h4>
-      <p>Browser-based live video-to-3D meshing with 2K projective UV baking (<code>DA3</code>, <code>xatlas</code>, <code>nvdiffrast</code>, Three.js), plus a walkaround video-to-3D Gaussian Splatting pipeline (<code>COLMAP</code> + <code>gsplat</code>).</p>
-      <p><code>Python</code> · <code>TypeScript</code> · <code>Three.js</code> · <code>3DGS</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4>HNZY &amp; Netechlike &nbsp;<sub><code>desktop / cli</code></sub></h4>
-      <p>Zero-dependency Python CLI for <code>VLESS + Reality</code> / <code>Hysteria2</code> tunnels on <code>sing-box</code>, alongside a cross-platform Tauri v2 + React desktop proxy and game accelerator with per-process routing.</p>
-      <p><code>Rust</code> · <code>Tauri v2</code> · <code>Python</code> · <code>React</code> · <code>sing-box</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <h4>Trilingual Formatter &amp; autodd &nbsp;<sub><code>tools</code></sub></h4>
-      <p>FastAPI web app for EN/SI/TA report splitting, side-by-side preview, and Word export; plus a Go CLI that scans repos for Docker/Compose files and resolves port clashes automatically.</p>
-      <p><code>Python</code> · <code>FastAPI</code> · <code>Go</code> · <code>Docker</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/Ayanabs/ExpenseTrackerOG">Spendless</a></h4>
-      <p>AI-powered mobile expense tracker with receipt OCR (Tesseract + Groq LLaMA), real-time bank SMS parsing, budgeting alerts, and Firebase cloud sync.</p>
-      <p><code>TypeScript</code> · <code>React Native</code> · <code>Python</code> · <code>Firebase</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <h4><a href="https://github.com/Ayanabs/WhatsappCB">WhatsappCB</a> &amp; <a href="https://github.com/Ayanabs/LuxeLane">LuxeLane</a></h4>
-      <p>Node.js WhatsApp automation bot with QR-based session onboarding, and a responsive luxury fashion storefront UI built with modern HTML, CSS, and JS.</p>
-      <p><code>JavaScript</code> · <code>Node.js</code> · <code>HTML</code> · <code>CSS</code></p>
-    </td>
-  </tr>
-</table>
+**Infur** · [`releases`](https://github.com/Ayanabs/infur-releases)  
+Hybrid `RAM + GPU` Mixture-of-Experts LLM inference engine in Rust & CUDA, supporting `.safetensors` and multi-shard `.gguf` models across single/multi-GPU NVIDIA hosts and CPU-only machines with hardware-aware installers.  
+<sub>`Rust` · `CUDA` · `MoE` · `Shell`</sub>
 
----
+**ARIA Platform** · [`v3`](https://github.com/Ayanabs/ARIA-Langchain-V3) / [`api`](https://github.com/Ayanabs/ARIA-SpringBoot)  
+Reusable, manifest-driven organizational AI data assistant (now iterating on v4) that answers plain-language questions over read-only database views while enforcing JWT auth and per-user row-level security.  
+<sub>`Python` · `LangChain` · `Java` · `Spring Boot` · `PostgreSQL`</sub>
+
+**Sinhala Speech & Voice Stack** · <sub>`R&D`</sub>  
+End-to-end Sinhala voice pipeline covering text-to-speech front-end processing, ASR, and Colab-trained LLM workflows for low-resource language speech tooling.  
+<sub>`Python` · `TTS` · `ASR` · `ML`</sub>
+
+**Live3DRender & VideoTo3DWorld** · <sub>`R&D`</sub>  
+Browser-based live video-to-3D meshing with 2K projective UV baking (`DA3`, `xatlas`, `nvdiffrast`, Three.js), plus a walkaround video-to-3D Gaussian Splatting pipeline (`COLMAP` + `gsplat`).  
+<sub>`Python` · `TypeScript` · `Three.js` · `3DGS`</sub>
+
+**HNZY & Netechlike** · <sub>`desktop / cli`</sub>  
+Zero-dependency Python CLI for `VLESS + Reality` / `Hysteria2` tunnels on `sing-box`, alongside a cross-platform Tauri v2 + React desktop proxy and game accelerator with per-process routing.  
+<sub>`Rust` · `Tauri v2` · `Python` · `React` · `sing-box`</sub>
+
+**Trilingual Formatter & autodd** · <sub>`tools`</sub>  
+FastAPI web app for EN/SI/TA report splitting, side-by-side preview, and Word export; plus a Go CLI that scans repos for Docker/Compose files and resolves port clashes automatically.  
+<sub>`Python` · `FastAPI` · `Go` · `Docker`</sub>
+
+**[Spendless](https://github.com/Ayanabs/ExpenseTrackerOG)**  
+AI-powered mobile expense tracker with receipt OCR (Tesseract + Groq LLaMA), real-time bank SMS parsing, budgeting alerts, and Firebase cloud sync.  
+<sub>`TypeScript` · `React Native` · `Python` · `Firebase`</sub>
+
+**[WhatsappCB](https://github.com/Ayanabs/WhatsappCB) & [LuxeLane](https://github.com/Ayanabs/LuxeLane)**  
+Node.js WhatsApp automation bot with QR-based session onboarding, and a responsive luxury fashion storefront UI built with modern HTML, CSS, and JS.  
+<sub>`JavaScript` · `Node.js` · `HTML` · `CSS`</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
 
 ### Stack
 
-<table>
-  <tr>
-    <td align="left" width="180"><code>LANGUAGES</code></td>
-    <td align="left">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust,py,ts,js,java,go,cpp,cs,c,dart&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=rust,py,ts,js,java,go,cpp,cs,c,dart&theme=light" />
-        <img src="https://skillicons.dev/icons?i=rust,py,ts,js,java,go,cpp,cs,c,dart&theme=dark" alt="Languages" height="38" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td align="left"><code>BACKEND / DATA</code></td>
-    <td align="left">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,fastapi,flask,spring,postgres,mysql,firebase,docker&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs,fastapi,flask,spring,postgres,mysql,firebase,docker&theme=light" />
-        <img src="https://skillicons.dev/icons?i=nodejs,fastapi,flask,spring,postgres,mysql,firebase,docker&theme=dark" alt="Backend and Data" height="38" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td align="left"><code>WEB / 3D / MOBILE</code></td>
-    <td align="left">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,threejs,tailwind,vite,flutter,html,css&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react,threejs,tailwind,vite,flutter,html,css&theme=light" />
-        <img src="https://skillicons.dev/icons?i=react,threejs,tailwind,vite,flutter,html,css&theme=dark" alt="Web, 3D, and Mobile" height="38" />
-      </picture>
-    </td>
-  </tr>
-  <tr>
-    <td align="left"><code>TOOLS / DESKTOP</code></td>
-    <td align="left">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux,git,github,tauri,vscode,androidstudio,arduino&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linux,git,github,tauri,vscode,androidstudio,arduino&theme=light" />
-        <img src="https://skillicons.dev/icons?i=linux,git,github,tauri,vscode,androidstudio,arduino&theme=dark" alt="Tools and Desktop" height="38" />
-      </picture>
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+  <img alt="Tech Stack" src="./assets/stack-dark.svg" width="100%" />
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
 
 ### Activity
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd&border_color=292b36" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=00000000&title_color=14171c&icon_color=404c77&text_color=525b66&ring_color=404c77&border_color=d6d8e0" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd&border_color=292b36" alt="GitHub Stats" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=14171c&icon_color=404c77&text_color=525b66&ring_color=404c77" />
+    <img height="168" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd" alt="GitHub Stats" />
   </picture>
   &nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=00000000&title_color=f2f4f7&text_color=8b949e&border_color=292b36" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=00000000&title_color=14171c&text_color=525b66&border_color=d6d8e0" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=00000000&title_color=f2f4f7&text_color=8b949e&border_color=292b36" alt="Top Languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=f2f4f7&text_color=8b949e" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=14171c&text_color=525b66" />
+    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&hide_border=true&bg_color=00000000&title_color=f2f4f7&text_color=8b949e" alt="Top Languages" />
   </picture>
 </div>
 

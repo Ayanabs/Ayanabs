@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/banner-dark.svg assets/banner-light.svg README.md .github/theme_state.json
+          git add assets/ README.md .github/theme_state.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: sync profile theme with GitHub avatar [skip ci]"
             git push
