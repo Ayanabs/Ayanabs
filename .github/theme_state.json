@@ -1,0 +1,80 @@
+{
+  "avatar_sha256": "e7510b1c5455b61169332e7b5291354cd398782ecb0886a463351969967bf66d",
+  "palette": {
+    "primary_hue_deg": 227.0,
+    "accent_dark": "#8995bd",
+    "accent_light": "#404c77",
+    "secondary_dark": "#b99383",
+    "secondary_light": "#7d5545",
+    "dark": {
+      "bg": "#0b0b0c",
+      "bg2": "#131110",
+      "border": "#212329",
+      "rule": "#1d1e22",
+      "particle": "#e9e4e2",
+      "dot_glow": "#eceef3",
+      "title": "#f2f4f7",
+      "subtitle": "#9aa1aa",
+      "muted": "#6c737e",
+      "live_dot": "#8995bd",
+      "pill_text": "#c9cfd6",
+      "pill_icon": "#d7dce2",
+      "logo": "#dde1e6",
+      "badge_left": "#121215",
+      "badge_right": "#1f2026"
+    },
+    "light": {
+      "bg": "#f7f7f9",
+      "bg2": "#f2efee",
+      "border": "#d6d8de",
+      "rule": "#dfe0e5",
+      "particle": "#2b2422",
+      "dot_glow": "#181b25",
+      "title": "#14171c",
+      "subtitle": "#525a64",
+      "muted": "#6d7580",
+      "live_dot": "#404c77",
+      "pill_text": "#2c323a",
+      "pill_icon": "#2c323a",
+      "logo": "#323840"
+    },
+    "pills": {
+      "primary": {
+        "dark_bg": "#191b21",
+        "dark_bd": "#313647",
+        "light_bg": "#ebedf1",
+        "light_bd": "#c4c7d4"
+      },
+      "secondary": {
+        "dark_bg": "#231b18",
+        "dark_bd": "#49362f",
+        "light_bg": "#f2edeb",
+        "light_bd": "#d6c8c2"
+      },
+      "tertiary": {
+        "dark_bg": "#212119",
+        "dark_bd": "#474531",
+        "light_bg": "#f1f1eb",
+        "light_bd": "#d4d3c4"
+      }
+    },
+    "snake": {
+      "snake_dark": "#9faad0",
+      "dots_dark": [
+        "#17181c",
+        "#2d3243",
+        "#424b6c",
+        "#58679d",
+        "#7f8dbd"
+      ],
+      "snake_light": "#39456f",
+      "dots_light": [
+        "#e9e9ed",
+        "#c1c6d7",
+        "#929cbf",
+        "#596aa6",
+        "#3d4a7b"
+      ]
+    }
+  }
+}

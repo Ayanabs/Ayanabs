@@ -10,6 +10,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - ".github/workflows/snake.yml"
+      - ".github/theme_state.json"
 
 jobs:
   generate:
@@ -19,13 +22,39 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Generate snake.svg (light & dark)
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Load theme colors from theme_state.json
+        id: colors
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          state_path = Path(".github/theme_state.json")
+          if state_path.exists():
+              snake = json.loads(state_path.read_text(encoding="utf-8"))["palette"]["snake"]
+              light_out = f'dist/snake.svg?color_snake={snake["snake_light"]}&color_dots={",".join(snake["dots_light"])}'
+              dark_out = f'dist/snake-dark.svg?color_snake={snake["snake_dark"]}&color_dots={",".join(snake["dots_dark"])}'
+          else:
+              light_out = "dist/snake.svg?palette=github-light"
+              dark_out = "dist/snake-dark.svg?palette=github-dark"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"light_out={light_out}\n")
+              f.write(f"dark_out={dark_out}\n")
+          print("light:", light_out)
+          print("dark:", dark_out)
+          PY
+
+      - name: Generate themed snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?palette=github-light
-            dist/snake-dark.svg?palette=github-dark
+            ${{ steps.colors.outputs.light_out }}
+            ${{ steps.colors.outputs.dark_out }}
 
       - name: Push snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0

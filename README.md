@@ -8,15 +8,15 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/ayana-sagara" target="_blank">
-    <img src="https://img.shields.io/badge/linkedin-ayana--sagara-1c1f24?style=flat&logo=linkedin&logoColor=c9d1d9&labelColor=0e1013" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/linkedin-ayana--sagara-1f2026?style=flat&logo=linkedin&logoColor=c9cfd6&labelColor=121215" alt="LinkedIn" />
   </a>
   <a href="mailto:ayanasagara.mail@gmail.com">
-    <img src="https://img.shields.io/badge/email-ayanasagara.mail%40gmail.com-1c1f24?style=flat&logo=gmail&logoColor=c9d1d9&labelColor=0e1013" alt="Email" />
+    <img src="https://img.shields.io/badge/email-ayanasagara.mail%40gmail.com-1f2026?style=flat&logo=gmail&logoColor=c9cfd6&labelColor=121215" alt="Email" />
   </a>
   <a href="https://www.instagram.com/ayan.__.a/" target="_blank">
-    <img src="https://img.shields.io/badge/instagram-%40ayan.____.a-1c1f24?style=flat&logo=instagram&logoColor=c9d1d9&labelColor=0e1013" alt="Instagram" />
+    <img src="https://img.shields.io/badge/instagram-%40ayan.____.a-1f2026?style=flat&logo=instagram&logoColor=c9cfd6&labelColor=121215" alt="Instagram" />
   </a>
-  <img src="https://visitor-badge.laobi.icu/badge?page_id=Ayanabs.Ayanabs&left_color=%230e1013&right_color=%231c1f24&left_text=views" alt="Profile views" />
+  <img src="https://visitor-badge.laobi.icu/badge?page_id=Ayanabs.Ayanabs&left_color=%23121215&right_color=%231f2026&left_text=views" alt="Profile views" />
 </p>
 
 ---
@@ -137,15 +137,15 @@ I'm **Ayana Sagara**, a Software Engineer based in **Colombo, Sri Lanka**, worki
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=0a0b0d&title_color=f2f4f7&icon_color=4ea876&text_color=8b949e&ring_color=4ea876&border_color=1f2329" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=f6f7f9&title_color=14171c&icon_color=1a7f37&text_color=525b66&ring_color=1a7f37&border_color=d6dae1" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=0a0b0d&title_color=f2f4f7&icon_color=4ea876&text_color=8b949e&ring_color=4ea876&border_color=1f2329" alt="GitHub Stats" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=0b0b0c&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd&border_color=212329" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=f7f7f9&title_color=14171c&icon_color=404c77&text_color=525b66&ring_color=404c77&border_color=d6d8de" />
+    <img height="168" src="https://github-readme-stats.vercel.app/api?username=Ayanabs&show_icons=true&count_private=true&bg_color=0b0b0c&title_color=f2f4f7&icon_color=8995bd&text_color=8b949e&ring_color=8995bd&border_color=212329" alt="GitHub Stats" />
   </picture>
   &nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=0a0b0d&title_color=f2f4f7&text_color=8b949e&border_color=1f2329" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=f6f7f9&title_color=14171c&text_color=525b66&border_color=d6dae1" />
-    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=0a0b0d&title_color=f2f4f7&text_color=8b949e&border_color=1f2329" alt="Top Languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=0b0b0c&title_color=f2f4f7&text_color=8b949e&border_color=212329" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=f7f7f9&title_color=14171c&text_color=525b66&border_color=d6d8de" />
+    <img height="168" src="https://github-readme-stats.vercel.app/api/top-langs?username=Ayanabs&layout=compact&langs_count=6&bg_color=0b0b0c&title_color=f2f4f7&text_color=8b949e&border_color=212329" alt="Top Languages" />
   </picture>
 </div>
 
