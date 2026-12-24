@@ -12,6 +12,7 @@ on:
       - main
     paths:
       - ".github/workflows/snake.yml"
+      - ".github/scripts/sync_theme.py"
       - ".github/theme_state.json"
 
 jobs:
@@ -24,6 +25,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install --quiet pillow
 
       - name: Load theme colors from theme_state.json
         id: colors
@@ -48,7 +57,7 @@ jobs:
           print("dark:", dark_out)
           PY
 
-      - name: Generate themed snake SVGs
+      - name: Generate main Platane/snk grid SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -56,10 +65,25 @@ jobs:
             ${{ steps.colors.outputs.light_out }}
             ${{ steps.colors.outputs.dark_out }}
 
-      - name: Push snake SVGs to output branch
+      - name: Push main snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
           build_dir: dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Regenerate scattered snk-style README lane SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/sync_theme.py --user "${{ github.repository_owner }}" --lanes-only
+
+      - name: Commit updated lane SVGs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/snake-lane-*.svg .github/theme_state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh scattered snake lanes [skip ci]"
+            git push
+          fi

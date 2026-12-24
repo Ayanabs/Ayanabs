@@ -762,9 +762,11 @@ def render_divider(theme: str, palette: dict) -> str:
 '''
 
 
-SNAKE_LANES = 4          # one lane per section divider in README.md
-LANE_SECONDS = 6.0       # time the snake spends crossing one lane
-LANE_PAUSE = 2.5         # pause after the last lane before everything refills
+SNAKE_COLS = 53
+SNAKE_ROWS = 3
+SNAKE_LANES = 4          # one scattered-square snake grid per divider in README.md
+LANE_SECONDS = 8.0       # time the snake spends winding across one lane
+LANE_PAUSE = 2.0         # brief pause after lane 3 before squares refill
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
 
@@ -798,115 +800,165 @@ def fetch_contributions(username: str) -> list[int]:
     return [rng.choice([0, 0, 1, 1, 2, 3, 4]) for _ in range(364)]
 
 
-def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -> str:
-    """Section divider where a snake crosses and eats one slice of the contribution calendar.
+def build_lane_grid_and_path(lane: int, levels: list[int]) -> tuple[dict[tuple[int, int], int], list[tuple[int, int]]]:
+    """Scatter real contribution levels randomly on a 53x3 grid and weave a snk-style path eating all of them."""
+    # Stable seed derived from contribution history + lane index so squares stay organic yet deterministic
+    seed = int(hashlib.sha256(f"{lane}:".encode() + bytes(levels)).hexdigest()[:8], 16)
+    rng = random.Random(seed)
 
-    Lanes are staggered in time and alternate direction, so the snake appears to
-    wind down the README from divider to divider, eating commits in date order.
-    """
-    pal = palette[theme]
+    # Sample active contribution colors from the user's real calendar (or balanced defaults)
+    active_pool = [lv for lv in levels if lv > 0] or [1, 1, 2, 2, 3, 4]
+    n_squares = rng.randint(18, 25)
+
+    # Place colored squares randomly across cols 2..50, rows 0..2
+    candidates = [(c, r) for c in range(2, SNAKE_COLS - 2) for r in range(SNAKE_ROWS)]
+    rng.shuffle(candidates)
+    grid: dict[tuple[int, int], int] = {}
+    for pos in candidates[:n_squares]:
+        grid[pos] = rng.choice(active_pool)
+
+    forward = lane % 2 == 0
+    # Order targets along travel axis so the snake weaves forward eating every square cleanly
+    targets = sorted(
+        grid.keys(),
+        key=lambda p: (p[0] if forward else -p[0], rng.random()),
+    )
+
+    start_col = -1 if forward else SNAKE_COLS
+    end_col = SNAKE_COLS + 4 if forward else -5
+    cur_c, cur_r = start_col, rng.randrange(SNAKE_ROWS)
+    path: list[tuple[int, int]] = [(cur_c, cur_r)]
+
+    def move_to(tc: int, tr: int) -> None:
+        nonlocal cur_c, cur_r
+        # Vary whether we step vertically or horizontally first for natural snk-like turns
+        horiz_first = rng.random() < 0.65
+        order = ("h", "v") if horiz_first else ("v", "h")
+        for axis in order:
+            if axis == "h":
+                while cur_c != tc:
+                    cur_c += 1 if tc > cur_c else -1
+                    path.append((cur_c, cur_r))
+            else:
+                while cur_r != tr:
+                    cur_r += 1 if tr > cur_r else -1
+                    path.append((cur_c, cur_r))
+
+    for tc, tr in targets:
+        move_to(tc, tr)
+
+    # Exit cleanly off the far edge
+    move_to(end_col, cur_r)
+    return grid, path
+
+
+def render_snake_lane(theme: str, palette: dict, lane: int, levels: list[int]) -> str:
+    """Recreate Platane/snk's exact rounded-square grid and tapering corner-turning snake as a README strip."""
     snake = palette["snake"]
     dots = snake[f"dots_{theme}"]
     snake_color = snake[f"snake_{theme}"]
-    accent = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
+    cell_border = "#1b1f230a" if theme == "dark" else "#1b1f230f"
 
-    w, h = 900, 44
-    mid = h / 2
-    left, right = 40.0, w - 40.0
-    per_lane = len(levels) // SNAKE_LANES
-    chunk = levels[lane * per_lane:(lane + 1) * per_lane]
-    forward = lane % 2 == 0           # even lanes go left->right, odd lanes right->left
-    if not forward:
-        chunk = list(reversed(chunk))  # keep dates in eating order
+    grid, path = build_lane_grid_and_path(lane, levels)
+    n_steps = len(path)
 
-    n = len(chunk)
-    spacing = (right - left) / max(1, n - 1)
-    start_x = left - 70 if forward else right + 70
-    end_x = right + 70 if forward else left - 70
+    # Platane/snk exact geometry: 16px pitch, 12x12 rounded squares, rx=2
+    pitch = 16
+    w, h = 880, 64
+    vb_x, vb_y = -16, -8
 
     cycle = SNAKE_LANES * LANE_SECONDS + LANE_PAUSE
     lane_start = lane * LANE_SECONDS
     lane_end = lane_start + LANE_SECONDS
 
-    def pct(t: float) -> float:
-        return round(100.0 * t / cycle, 2)
+    def pct(t: float) -> str:
+        return f"{100.0 * t / cycle:.2f}%"
 
-    css = []
-    # Snake travel: hidden and parked off-canvas outside its lane window
-    a, b = pct(lane_start), pct(lane_end)
-    css.append(
-        "@keyframes travel { "
-        f"0% {{ transform: translateX({start_x}px); opacity: 0; }} "
-        f"{max(a - 0.01, 0)}% {{ transform: translateX({start_x}px); opacity: 0; }} "
-        f"{a}% {{ transform: translateX({start_x}px); opacity: 1; }} "
-        f"{b}% {{ transform: translateX({end_x}px); opacity: 1; }} "
-        f"{min(b + 0.01, 100)}% {{ transform: translateX({end_x}px); opacity: 0; }} "
-        f"100% {{ transform: translateX({end_x}px); opacity: 0; }} }}"
+    def step_pct(step_idx: int) -> float:
+        frac = step_idx / max(1, n_steps - 1)
+        return 100.0 * (lane_start + frac * LANE_SECONDS) / cycle
+
+    # Track the first step the snake head (s0) eats each colored square
+    eaten_at: dict[tuple[int, int], float] = {}
+    for step_idx, pos in enumerate(path):
+        if pos in grid and pos not in eaten_at:
+            eaten_at[pos] = step_pct(step_idx)
+
+    # Direct hex colors (works identically across browsers, mobile SVG engines, and rsvg-convert)
+    css = [
+        f".c{{shape-rendering:geometricPrecision;fill:{dots[0]};stroke-width:1px;stroke:{cell_border};width:12px;height:12px}}",
+        f".s{{shape-rendering:geometricPrecision;fill:{snake_color};opacity:0}}",
+    ]
+
+    # Cell eating keyframes: colored until the head steps on it, empty until end of cycle
+    cell_classes: dict[tuple[int, int], str] = {}
+    for idx, (pos, lvl) in enumerate(grid.items()):
+        p = eaten_at.get(pos)
+        if p is None:
+            continue
+        cls = f"k{idx}"
+        cell_classes[pos] = cls
+        p_after = min(p + 0.04, 96.5)
+        col_hex = dots[lvl]
+        css.append(
+            f"@keyframes {cls}{{0%,{p:.2f}%{{fill:{col_hex}}}{p_after:.2f}%,97.5%{{fill:{dots[0]}}}100%{{fill:{col_hex}}}}}"
+        )
+        css.append(f".c.{cls}{{fill:{col_hex};animation:{cls} {cycle}s linear infinite}}")
+
+    # Build grid cell rects
+    cells_xml = []
+    for c in range(SNAKE_COLS):
+        for r in range(SNAKE_ROWS):
+            x = c * pitch + 2
+            y = r * pitch + 2
+            cls = cell_classes.get((c, r))
+            if cls:
+                cells_xml.append(f'<rect class="c {cls}" x="{x}" y="{y}" width="12" height="12" rx="2" ry="2" fill="{dots[grid[(c, r)]]}"/>')
+            else:
+                cells_xml.append(f'<rect class="c" x="{x}" y="{y}" width="12" height="12" rx="2" ry="2" fill="{dots[0]}"/>')
+
+    # Exact Platane/snk tapering snake segments (s0 head -> s3 tail)
+    seg_specs = [
+        (0.8, 0.8, 14.4, 14.4, 4.5, 4.5),
+        (1.8, 1.8, 12.3, 12.3, 4.1, 4.1),
+        (2.6, 2.6, 10.8, 10.8, 3.6, 3.6),
+        (3.0, 3.0,  9.9,  9.9, 3.3, 3.3),
+    ]
+
+    a = pct(lane_start)
+    b = pct(lane_end)
+    segs_xml = []
+    for k, (ox, oy, sw, sh, rx, ry) in enumerate(seg_specs):
+        # Emit compact keyframes tracing the exact grid cell coordinates (bending cleanly around turns!)
+        frames = []
+        # Hidden at start until lane window begins
+        init_c, init_r = path[0]
+        frames.append(f"0%,{max(lane_start - 0.01, 0) * 100 / cycle:.2f}%{{transform:translate({init_c * pitch}px,{init_r * pitch}px);opacity:0}}")
+        prev_pos = None
+        for step_idx in range(n_steps):
+            hist_idx = max(0, step_idx - k)
+            pc, pr = path[hist_idx]
+            p = step_pct(step_idx)
+            # Only emit start, end, and exact cells around direction changes
+            is_edge = step_idx == 0 or step_idx == n_steps - 1
+            if is_edge or (pc, pr) != prev_pos:
+                frames.append(f"{p:.2f}%{{transform:translate({pc * pitch}px,{pr * pitch}px);opacity:1}}")
+                prev_pos = (pc, pr)
+        end_c, end_r = path[-1]
+        frames.append(f"{min(lane_end + 0.01, cycle) * 100 / cycle:.2f}%,100%{{transform:translate({end_c * pitch}px,{end_r * pitch}px);opacity:0}}")
+
+        css.append(f"@keyframes s{k}m{{{''.join(frames)}}}")
+        css.append(f".s.s{k}{{animation:s{k}m {cycle}s linear infinite}}")
+        segs_xml.append(f'<rect class="s s{k}" x="{ox}" y="{oy}" width="{sw}" height="{sh}" rx="{rx}" ry="{ry}" fill="{snake_color}"/>')
+
+    return (
+        f'<svg viewBox="{vb_x} {vb_y} {w} {h}" width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" '
+        f'role="img" aria-label="Contribution snake lane {lane + 1}">'
+        f'<style>{"".join(css)}</style>'
+        f'{"".join(cells_xml)}'
+        f'{"".join(reversed(segs_xml))}'
+        f'</svg>\n'
     )
-    css.append(f".snake {{ animation: travel {cycle}s linear infinite; }}")
-    css.append(
-        "@keyframes slither { 0%, 100% { transform: translateY(-2.6px); } 50% { transform: translateY(2.6px); } }"
-    )
-
-    # Dots disappear when the head reaches them and refill at the end of the cycle
-    eat_classes: dict[float, str] = {}
-    dot_xml = []
-    refill = 97.0
-    for i, lvl in enumerate(chunk):
-        x = round(left + i * spacing, 1) if forward else round(right - i * spacing, 1)
-        r = 1.5 if lvl == 0 else round(2.1 + lvl * 0.25, 2)
-        color = dots[lvl]
-        travel_frac = abs(x - start_x) / abs(end_x - start_x)
-        p = round(pct(lane_start + travel_frac * LANE_SECONDS) * 2) / 2  # 0.5% buckets
-        if p not in eat_classes:
-            name = f"e{len(eat_classes)}"
-            eat_classes[p] = name
-            css.append(
-                f"@keyframes {name}k {{ 0%, {p}% {{ opacity: 1; }} {round(p + 0.4, 2)}%, {refill}% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}"
-            )
-            css.append(f".{name} {{ animation: {name}k {cycle}s linear infinite; }}")
-        glow = ""
-        if lvl >= 3:
-            glow = f'<circle cx="{x}" cy="{mid}" r="{round(r * 2, 2)}" fill="{color}" fill-opacity="0.18"/>'
-        dot_xml.append(f'<g class="{eat_classes[p]}">{glow}<circle cx="{x}" cy="{mid}" r="{r}" fill="{color}"/></g>')
-
-    # Snake body: head at local x=0, body trailing behind the direction of travel
-    seg_xml = []
-    trail = -1 if forward else 1
-    n_seg = 9
-    for k in range(n_seg):
-        r = round(4.2 - k * 0.28, 2)
-        sx = round(trail * k * 6.4, 1)
-        op = round(1.0 - k * 0.07, 2)
-        css.append(f".s{k} {{ animation: slither 0.9s ease-in-out {round(-k * 0.11, 2)}s infinite; }}")
-        seg_xml.append(f'<circle class="s{k}" cx="{sx}" cy="{mid}" r="{r}" fill="{snake_color}" fill-opacity="{op}"/>')
-    # Tiny eyes on the head
-    eye_dx = 1.4 if forward else -1.4
-    seg_xml.insert(1, f'<circle class="s0" cx="{eye_dx}" cy="{mid - 1.6}" r="0.8" fill="{pal["bg"]}"/>')
-    seg_xml.insert(2, f'<circle class="s0" cx="{eye_dx}" cy="{mid + 1.6}" r="0.8" fill="{pal["bg"]}"/>')
-    # Draw head last so it sits on top of the body
-    body = list(reversed(seg_xml[3:])) + seg_xml[:3]
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Contribution snake">
-  <defs>
-    <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{pal["rule"]}" stop-opacity="0"/>
-      <stop offset="15%" stop-color="{pal["rule"]}" stop-opacity="0.9"/>
-      <stop offset="50%" stop-color="{accent}" stop-opacity="0.35"/>
-      <stop offset="85%" stop-color="{pal["rule"]}" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="{pal["rule"]}" stop-opacity="0"/>
-    </linearGradient>
-    <style>
-      {chr(10).join("      " + c for c in css)}
-    </style>
-  </defs>
-  <line x1="10" y1="{mid}" x2="{w - 10}" y2="{mid}" stroke="url(#rail)" stroke-width="1"/>
-  {"".join(dot_xml)}
-  <g class="snake" transform="translate({start_x}, 0)">
-    {"".join(body)}
-  </g>
-</svg>
-'''
 
 
 def render_stack(theme: str, palette: dict) -> str:
@@ -1018,7 +1070,26 @@ def main() -> int:
     parser.add_argument("--avatar-file", type=Path, help="Use a local image instead of fetching from GitHub")
     parser.add_argument("--repos", nargs="*", help="Override repository names instead of fetching from GitHub")
     parser.add_argument("--force", action="store_true", help="Regenerate even if avatar and repos are unchanged")
+    parser.add_argument("--lanes-only", action="store_true", help="Regenerate only the snk-style divider lane SVGs")
     args = parser.parse_args()
+
+    if args.lanes_only:
+        if not STATE_PATH.exists():
+            print("Missing theme_state.json; run without --lanes-only first.")
+            return 1
+        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        palette = state["palette"]
+        levels = fetch_contributions(args.user)
+        ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+        for theme in ("dark", "light"):
+            for lane in range(SNAKE_LANES):
+                (ASSETS_DIR / f"snake-lane-{lane}-{theme}.svg").write_text(
+                    render_snake_lane(theme, palette, lane, levels), encoding="utf-8"
+                )
+        state["contrib_sha256"] = hashlib.sha256(bytes(levels)).hexdigest()
+        STATE_PATH.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        print(f"Regenerated {SNAKE_LANES * 2} snk-style divider lanes.")
+        return 0
 
     if args.avatar_file:
         img_bytes = args.avatar_file.read_bytes()
