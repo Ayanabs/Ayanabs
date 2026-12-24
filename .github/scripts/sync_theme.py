@@ -16,7 +16,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ASSETS_DIR = REPO_ROOT / "assets"
@@ -321,6 +321,68 @@ def icon_svg(name: str, color: str) -> str:
     return ""
 
 
+def find_bold_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    candidates = [
+        "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/liberation-sans/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/noto/NotoSans-Bold.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size=size)
+    return ImageFont.load_default()
+
+
+def generate_name_particles(seed: int = 99) -> list[dict]:
+    """Rasterize 'Ayana' / 'Sagara' and sample glowing dots & micro-glyphs along exact strokes."""
+    rng = random.Random(seed)
+    cw, ch = 360, 210
+    canvas = Image.new("L", (cw, ch), 0)
+    draw = ImageDraw.Draw(canvas)
+    font = find_bold_font(size=78)
+
+    draw.text((0, 0), "Ayana", fill=255, font=font)
+    draw.text((0, 82), "Sagara", fill=255, font=font)
+
+    pixels = canvas.load()
+    particles = []
+    origin_x, origin_y = 44.0, 90.0
+    step = 5
+    idx = 0
+
+    for y in range(0, ch, step):
+        for x in range(0, cw, step):
+            if pixels[x, y] < 130:
+                continue
+            px = origin_x + x + rng.uniform(-0.65, 0.65)
+            py = origin_y + y + rng.uniform(-0.65, 0.65)
+            edge = (
+                x < step or x + step >= cw or y < step or y + step >= ch
+                or pixels[x - step, y] < 130 or pixels[x + step, y] < 130
+                or pixels[x, y - step] < 130 or pixels[x, y + step] < 130
+            )
+            bright = round(rng.uniform(0.80, 1.0) if not edge else rng.uniform(0.60, 0.90), 2)
+            group = min(7, max(0, int((x / cw) * 8)))
+            is_dot = rng.random() < 0.62
+            letter = NAME_LETTERS[idx % len(NAME_LETTERS)]
+            idx += 1
+            particles.append({
+                "x": round(px, 1),
+                "y": round(py, 1),
+                "bright": bright,
+                "edge": edge,
+                "group": group,
+                "is_dot": is_dot,
+                "char": letter,
+                "dot_r": round(rng.uniform(1.5, 2.05) if not edge else rng.uniform(1.15, 1.65), 2),
+                "font_sz": round(rng.uniform(5.9, 6.9), 1),
+            })
+
+    return particles
+
+
 def generate_particles(seed: int = 42) -> list[dict]:
     rng = random.Random(seed)
     particles = []
@@ -388,7 +450,7 @@ def generate_particles(seed: int = 42) -> list[dict]:
     return particles
 
 
-def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: list[str]) -> str:
+def render_banner(theme: str, palette: dict, particles: list[dict], name_particles: list[dict], repo_names: list[str]) -> str:
     pal = palette[theme]
     halo_opacity = "0.88" if theme == "dark" else "0.92"
     accent_glow = palette["accent_dark"] if theme == "dark" else palette["accent_light"]
@@ -411,6 +473,19 @@ def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: 
             f"}}"
         )
         kf_lines.append(f".g{g} {{ animation: w{g} {dur}s ease-in-out {delay}s infinite; }}")
+
+    for g in range(8):
+        delay = round(g * 0.14, 2)
+        dx = round(8 + (g % 3) * 3.5, 1)
+        dy = round(-6 if g % 2 == 0 else 6, 1)
+        kf_lines.append(
+            f"@keyframes nw{g} {{ "
+            f"0%, 60%, 100% {{ transform: translate(0px, 0px); opacity: 1; }} "
+            f"74% {{ transform: translate({dx}px, {dy}px); opacity: 0.72; }} "
+            f"84% {{ transform: translate({round(-dx * 0.45, 1)}px, {round(-dy * 0.4, 1)}px); opacity: 0.90; }} "
+            f"}}"
+        )
+        kf_lines.append(f".ng{g} {{ animation: nw{g} 10.5s ease-in-out {delay}s infinite; }}")
 
     kf_lines.append("""
 @keyframes pulseDot {
@@ -462,6 +537,30 @@ def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: 
         for g in range(10)
     )
 
+    name_groups: dict[int, list[str]] = {g: [] for g in range(8)}
+    for p in name_particles:
+        if p["is_dot"]:
+            r = p["dot_r"]
+            if not p["edge"] and p["bright"] > 0.88:
+                name_groups[p["group"]].append(
+                    f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{round(r * 1.9, 2)}" '
+                    f'fill="{accent_glow}" fill-opacity="0.22"/>'
+                )
+            name_groups[p["group"]].append(
+                f'<circle cx="{p["x"]}" cy="{p["y"]}" r="{r}" '
+                f'fill="{pal["dot_glow"]}" fill-opacity="{p["bright"]}"/>'
+            )
+        else:
+            name_groups[p["group"]].append(
+                f'<text x="{p["x"]}" y="{p["y"]}" font-size="{p["font_sz"]}" '
+                f'fill-opacity="{p["bright"]}">{p["char"]}</text>'
+            )
+
+    name_particles_xml = "\n".join(
+        f'    <g class="ng{g}">\n      ' + "\n      ".join(name_groups[g]) + "\n    </g>"
+        for g in range(8)
+    )
+
     pills = build_pills(repo_names)
 
     pill_mask_cutouts = "\n".join(
@@ -494,8 +593,8 @@ def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: 
     </radialGradient>
     <linearGradient id="maskH" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#000000"/>
-      <stop offset="28%" stop-color="#000000"/>
-      <stop offset="48%" stop-color="#ffffff"/>
+      <stop offset="34%" stop-color="#000000"/>
+      <stop offset="52%" stop-color="#ffffff"/>
       <stop offset="93%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
@@ -520,6 +619,13 @@ def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: 
         text-anchor: middle;
         dominant-baseline: central;
       }}
+      .name-wave text {{
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        fill: {pal["title"]};
+        text-anchor: middle;
+        dominant-baseline: central;
+        font-weight: 600;
+      }}
       {chr(10).join("      " + line for line in kf_lines)}
     </style>
   </defs>
@@ -536,14 +642,19 @@ def render_banner(theme: str, palette: dict, particles: list[dict], repo_names: 
 
 {pills_xml}
 
-  <g transform="translate(46, 112)">
-    <g transform="translate(0, 0)">
-      <circle class="live-dot" cx="5" cy="6" r="3.4" fill="{pal["live_dot"]}"/>
-      <text x="15" y="9.5" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
-    </g>
-    <text x="0" y="54" fill="{pal["title"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="40" font-weight="650" letter-spacing="-1">Ayana Sagara</text>
-    <text x="0" y="82" fill="{pal["subtitle"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400">Systems, AI &amp; Full-Stack Engineer</text>
-    <text x="0" y="114" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
+  <g transform="translate(46, 64)">
+    <circle class="live-dot" cx="5" cy="6" r="3.4" fill="{pal["live_dot"]}"/>
+    <text x="15" y="9.5" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.2">OPEN TO WORK</text>
+  </g>
+
+  <!-- Particle-formed Ayana Sagara (dots + a,y,n,s,g,r micro-glyphs) -->
+  <g class="name-wave" aria-label="Ayana Sagara">
+{name_particles_xml}
+  </g>
+
+  <g transform="translate(46, 286)">
+    <text x="0" y="0" fill="{pal["subtitle"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400">Systems, AI &amp; Full-Stack Engineer</text>
+    <text x="0" y="21" fill="{pal["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="0.4">@ayanabs  ·  colombo, lk</text>
   </g>
 
   <line x1="46" y1="322" x2="854" y2="322" stroke="{pal["rule"]}" stroke-width="1"/>
@@ -779,11 +890,12 @@ def main() -> int:
         palette = extract_palette(img_bytes)
 
     particles = generate_particles(seed=42)
+    name_particles = generate_name_particles(seed=99)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         (ASSETS_DIR / f"banner-{theme}.svg").write_text(
-            render_banner(theme, palette, particles, repo_names), encoding="utf-8"
+            render_banner(theme, palette, particles, name_particles, repo_names), encoding="utf-8"
         )
         if args.force or avatar_changed or not (ASSETS_DIR / f"divider-{theme}.svg").exists():
             (ASSETS_DIR / f"divider-{theme}.svg").write_text(
