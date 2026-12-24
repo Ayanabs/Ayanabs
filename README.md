@@ -44,16 +44,6 @@
   </picture>
 </div>
 
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" />
-    <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/Ayanabs/Ayanabs/output/snake.svg" width="100%" />
-  </picture>
-</div>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-lane-2-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/snake-lane-2-light.svg" />
@@ -74,39 +64,23 @@
   <img alt="" src="./assets/snake-lane-3-dark.svg" width="100%" />
 </picture>
 
-### Recent & Selected Work
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/work-light.svg" />
+  <img alt="Recent and Selected Work" src="./assets/work-dark.svg" width="100%" />
+</picture>
 
-**Infur** · [`releases`](https://github.com/Ayanabs/infur-releases)  
-Hybrid `RAM + GPU` Mixture-of-Experts LLM inference engine in Rust & CUDA, supporting `.safetensors` and multi-shard `.gguf` models across single/multi-GPU NVIDIA hosts and CPU-only machines with hardware-aware installers.  
-<sub>`Rust` · `CUDA` · `MoE` · `Shell`</sub>
-
-**ARIA Platform** · [`v3`](https://github.com/Ayanabs/ARIA-Langchain-V3) / [`api`](https://github.com/Ayanabs/ARIA-SpringBoot)  
-Reusable, manifest-driven organizational AI data assistant (now iterating on v4) that answers plain-language questions over read-only database views while enforcing JWT auth and per-user row-level security.  
-<sub>`Python` · `LangChain` · `Java` · `Spring Boot` · `PostgreSQL`</sub>
-
-**Sinhala Speech & Voice Stack** · <sub>`R&D`</sub>  
-End-to-end Sinhala voice pipeline covering text-to-speech front-end processing, ASR, and Colab-trained LLM workflows for low-resource language speech tooling.  
-<sub>`Python` · `TTS` · `ASR` · `ML`</sub>
-
-**Live3DRender & VideoTo3DWorld** · <sub>`R&D`</sub>  
-Browser-based live video-to-3D meshing with 2K projective UV baking (`DA3`, `xatlas`, `nvdiffrast`, Three.js), plus a walkaround video-to-3D Gaussian Splatting pipeline (`COLMAP` + `gsplat`).  
-<sub>`Python` · `TypeScript` · `Three.js` · `3DGS`</sub>
-
-**HNZY & Netechlike** · <sub>`desktop / cli`</sub>  
-Zero-dependency Python CLI for `VLESS + Reality` / `Hysteria2` tunnels on `sing-box`, alongside a cross-platform Tauri v2 + React desktop proxy and game accelerator with per-process routing.  
-<sub>`Rust` · `Tauri v2` · `Python` · `React` · `sing-box`</sub>
-
-**Trilingual Formatter & autodd** · <sub>`tools`</sub>  
-FastAPI web app for EN/SI/TA report splitting, side-by-side preview, and Word export; plus a Go CLI that scans repos for Docker/Compose files and resolves port clashes automatically.  
-<sub>`Python` · `FastAPI` · `Go` · `Docker`</sub>
-
-**[Spendless](https://github.com/Ayanabs/ExpenseTrackerOG)**  
-AI-powered mobile expense tracker with receipt OCR (Tesseract + Groq LLaMA), real-time bank SMS parsing, budgeting alerts, and Firebase cloud sync.  
-<sub>`TypeScript` · `React Native` · `Python` · `Firebase`</sub>
-
-**[WhatsappCB](https://github.com/Ayanabs/WhatsappCB) & [LuxeLane](https://github.com/Ayanabs/LuxeLane)**  
-Node.js WhatsApp automation bot with QR-based session onboarding, and a responsive luxury fashion storefront UI built with modern HTML, CSS, and JS.  
-<sub>`JavaScript` · `Node.js` · `HTML` · `CSS`</sub>
+<p align="center">
+  <sub>
+    Public repos:
+    <a href="https://github.com/Ayanabs/infur-releases"><code>infur-releases</code></a> ·
+    <a href="https://github.com/Ayanabs/ARIA-Langchain-V3"><code>ARIA-Langchain-V3</code></a> ·
+    <a href="https://github.com/Ayanabs/ARIA-SpringBoot"><code>ARIA-SpringBoot</code></a> ·
+    <a href="https://github.com/Ayanabs/ExpenseTrackerOG"><code>Spendless</code></a> ·
+    <a href="https://github.com/Ayanabs/WhatsappCB"><code>WhatsappCB</code></a> ·
+    <a href="https://github.com/Ayanabs/LuxeLane"><code>LuxeLane</code></a>
+  </sub>
+</p>
 
 <p align="center">
   <sub>Thanks for stopping by.</sub>

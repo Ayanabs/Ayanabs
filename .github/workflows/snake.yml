@@ -34,56 +34,17 @@ jobs:
       - name: Install Pillow
         run: pip install --quiet pillow
 
-      - name: Load theme colors from theme_state.json
-        id: colors
-        run: |
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-
-          state_path = Path(".github/theme_state.json")
-          if state_path.exists():
-              snake = json.loads(state_path.read_text(encoding="utf-8"))["palette"]["snake"]
-              light_out = f'dist/snake.svg?color_snake={snake["snake_light"]}&color_dots={",".join(snake["dots_light"])}'
-              dark_out = f'dist/snake-dark.svg?color_snake={snake["snake_dark"]}&color_dots={",".join(snake["dots_dark"])}'
-          else:
-              light_out = "dist/snake.svg?palette=github-light"
-              dark_out = "dist/snake-dark.svg?palette=github-dark"
-
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"light_out={light_out}\n")
-              f.write(f"dark_out={dark_out}\n")
-          print("light:", light_out)
-          print("dark:", dark_out)
-          PY
-
-      - name: Generate main Platane/snk grid SVGs
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            ${{ steps.colors.outputs.light_out }}
-            ${{ steps.colors.outputs.dark_out }}
-
-      - name: Push main snake SVGs to output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Regenerate scattered snk-style README lane SVGs
+      - name: Refresh About, Work & lane snake SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/sync_theme.py --user "${{ github.repository_owner }}" --lanes-only
 
-      - name: Commit updated lane SVGs if changed
+      - name: Commit updated SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/snake-lane-*.svg assets/about-*.svg .github/theme_state.json
+          git add assets/about-*.svg assets/work-*.svg assets/snake-lane-*.svg .github/theme_state.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh scattered snake lanes [skip ci]"
+            git commit -m "chore: refresh snake mazes and lanes [skip ci]"
             git push
           fi
