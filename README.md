@@ -50,8 +50,6 @@
   <img alt="" src="./assets/snake-lane-2-dark.svg" width="100%" />
 </picture>
 
-### Stack
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
